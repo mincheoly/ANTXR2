@@ -279,3 +279,74 @@ fibroblast datasets whose profiles otherwise disagree.
   largely one axis; module test in `scripts/fig2_modules.py`), so ranks are not
   independent; the dermal atlas counts exons only. Accent colour violet so it
   does not read as either arm of Figure 2's red/blue coupling scale.
+
+
+## Panels drafted 2026-11-29 (layout of `story/STORY.md` §3)
+
+### 2a — `scripts/fig2a_screen.py` -> `panels/fig2a_screen.{svg,png}`
+
+**Title (draft).** A program co-expression screen in 1.85 M gut cells, read in
+two registers.
+
+**Caption notes.** Left: IBDverse on its published UMAP (was 1c), in-scope
+groups coloured, lymphocytes grey (not analysed). Right: one program in one
+population × state: program score per cell (PC1 weights of the program's genes;
+118 non-TF programs), ANTXR2's noise-corrected correlation with it across cells
+(memento), read as raw ρ and as ANTXR2's percentile among 200 genes matched on
+genomic span and expression. The curve is a normal with the matched genes' mean
+and SD for one real case (pooled fibroblasts, healthy, hallmark IFN-α: ANTXR2 ρ
+0.20, matched genes −0.01 ± 0.09, 91st percentile); its shape is schematic.
+
+### 2c — `scripts/fig2c_fib_ifn.py` -> `panels/fig2c_fib_ifn.{svg,png}`, `tables/2c_fib_ifn.csv`
+
+**Title (draft).** In gut fibroblasts ANTXR2 couples to interferon in every
+state, in both registers.
+
+**Caption notes.** IBDverse ileum, pooled fibroblasts. Left: ANTXR2's ρ with
+the 5 non-TF IFN programs (violet) against its 200 matched genes (grey, mean ±
+SD): ANTXR2 0.20–0.45 vs matched genes 0.04–0.05 on average. Right: ANTXR2's
+percentile for every active non-TF program (activity SD ≥ 0.2), IFN programs
+violet; their median rank among 113–114 programs is 6.5, 6.5 and 3 (by ρ: 22,
+11, 24; best 4–6).
+
+### 2d — `scripts/fig2d_epi_mean.py` -> `panels/fig2d_epi_mean.{svg,png}`
+
+**Title (draft).** In gut epithelium ANTXR2's level rises with inflammation and
+tracks type I interferon across samples.
+
+**Caption notes.** Left: 7 ileal absorptive-lineage populations, crypt →
+villus; log2 ratio of donor-mean CP10k vs healthy with 95% donor-bootstrap
+interval (10,000 draws); filled = q < 0.05 (BH over 7). Inflamed: up in 5 of 7
+(top villus +0.67, prog/prec OLFM4lo +0.44, prog/prec OLFM4hi +0.34, prog
+OLFM4int MKI67 +0.25, stem MKI67 +0.24); unchanged LGR5hi stem and prog crypt
+OLFM4hi; uninflamed: nothing. Right: across donor × state samples, log2 ANTXR2
+on a type I-biased and an IFN-γ-biased score together (state covariate,
+donor-clustered SE), coefficient per SD with 95% CI; filled = p < 0.05. The two
+scores correlate 0.6–0.9, so this is a type I-leaning association.
+
+### 2e — `scripts/fig2e_inflammation.py` -> `panels/fig2e_inflammation.{svg,png}`, `tables/2e_ifn_coupling_IH.csv`
+
+**Title (draft).** With inflammation, ANTXR2's interferon coupling rises in
+progenitor, proliferating-stem and villus enterocytes, and its level rises
+within the same patient.
+
+**Caption notes.** Left: change in ρ with each of the 5 IFN programs, CD
+inflamed − healthy (memento, donor bootstrap, three-state run); 95% interval
+from the two states' SEs; filled = q < 0.10, one BH over all 603 active non-TF
+program × population tests (prog/prec OLFM4lo 4 of 5, top villus 3 of 5, stem
+MKI67 2 of 4). Right: same patient, inflamed vs neighbouring uninflamed biopsy,
+epithelium, one value per patient; ANTXR2 (black) up in 12 of 15 (mean +0.55
+log2, Wilcoxon p = 0.002); ISG score (hollow violet) up in 14 of 15. Martin from
+re-aligned reads; Kong and Parikh from released counts (within-patient ratio).
+
+### 2f — `scripts/fig2f_htec.py` -> `panels/fig2f_htec.{svg,png}`, `tables/2f_htec.csv`
+
+**Title (draft).** In airway ciliated cells, ANTXR2's interferon coupling rises
+to the top of the cell's programs under type I IFN.
+
+**Caption notes.** HTEC (GSE274751, 2 donors), ciliated cells; same layout as
+2c (right). IFN programs filled = matched-gene excess q < 0.05: all 5 under
+IFN-α (q 0.009–0.029) and IFN-β (q < 0.001); none under control, IFN-γ or
+IFN-λ (λ sits high, 82nd–97th, but n.s.). Median rank of the IFN programs: 33
+(control), 11 (α), 11 (β), 38 (γ), 7 (λ) of 111–114. Exon-only by decision
+(within-HTEC comparisons against length-matched genes).
