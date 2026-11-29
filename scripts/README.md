@@ -47,6 +47,7 @@ section "Running it".
 | `program_config.py` | settings (`ANTXR2_ROOT`, `ANTXR2_LANDSCAPE`, `ANTXR2_LANDSCAPE_RUN`) |
 | `program_genesets.py` | builds `genesets/programs_long.csv` |
 | `program_extract.py`, `fib_cell_extract.py` | per-source cell extracts |
+| `program_extract_realigned.py` | GCA landscape cells from the re-aligned reads (`ANTXR2_LANDSCAPE=gca_re` -> `landscape_gca_re_ref`) |
 | `gene_span.py` | genomic spans (anchors are span-matched) |
 | `program_scores.py` | the coupling estimator |
 | `program_landscape.py`, `program_landscape_ref.py` | landscape -> `output/landscape_ref*/coupling.csv` (IBDverse, GCA, skin) |
@@ -65,7 +66,8 @@ section "Running it".
 | `fig2_state_changes.py` | uninflamed vs inflamed tests and panel; also `display_name()` and `bh()` |
 | `fig2_anova_summary.py` | power of omnibus / trend / pairwise state tests |
 | `fig2g_ifn_registers.py` | IFN coupling by state in raw and matched-gene registers |
-| `fig2_fib_scatter.py` | fibroblast cross-dataset scatter (IBDverse vs GCA, vs skin), with and without TF regulons (draft 2b) |
+| `fig2_fib_scatter.py` | fibroblast cross-dataset scatter (IBDverse vs GCA released, GCA re-aligned, skin), with and without TF regulons (draft 2b) |
+| `a1b_paired.py` | A1b: ANTXR2 and ISG mean, inflamed vs neighbouring uninflamed biopsy within patient (GCA Martin re-aligned, Kong, Parikh) -> `/data/antxr2/a1b/` |
 
 Captions and method notes: `story/fig2_captions.md`.
 

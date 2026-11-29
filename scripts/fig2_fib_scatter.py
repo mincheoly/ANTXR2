@@ -9,6 +9,10 @@ programs pre-specified on 2026-11-18 (hallmark IFN-alpha / IFN-gamma, CytoSig
 IFN1 / IFNG, PROGENy JAK-STAT, CollecTRI IRF1 / IRF2 / STAT1), not chosen from
 this plot. Shaded corner: >= 90th percentile in both.
 
+2026-11-29: a middle panel adds GCA from the re-aligned reads
+(intron-inclusive, like IBDverse; program_extract_realigned.py; 18 donors, the
+released run has 24).
+
 Rendered twice (user 2026-11-28, D3): without TF regulons (118 programs, as in
 2b) and with them (all 600; CollecTRI regulons added).
 
@@ -42,7 +46,8 @@ ACCENT = "#6250d6"               # violet: not one of the red / blue coupling ar
 NEUTRAL = "#a3a29c"
 IFN8 = ["hallmark:INTERFERON_ALPHA_RESPONSE", "hallmark:INTERFERON_GAMMA_RESPONSE", "cytosig:IFN1",
         "cytosig:IFNG", "progeny:JAK-STAT", "collectri:IRF1", "collectri:IRF2", "collectri:STAT1"]
-PAIRS = [("landscape_gca_ref", "fibroblast (pooled)", "Gut Cell Atlas fibroblasts (postnatal)"),
+PAIRS = [("landscape_gca_ref", "fibroblast (pooled)", "Gut Cell Atlas fibroblasts\n(postnatal, released exon-only)"),
+         ("landscape_gca_re_ref", "fibroblast (pooled)", "Gut Cell Atlas fibroblasts\n(postnatal, re-aligned intron-incl.)"),
          ("landscape_skin_ref", "fibroblast (pooled)", "Dermal fibroblast atlas (pooled)")]
 
 
@@ -63,8 +68,8 @@ def main():
     x_all = load("landscape_ref", "fibroblast (pooled)", min_states=2)   # IBDverse: >= 2 of 3 states active
     rows = []
     for version, keep_tf in (("nontf", False), ("all", True)):
-        fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.55))
-        fig.subplots_adjust(left=0.08, right=0.98, bottom=0.15, top=0.97, wspace=0.28)
+        fig, axs = plt.subplots(1, 3, figsize=(10.4, 3.55))
+        fig.subplots_adjust(left=0.06, right=0.99, bottom=0.16, top=0.97, wspace=0.3)
         for ax, (run, pop, name) in zip(axs, PAIRS):
             y = load(run, pop)
             d = pd.concat([x_all.rename("x"), y.rename("y")], axis=1, join="inner")

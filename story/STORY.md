@@ -130,8 +130,10 @@ highlighted. Both versions drawn (D3):
 | Version | Pair | Programs | Spearman | ≥ 90th in both | IFN set: rank by the lower of the two percentiles |
 |---|---|---|---|---|---|
 | no TF regulons | IBDverse × GCA | 113 | 0.14 | 5 (3 IFN set + IL-27, complement) | 1, 2, 3, 8, 12 of 113 |
+| no TF regulons | IBDverse × GCA re-aligned (intron-incl.) | 113 | 0.36 | 6 (3 IFN set + IL-27, IL-10, complement) | 1, 2, 4, 7, 9 of 113 |
 | no TF regulons | IBDverse × skin | 113 | 0.26 | none | 1, 5, 8, 9, 17 of 113 |
 | with TF regulons | IBDverse × GCA | 558 | 0.10 | 6 (all IFN-type) | 1, 2, 3, 5, 14, 21, 43, 56 of 558 |
+| with TF regulons | IBDverse × GCA re-aligned | 559 | 0.18 | 6 | 1, 2, 4, 7, 8, 12, 23, 62 of 559 |
 | with TF regulons | IBDverse × skin | 561 | −0.04 | 1 (PRDM2) | 3, 13, 19, 25, 46, 72, 82, 92 of 561 |
 
 Reading: the non-TF version makes the point more cleanly. In skin, no
@@ -148,10 +150,15 @@ Analysis still needed before this panel can carry the claim:
    report where the IFN module ranks in each dataset pair. Pre-register the
    bar before looking, e.g. "IFN module in the top 3 of N modules in both
    pairs".
-2. **Same counting mode.** IBDverse counts introns; GCA and skin do not. Re-run
-   GCA on the re-aligned intron-inclusive counts (re-alignment finished
-   2026-11-29; the landscape needs a new extract from `realign/libs`, not yet
-   done). Skin has no re-alignment planned: state it.
+2. **Same counting mode.** [done for GCA, 2026-11-29] `landscape_gca_re_ref`
+   scores GCA from the re-aligned reads (`scripts/program_extract_realigned.py`;
+   postnatal fibroblasts 18 donors / 3.8k cells vs 24 / 4.5k released; Kong
+   2023 and two unpublished sets have no public reads). With matched counting
+   the whole profile agrees better (Spearman 0.14 → 0.36), and all five
+   non-TF IFN programs sit at the 86th–100th percentile in GCA (69th–98th
+   before; JAK-STAT 69 → 89). The scatter now has a middle panel for it; use
+   the re-aligned panel in place of the released one. Skin has no
+   re-alignment planned: state it.
 3. **Reliability beside the scatter.** GCA postnatal fibroblasts do not
    reproduce against themselves (donor split-half 0.04, reliability 0.07);
    fetal + postnatal is 0.20. IBDverse is 0.21–0.46, skin pooled 0.58. Use the
@@ -182,7 +189,7 @@ link, not as confirmation of Bracq.
 | **IFN coupling, healthy vs inflamed** (governing test, D1) | Δρ inflamed − healthy, 5 non-TF IFN programs. **prog/prec crypt OLFM4lo** +0.09 to +0.17, 4 of 5 at q < 0.10 (q 0.006–0.077). **top villus** +0.04 to +0.10, 3 of 5 (q 0.048–0.072). **stem MKI67** +0.18 to +0.28, 2 of 4 (type I IFN q 0.048, IFN-γ CytoSig 0.071). Matched-gene register: 11 of 27 at q < 0.10 (prog/prec 5 of 5). Unchanged: LGR5hi stem (Δρ −0.05 to −0.06), prog crypt OLFM4hi, fibroblasts (coupled in all states). q is one BH over every active non-TF program × population test | memento donor bootstrap, 2000 draws, three-state run (`*__anova3__rho.csv`; table `fig2/tables/2_anova3_rho.csv`) | [have] |
 | IFN coupling, three-state trend | same populations; 9 of 27 IFN tests at q < 0.10 (prog/prec q 0.001–0.04) | same draws | [have] |
 | IFN coupling by state, cell resampling | excess rises healthy → uninflamed → inflamed: top villus 0.045 / 0.077 / 0.137; crypt OLFM4lo 0.024 / 0.048 / 0.127; MKI67 stem 0.012 / 0.032 / 0.094; LGR5hi −0.011 / −0.008 / −0.028 | cells within donor strata; treats the patient groups as fixed, so not the test for contrasts involving healthy donors (D1) | supporting only |
-| **IFN coupling, uninflamed vs inflamed** | must be a within-donor comparison (D1). **Not possible in IBDverse ileum:** one sample per donor; 0 of 66 inflamed / 52 uninflamed CD donors contribute both. The between-patient tests run earlier (nothing passes) are dropped from the main line | paired, cells within donor (to do in GCA, A1b) | [to do] |
+| **IFN coupling, uninflamed vs inflamed** | must be a within-donor comparison (D1). **Not possible in IBDverse ileum:** one sample per donor; 0 of 66 inflamed / 52 uninflamed CD donors contribute both. In GCA paired biopsies, too few patients have enough epithelial cells for coupling; the paired **mean** test is done (below) | paired, within patient | coupling: not feasible; mean: [have] |
 | Not immune contamination | epithelial IFN coupling survives immune-doublet and ambient-Ig filters (crypt inflamed 0.224 → 0.193 / 0.228) | | [have] |
 
 **On "it rises with IBD flares" (after D1, 2026-11-28).** Two different
@@ -209,11 +216,35 @@ contrasts hide in that phrase, and they need different data:
   0.24 vs 0.13 per 10k (inflamed vs uninflamed), Martin 0.076 vs 0.058,
   Parikh 0.17 vs 0.13, Kong colon 0.15 vs 0.18.
 
-The defensible sentence today: *ANTXR2's coupling to interferon programs is
+**Paired result (A1b, 2026-11-29; `scripts/a1b_paired.py` -> `/data/antxr2/a1b/`).**
+Mean expression, within patient, inflamed vs neighbouring uninflamed biopsy;
+per patient × population log2(inflamed / uninflamed) of pooled CP10k, ≥ 20
+cells each side; Martin from the re-aligned reads, Kong and Parikh released.
+- **Epithelium, one value per patient** (mean over its populations): ANTXR2
+  up in 12 of 15 patients, mean +0.55 log2 (1.46×), Wilcoxon p = 0.002.
+  Ileum alone 8 of 10, +0.42, p = 0.010; colon 4 of 5, +0.83, p = 0.19.
+  The ISG score (MX1, ISG15, IFIT1, IFIT3, IFI6, IFI44L, STAT1, IRF7) rises
+  in 14 of 15 (+1.10), so the inflamed side is interferon-high.
+- By population (ileum, all studies): TA 8 of 9 up (+0.75, p = 0.027);
+  enterocytes 7 of 8 (+0.58, p = 0.078); goblet lineages mixed (n.s.).
+- Fibroblasts go the other way in Martin (0 of 4 up, −0.81; n.s.).
+- Across patient × population, the size of the ANTXR2 rise does not track
+  the size of the ISG rise (Spearman 0.17, p = 0.18).
+- Same direction in Martin's released, re-aligned exon-only and re-aligned
+  intron-inclusive counts, so not a counting artefact.
+- Not tested: paired coupling. Too few patients with enough epithelial cells
+  in both biopsies (3–9 per population), and ANTXR2 is sparse in the
+  exon-only Kong counts.
+- Caveat: within-population state shifts (e.g. maturation, which raises
+  ANTXR2 in IBDverse) are not controlled.
+
+The defensible sentence now: *ANTXR2's coupling to interferon programs is
 higher in inflamed Crohn's ileum than in healthy ileum in progenitor,
-proliferating-stem and villus enterocytes, and its expression tracks type I
-interferon activity across samples.* "Flares" waits for the paired test
-(A1b).
+proliferating-stem and villus enterocytes; within the same patient, epithelial
+ANTXR2 expression is higher in inflamed than in neighbouring uninflamed
+mucosa (12 of 15 patients, ~1.5×); and its expression tracks type I
+interferon activity across samples.* The flare claim is about expression
+level, not coupling.
 
 **Two findings from the 2026-11-24/26 work that constrain the wording**
 - **The inflammatory rise is partly cell-wide.** In inflamed epithelium
@@ -471,7 +502,7 @@ Whether panel 2g goes in is decided after these.
 | 2b | Fibroblast cross-dataset scatter, IFN top-right (non-TF version) | [partial]: draft drawn; A2 items 1–3 owed |
 | 2c | Fibroblast IFN level: ρ vs matched genes, rank among programs, three states | [have] numbers; panel [to do] |
 | 2d | Gut epithelium: ANTXR2 mean vs type I score across samples; mean by state (from 1d) | [have] / test [to do] |
-| 2e | Gut epithelium: IFN coupling healthy → inflamed by population (donor bootstrap; `fig2b_simple` or an IFN-only cut of it); paired uninflamed → inflamed when A1b lands | [have] healthy → inflamed; paired [to do] |
+| 2e | Gut epithelium: IFN coupling healthy → inflamed by population (donor bootstrap; `fig2b_simple` or an IFN-only cut of it); paired uninflamed → inflamed ANTXR2 mean, one line per patient (A1b) | [have] both; paired panel [to do] |
 | 2f | Other organs' epithelium | [to do] (A3) |
 | 2g? | Crypt context for Bracq: ANTXR2 low in growth states, tracking the stem-cell Wnt-target program in LGR5hi stem cells (§3.4) | candidate; decided after the §3.4 test plan |
 
@@ -513,8 +544,8 @@ ISREs.
 | # | Analysis | Unlocks | Cost | Inputs |
 |---|---|---|---|---|
 | A1 | **IFN-specific state change in gut epithelium.** Per population, IFN Δρ (healthy → inflamed) minus the median Δρ of all active programs, with the same donor-bootstrap draws (the adapter must keep its draws). Plus a donor-bootstrap test of ANTXR2's mean, inflamed vs healthy, by population | 2e; "more than a general rise" | low: data on disk | `landscape_ref/test_memento/*anova3*`, `fig1/cells/ibdverse.parquet` |
-| A1b | **Paired uninflamed → inflamed** within donor (D1): GCA Martin 2019 (CD ileum, 11 donors; re-aligned counts), Kong 2023 (CD ileum, 6), Parikh 2019 (UC colon, 3). Mean per population first; coupling if detection allows | the "flare" sentence | medium | `fig1/cells/gca_extended.parquet`, re-aligned Martin libraries |
-| A2 | **Fibroblast cross-dataset scatter**: draft done. Still owed: module-level, selection-aware ranking; GCA on re-aligned counts; reliability alongside | 2b; the "consistent across datasets" sentence | medium: GCA re-run after the queue | `landscape_ref`, `landscape_gca_ref`, `landscape_skin_ref` |
+| A1b | [done 2026-11-29, mean; coupling not feasible, §3.2] **Paired uninflamed → inflamed** within donor (D1): GCA Martin 2019 (CD ileum, 11 donors; re-aligned counts), Kong 2023 (CD ileum, 6), Parikh 2019 (UC colon, 3). Mean per population first; coupling if detection allows | the "flare" sentence | medium | `fig1/cells/gca_extended.parquet`, re-aligned Martin libraries |
+| A2 | **Fibroblast cross-dataset scatter**: draft done; GCA re-aligned done 2026-11-29. Still owed: module-level, selection-aware ranking; reliability alongside | 2b; the "consistent across datasets" sentence | medium: GCA re-run after the queue | `landscape_ref`, `landscape_gca_ref`, `landscape_skin_ref` |
 | A3 | **Other organs' epithelium**: dataset search (IFN-high vs IFN-low inflammation), pre-registration, extraction, both readouts | 2f; "epithelium" rather than "gut epithelium" | high: new data | to identify |
 | A4 | **Promoter ISRE across species** vs induction | 3e; "human-specific motif" | low–medium | Ensembl / UCSC orthologous sequence |
 | A5 | **Gut type I bridge**: GSE171620 (Triana 2021, human ileal organoids, astrovirus mock / 4 h / 16 h, endogenous IFN response) | links Figure 2's gut to Figure 3's stimulation | low–medium | GEO |
@@ -625,8 +656,9 @@ Open:
    ANTXR2's fibroblast profile across independent datasets.
 4. In gut epithelium ANTXR2 tracks type I interferon activity, and its
    interferon coupling is higher in inflamed Crohn's than in healthy ileum
-   in progenitor, proliferating-stem and villus enterocytes. Within-patient
-   flare comparison and other organs pending.
+   in progenitor, proliferating-stem and villus enterocytes; within the same
+   patient, epithelial ANTXR2 is ~1.5× higher in inflamed mucosa. Other
+   organs pending.
 5. Stimulation shows ANTXR2 is a weak type I ISG (~2× vs MX1 ~950×), induced
    in human cells but in none of 11 other species, despite a conserved protein.
 6. A human ISRE nominates a mechanism (pending the cross-species check).

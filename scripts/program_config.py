@@ -328,6 +328,16 @@ if LANDSCAPE_ATLAS == "gca":
     LANDSCAPE_POPS = GCA_LANDSCAPE_POPS
     LANDSCAPE_STATES = {"normal": "normal"}
     LANDSCAPE_LINEAGES = GCA_LINEAGES
+elif LANDSCAPE_ATLAS == "gca_re":
+    # GCA re-aligned reads, intron-inclusive (program_extract_realigned.py;
+    # 2026-11-29): same populations as "gca" minus lymphocytes, only cells whose
+    # library was re-aligned. Run with ANTXR2_LANDSCAPE_RUN=ref.
+    LANDSCAPE_WEIGHTS_FROM = LANDSCAPE_OUT
+    LANDSCAPE_CELLS = CELLS_DIR / "landscape_gca_re"
+    LANDSCAPE_OUT = OUT_DIR / "landscape_gca_re"
+    LANDSCAPE_POPS = list(GCA_LINEAGES["epithelial"])
+    LANDSCAPE_STATES = {"normal": "normal"}
+    LANDSCAPE_LINEAGES = {k: v for k, v in GCA_LINEAGES.items() if k != "lymphocyte"}
 elif LANDSCAPE_ATLAS == "skin":
     LANDSCAPE_WEIGHTS_FROM = LANDSCAPE_OUT
     LANDSCAPE_CELLS = SKIN_LANDSCAPE_CELLS
@@ -352,6 +362,11 @@ if LANDSCAPE_RUN == "ref":
         LANDSCAPE_WEIGHTS_FROM = OUT_DIR / "landscape_ref"
         LANDSCAPE_OUT = OUT_DIR / "landscape_gca_ref"
         LANDSCAPE_TARGET_FLOOR = 0.05
+        LANDSCAPE_EXTRA_POPS = [GCA_FIB_FETAL, GCA_FIB_ALL]
+    elif LANDSCAPE_ATLAS == "gca_re":
+        # intron-inclusive like IBDverse, so ANTXR2 keeps the standard floor
+        LANDSCAPE_WEIGHTS_FROM = OUT_DIR / "landscape_ref"
+        LANDSCAPE_OUT = OUT_DIR / "landscape_gca_re_ref"
         LANDSCAPE_EXTRA_POPS = [GCA_FIB_FETAL, GCA_FIB_ALL]
     elif LANDSCAPE_ATLAS == "skin":
         LANDSCAPE_WEIGHTS_FROM = OUT_DIR / "landscape_ref"
