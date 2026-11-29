@@ -358,3 +358,21 @@ IFN-α (q 0.009–0.029) and IFN-β (q < 0.001); none under control, IFN-γ or
 IFN-λ (λ sits high, 82nd–97th, but n.s.). Median rank of the IFN programs: 33
 (control), 11 (α), 11 (β), 38 (γ), 7 (λ) of 111–114. Exon-only by decision
 (within-HTEC comparisons against length-matched genes).
+
+
+## Extended Data: number of matched genes — `scripts/anchor_sensitivity.py` -> `panels/figED_anchor_sensitivity.{svg,png}`
+
+**Title (draft).** The matched-gene percentiles do not depend on using 200
+genes.
+
+**Caption notes.** ANTXR2's percentile for every active non-TF program × state,
+against its 200 matched genes (x; the method) and against 1000 (y), in
+fibroblasts of IBDverse (3 states), the Gut Cell Atlas (postnatal, re-aligned)
+and the dermal atlas. ρ is identical; only the reference set changes. The
+length-matched pool holds 855–1,290 genes per cell type, so 1000 keeps the
+length match but loses the expression match (matched genes then span about
+4,000-fold in expression); most programs drift upward, which is why 200, the
+closest on expression, is the conservative choice. IFN programs violet.
+Spearman 0.90 / 0.73 / 0.90 in these panels; 0.73–0.99 over all cells and
+datasets (summary.csv). The "all length-matched genes" run gives the same
+picture.

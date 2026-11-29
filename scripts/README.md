@@ -57,6 +57,7 @@ section "Running it".
 | `program_landscape_ref_controls.py` | ECM-role control genes against their own anchors |
 | `program_landscape_ref_donor_split.py` | donor split-half reliability |
 | `program_landscape_ref_scatter.py` | cross-dataset scatter (starting point for story A2) |
+| `anchor_sensitivity.py` | the landscape scoring rerun with 1000 and all length-matched genes in isolated directories, percentiles compared with the 200-gene method; Extended Data panel |
 
 ## Figure 2 (`/data/antxr2/fig2/`)
 

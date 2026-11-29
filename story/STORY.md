@@ -201,6 +201,21 @@ ceiling, not as different biology.
 - **Shared composition axis:** fibroblast IFN coupling (ρ and excess) is
   unchanged when cells are stratified within donor by long-gene share or
   mito + ribo share.
+- **Number of matched genes (sensitivity, 2026-11-29; user: "200 genes might
+  not be enough"; decision: keep 200).** The length-matched pool (within 0.15
+  log10 of ANTXR2's span, above the expression floor) holds only 855–1,290
+  genes per cell type, and the 200 are its closest on expression (within ~3×
+  of ANTXR2). Rerunning the scoring with 1000 and with every length-matched
+  gene (`scripts/anchor_sensitivity.py` ->
+  `program_coexpr/output/anchor_sensitivity/summary.csv`; Extended Data
+  `figED_anchor_sensitivity`): percentiles agree (Spearman, 200 vs 1000:
+  IBDverse 0.80–0.99, median 0.94; GCA 0.73–0.96, 0.87; skin 0.86–0.95,
+  0.90). Fibroblast IFN programs hold or rise: IBDverse 91–100 → 94–100th,
+  GCA 86–100 → 91–100th, skin 62–87 → 84–94th. With 1000 the expression
+  match is lost (matched genes span ~4,000-fold in expression) and most
+  programs drift upward, clearest in skin, so 200 is the conservative set.
+  Significance never rested on the count: p-values come from the donor
+  bootstrap of the excess, not from ANTXR2's rank.
 
 Optional, not done: Tabula Sapiens fibroblasts pooled across tissues as a third
 dataset (intron-inclusive, like IBDverse). Check the cell count first.
@@ -213,8 +228,10 @@ cells; our earlier pre-registered Wnt test (H1) failed, and the §3.4 tests do
 not support a specific stem-cell Wnt link.
 
 **Note the complementarity.** In our data, LGR5hi stem cells are the one
-epithelial population with no IFN coupling (below matched genes in every
-state) and no change in mean with inflammation. The human IFN link sits in
+epithelial population with no IFN coupling (below its 200 matched genes in
+every state, 9–39th percentile; with 1000 or all length-matched genes it
+sits at their middle, 28–60th, so say "no IFN coupling", not "below matched
+genes") and no change in mean with inflammation. The human IFN link sits in
 progenitors and differentiated cells, not in Bracq's compartment. Present
 this as a different arm of the inflammation link, not as confirmation of
 Bracq.
