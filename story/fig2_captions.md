@@ -296,12 +296,12 @@ the program's genes with PC1 weights (top 6 shown; strip = 36 real cells,
 sorted). (3) ANTXR2 and 200 genes matched to it on genomic span and expression
 are each correlated with the score across cells, corrected for counting noise
 (memento). (4) ANTXR2's ρ (0.20) among the matched genes' ρ (histogram, the
-real 200 values; mean −0.01): 91st percentile, excess +0.21. Bottom: every
-program (118 non-TF) × population × state is scored this way, and each number
-is asked three questions: above its matched genes (excess > 0, donor bootstrap;
+real 200 values; mean −0.01): 91st percentile, excess +0.21. Right: this is
+repeated for every program (118 non-TF) × cell type × state; donors are pooled
+within an estimate and resampled (bootstrap) for every test; BH over all
+program × cell type tests. The three uses: above its matched genes (excess > 0;
 2b, 2c), the same in another dataset (2b), changed with inflammation (Δρ
-inflamed − healthy, donor bootstrap; Figure 3). FDR: BH over all program ×
-population tests. The ANTXR2 value is recomputed here and checked against the
+inflamed − healthy; Figure 3). The ANTXR2 value is recomputed here and checked against the
 landscape table.
 
 ### 2c — `scripts/fig2c_fib_ifn.py` -> `panels/fig2c_fib_ifn.{svg,png}`, `tables/2c_fib_ifn.csv`

@@ -14,8 +14,8 @@ against landscape_ref/coupling.csv:
               (memento, the landscape's settings)
   4 compare   the 200 matched genes' rho (histogram) with ANTXR2's marked:
               percentile and excess (rho minus the matched genes' mean)
-Bottom band: the three questions every such number is tested against, with the
-test and the panel that shows it. Explanations live in the caption
+Right: what is repeated (every program x cell type x state; donors are pooled
+within an estimate and resampled for tests). Explanations live in the caption
 (story/fig2_captions.md), not in the drawing.
 
     PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2a_screen.py [--recompute]
@@ -47,6 +47,7 @@ H5AD = "/data/antxr2/raw/ibdverse/ibdverse.h5ad"
 CELLS = Path("/data/antxr2/fig1/cells/ibdverse.parquet")
 SEQ = ["#f0efec", "#d9d3f5", "#b3a8ec", "#8c7de2", "#6250d6", "#3f2fa8"]   # violet ramp for the score strip
 PANEL_BG = "#f4f3f0"
+SX, Y0 = 0.86, 0.32      # the four steps use the left 86% of the width; the bottom 35% was the old test band
 
 
 def compute():
@@ -92,20 +93,20 @@ def umap(ax):
 
 
 def arrow(L, a, b, label=None, dy=0.02):
-    L.add_patch(FancyArrowPatch(a, b, transform=L.transAxes, arrowstyle="-|>", mutation_scale=7, lw=0.7,
+    L.add_patch(FancyArrowPatch(a, b, transform=L.transData, arrowstyle="-|>", mutation_scale=7, lw=0.7,
                                 color=F.INK2, clip_on=False))
     if label:
-        L.text((a[0] + b[0]) / 2, max(a[1], b[1]) + dy, label, transform=L.transAxes, ha="center", va="bottom",
+        L.text((a[0] + b[0]) / 2, max(a[1], b[1]) + dy, label, transform=L.transData, ha="center", va="bottom",
                fontsize=5.2, color=F.INK2, style="italic")
 
 
 def step(L, x, y, n, head):
-    L.text(x, y, f"{n}", transform=L.transAxes, fontsize=7, fontweight="bold", color=ACCENT, va="top")
-    L.text(x + 0.018, y, head, transform=L.transAxes, fontsize=6.4, fontweight="bold", color=F.INK, va="top")
+    L.text(x, y, f"{n}", transform=L.transData, fontsize=7, fontweight="bold", color=ACCENT, va="top")
+    L.text(x + 0.018, y, head, transform=L.transData, fontsize=6.4, fontweight="bold", color=F.INK, va="top")
 
 
 def note(L, x, y, s, **kw):
-    L.text(x, y, s, transform=L.transAxes, fontsize=kw.pop("fontsize", 5.3), color=kw.pop("color", F.INK2),
+    L.text(x, y, s, transform=L.transData, fontsize=kw.pop("fontsize", 5.3), color=kw.pop("color", F.INK2),
            linespacing=1.35, **kw)
 
 
@@ -113,16 +114,19 @@ def main():
     ex = json.loads(CACHE.read_text()) if CACHE.exists() and "--recompute" not in sys.argv else compute()
     anc = np.array(ex["anchors"])
     excess = ex["rho"] - anc.mean()
-    fig = plt.figure(figsize=(7.0, 3.0))
-    L = fig.add_axes([0, 0, 1, 1])
+    fig = plt.figure(figsize=(7.0, 3.0 * (1 - Y0)))
+    L = fig.add_axes([0, 0, SX, 1])
     L.axis("off")
     L.set_xlim(0, 1)
-    L.set_ylim(0, 1)
+    L.set_ylim(Y0, 1)
+
+    def A(r):      # sub-axes placed in the drawing's own 0-1 coordinates
+        return fig.add_axes([r[0] * SX, (r[1] - Y0) / (1 - Y0), r[2] * SX, r[3] / (1 - Y0)])
     top, mid = 0.97, 0.69
 
     # 1 cells
     step(L, 0.035, top, 1, "Pick cells")
-    au = fig.add_axes([0.03, 0.47, 0.16, 0.41])
+    au = A([0.03, 0.47, 0.16, 0.41])
     umap(au)
     note(L, 0.133, 0.51, "fibroblasts", ha="left", va="center", color=F.INK, fontsize=5.4)
     note(L, 0.11, 0.45, f"one population, one state\n(here: ileal fibroblasts,\nhealthy; {ex['n_cells']:,} cells, "
@@ -131,7 +135,7 @@ def main():
 
     # 2 score a program
     step(L, 0.26, top, 2, "Score a program")
-    aw = fig.add_axes([0.315, 0.6, 0.11, 0.25])
+    aw = A([0.315, 0.6, 0.11, 0.25])
     tw = pd.Series(ex["top_weights"])[::-1]
     aw.barh(np.arange(len(tw)), tw.values, height=0.65, color=NEUTRAL, lw=0)
     aw.set_yticks(np.arange(len(tw)))
@@ -144,7 +148,7 @@ def main():
          va="bottom")
     arrow(L, (0.355, 0.585), (0.355, 0.5), None)
     note(L, 0.362, 0.543, "weighted sum", va="center", style="italic", fontsize=5.2)
-    asc = fig.add_axes([0.265, 0.435, 0.18, 0.05])
+    asc = A([0.265, 0.435, 0.18, 0.05])
     asc.imshow(np.array(ex["score_sample"])[None, :], aspect="auto", cmap=LinearSegmentedColormap.from_list("v", SEQ))
     asc.set_xticks([])
     asc.set_yticks([])
@@ -158,22 +162,22 @@ def main():
     note(L, 0.6, 0.86, "across cells, noise-corrected (memento)", ha="center", va="center", style="italic",
          fontsize=5.2)
     L.add_patch(FancyBboxPatch((0.515, 0.715), 0.17, 0.08, boxstyle="round,pad=0.004,rounding_size=0.01",
-                               transform=L.transAxes, fc=F.SURF, ec=ACCENT, lw=1.0))
-    L.text(0.525, 0.755, "ANTXR2", transform=L.transAxes, fontsize=6.2, fontweight="bold", color=ACCENT,
+                               transform=L.transData, fc=F.SURF, ec=ACCENT, lw=1.0))
+    L.text(0.525, 0.755, "ANTXR2", transform=L.transData, fontsize=6.2, fontweight="bold", color=ACCENT,
            va="center")
-    L.text(0.677, 0.755, f"ρ = {ex['rho']:.2f}", transform=L.transAxes, fontsize=6.2, color=ACCENT, va="center",
+    L.text(0.677, 0.755, f"ρ = {ex['rho']:.2f}", transform=L.transData, fontsize=6.2, color=ACCENT, va="center",
            ha="right")
     for k in (2, 1, 0):
         L.add_patch(FancyBboxPatch((0.515 + 0.006 * k, 0.545 - 0.02 * k), 0.17, 0.08,
-                                   boxstyle="round,pad=0.004,rounding_size=0.01", transform=L.transAxes,
+                                   boxstyle="round,pad=0.004,rounding_size=0.01", transform=L.transData,
                                    fc=PANEL_BG, ec=NEUTRAL, lw=0.6))
-    L.text(0.525, 0.585, "200 matched genes", transform=L.transAxes, fontsize=6.0, color=F.INK, va="center")
+    L.text(0.525, 0.585, "200 matched genes", transform=L.transData, fontsize=6.0, color=F.INK, va="center")
     note(L, 0.6, 0.47, "a ρ for each; same genomic\nspan and expression as ANTXR2", ha="center", va="top")
     arrow(L, (0.7, mid), (0.75, mid), "compare")
 
     # 4 compare
     step(L, 0.76, top, 4, "Place ANTXR2 among them")
-    ah = fig.add_axes([0.775, 0.515, 0.205, 0.32])
+    ah = A([0.775, 0.515, 0.205, 0.32])
     bins = np.linspace(min(anc.min(), -0.3), max(anc.max(), ex["rho"]) + 0.02, 26)
     ah.hist(anc, bins=bins, color=NEUTRAL, lw=0)
     ah.axvline(ex["rho"], color=ACCENT, lw=1.3)
@@ -193,21 +197,12 @@ def main():
     note(L, 0.877, 0.41, f"percentile {ex['pct']:.0f}\nexcess +{excess:.2f} (ρ minus their mean)",
          ha="center", va="top", color=F.INK, fontsize=5.6)
 
-    # bottom band: the three tests
-    L.plot([0.03, 0.98], [0.3, 0.3], color=F.GRID, lw=0.6, transform=L.transAxes)
-    note(L, 0.035, 0.255, "Repeated for every program\n(118) × population × state;\neach number is tested\n"
-         "three ways", va="top", color=F.INK, fontsize=5.6)
-    tests = [("Above its matched genes?", "excess > 0,\ndonor bootstrap", "Fig. 2b, 2c"),
-             ("Same in another dataset?", "percentile in IBDverse vs\nGut Cell Atlas, skin", "Fig. 2b"),
-             ("Changes with inflammation?", "Δρ inflamed − healthy,\ndonor bootstrap", "Fig. 3")]
-    for i, (q, how, where) in enumerate(tests):
-        x0 = 0.225 + i * 0.255
-        L.add_patch(FancyBboxPatch((x0, 0.035), 0.24, 0.215, boxstyle="round,pad=0.004,rounding_size=0.015",
-                                   transform=L.transAxes, fc=PANEL_BG, ec=F.GRID, lw=0.6))
-        L.text(x0 + 0.012, 0.225, q, transform=L.transAxes, fontsize=6.0, fontweight="bold", color=F.INK, va="top")
-        note(L, x0 + 0.012, 0.165, how, va="top", fontsize=5.4)
-        L.text(x0 + 0.228, 0.05, where, transform=L.transAxes, fontsize=5.6, color=ACCENT, va="bottom", ha="right",
-               fontweight="bold")
+    # right: what is repeated
+    fig.add_artist(plt.Line2D([SX + 0.012, SX + 0.012], [0.1, 0.93], color=F.GRID, lw=0.8))
+    fig.text(SX + 0.028, 0.86, "Repeated\nfor every\nprogram (118)\n× cell type\n× state", fontsize=6.0,
+             fontweight="bold", color=F.INK, va="top", linespacing=1.35)
+    fig.text(SX + 0.028, 0.4, "donors resampled\nfor every test;\nBH across all\nprogram × cell\ntype tests",
+             fontsize=5.3, color=F.INK2, va="top", linespacing=1.35)
     png = FIG / "panels/fig2a_screen.png"
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)
