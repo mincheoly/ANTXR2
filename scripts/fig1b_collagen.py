@@ -13,11 +13,12 @@ gingiva / oral mucosa, intestine). Under the axis, a source matrix shows which
 datasets contribute to each organ (filled = intron-counted, hollow = exon-only,
 converted).
 
-Everything is on the intron-inclusive scale (Tabula Sapiens, IBDverse), the
-scale all atlases will share once the GCA libraries are re-aligned. Until then,
-exon-only datasets (GCA, dermal atlas) are converted with the factors measured on
-the same reads (gingival fibroblasts, 3' v3; gca_realign_factors.py). Re-run
-after the re-alignment: GCA then uses its own counts.
+Everything is on the intron-inclusive scale (Tabula Sapiens, IBDverse). GCA
+small-intestine fibroblasts use their own re-aligned, intron-inclusive counts
+(fig1_realigned_cells.py; 2026-11-29). The rest of GCA (organs that were not
+re-aligned) and the dermal atlas are converted donor by donor with the factors
+measured on the same reads, matched to the donor's chemistry (median over the
+re-aligned fibroblast libraries: 55 3' v2, 3 3' v3, 21 5'; fig1_tables.factor_table).
 
     -> /data/antxr2/fig1/panels/fig1b_collagen.{svg,png}
 """
@@ -50,10 +51,11 @@ rng = np.random.default_rng(0)
 
 def donor_values():
     d = pd.read_csv(ROOT / "tables/1bc_fibroblasts_donors.csv")
-    f = T.intron_factor("Fibroblast", ["ANTXR2"] + COL6)
-    print("fibroblast factors (exon -> intron-inclusive, log2):", f.round(2).to_dict())
+    f = T.factor_table("Fibroblast", ["ANTXR2"] + COL6)
+    print("fibroblast factors by chemistry (exon -> intron-inclusive, log2):\n", f.round(2).to_string())
     exon = (d.cls == "exon").values
-    up = lambda g: np.where(exon, 2 ** f[g], 1.0)   # noqa: E731
+    chem = d.assay.map(T.chem_of).values
+    up = lambda g: np.where(exon, 2 ** f[g].reindex(chem).values, 1.0)   # noqa: E731
     d["antxr2"] = d.cp10k_ANTXR2 * up("ANTXR2")
     d["col6"] = sum(d[f"cp10k_{g}"] * up(g) for g in COL6)
     d["ratio"] = sum(d[f"sum_{g}"] * up(g) for g in COL6) / (d.sum_ANTXR2 * up("ANTXR2"))
@@ -70,7 +72,7 @@ def summarise(d):
     rows = []
     for organ, q in d.groupby("organ"):
         parts = {a: g for a, g in q.groupby("atlas")}
-        r = dict(organ=organ, sources=list(parts), converted={a: bool(g.converted.iloc[0]) for a, g in parts.items()},
+        r = dict(organ=organ, sources=list(parts), converted={a: bool(g.converted.mean() > 0.5) for a, g in parts.items()},
                  hfs=organ in HFS, n=len(q))
         for col, geo, _ in ROWS:
             vals = {a: (np.log(g[col][g[col] > 0].values) if geo else g[col].dropna().values) for a, g in parts.items()}
@@ -153,7 +155,7 @@ def main():
          Line2D([], [], marker="o", ls="", ms=4.5, mfc=OTHER, mec=OTHER),
          Line2D([], [], marker="o", ls="", ms=4.5, mfc=P.SURF, mec=OTHER, mew=1.1)]
     ax_c.legend(h, ["HFS-involved (a priori)", "other", "source: intron-counted",
-                    "source: exon-only, converted until re-alignment"], loc="lower right", ncol=4, fontsize=6.2,
+                    "source: exon-only, converted"], loc="lower right", ncol=4, fontsize=6.2,
                 frameon=False, handletextpad=0.3, columnspacing=0.9, bbox_to_anchor=(1, 1.02))
     fig.text(0.01, 0.985, "b", fontsize=10, fontweight="bold", va="top")
     out = Path(__import__("os").environ.get("FIG1_PANELS", ROOT / "panels")) / "fig1b_collagen.png"

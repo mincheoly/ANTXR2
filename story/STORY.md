@@ -60,10 +60,12 @@ Unchanged in substance. Built: `scripts/fig1_*.py`, panels in
 | 1b | Fibroblast ANTXR2 and COL6/ANTXR2 by organ (19 organs, intron-inclusive scale). | [have] |
 | S1 | Counting-mode calibration: intron counting inflates long genes, by cell type. | [have] |
 
-**The Figure 1 → 2 hinge, in numbers (1b).** On COL6/ANTXR2, gingiva is 4.2×
-the median organ (69) and skin 2.5× (41), ranks 1 and 2 of 19. The two
-HFS-involved intestinal sites sit at the median: large intestine 15.8 (rank
-12, 0.95×), small intestine 15.5 (rank 14, 0.93×). That is the precise sense
+**The Figure 1 → 2 hinge, in numbers (1b; rebuilt 2026-11-29 on the
+re-alignment).** On COL6/ANTXR2, gingiva is 3.7× the median organ (60) and
+skin 2.4× (39), ranks 1 and 2 of 19. The two HFS-involved intestinal sites
+sit at the median: small intestine 16.3 (rank 10, 1.00×), large intestine
+16.0 (rank 12, 0.98×). Before the rebuild: gingiva 69 (4.2×), skin 41
+(2.5×), small intestine 15.5, large intestine 15.8; the reading is unchanged. That is the precise sense
 in which gut is "unrevealing": the ratio that fits skin and gingiva says
 nothing about the gut, so we asked what else ANTXR2 co-varies with there. It
 holds within single datasets too (D4).
@@ -75,9 +77,19 @@ Wording guardrails:
 - Panel 1b claims consistency with known HFS biology, not collagen
   biology. No composite vulnerability score.
 
-Pending: **[partial]** 1b converts exon-only GCA values with measured factors.
-Re-run on GCA's own intron-inclusive counts when the re-alignment finishes
-(122 libraries done; the queue was still running on 2026-11-28).
+Done 2026-11-29 (re-alignment finished, 122 libraries; `story/realign_results.md`):
+- GCA small-intestine fibroblasts now use their own intron-inclusive counts
+  (5 donors re-aligned; 2 not re-aligned stay converted). The re-aligned
+  exon-only count of the same cells reproduces the released values (ANTXR2
+  0.62 vs 0.63 CP10k; COL6/ANTXR2 5.21 vs 5.21), and counting introns moves
+  ANTXR2 +0.55 log2 on them, close to the library-median factor (+0.61).
+- Only small intestine was re-aligned. Gingiva, colon, stomach, oesophagus,
+  salivary gland (GCA) and the dermal atlas stay converted, now donor by donor
+  with chemistry-matched factors from the full set (fibroblast ANTXR2: 3′ v2
+  +0.61, 55 libraries; 3′ v3 +0.73, 3; 5′ +0.26, 21), replacing the single
+  gingiva library (+0.53). The 3′ v3 factor rests on 3 libraries; gingiva
+  is half 3′ v3, so its value carries that uncertainty.
+- S1 rebuilt on the full set (`scripts/fig1_s1_calibration.py`).
 
 ---
 
@@ -137,8 +149,9 @@ Analysis still needed before this panel can carry the claim:
    bar before looking, e.g. "IFN module in the top 3 of N modules in both
    pairs".
 2. **Same counting mode.** IBDverse counts introns; GCA and skin do not. Re-run
-   GCA on the re-aligned intron-inclusive counts (queue nearly done). Skin has
-   no re-alignment planned: state it.
+   GCA on the re-aligned intron-inclusive counts (re-alignment finished
+   2026-11-29; the landscape needs a new extract from `realign/libs`, not yet
+   done). Skin has no re-alignment planned: state it.
 3. **Reliability beside the scatter.** GCA postnatal fibroblasts do not
    reproduce against themselves (donor split-half 0.04, reliability 0.07);
    fetal + postnatal is 0.20. IBDverse is 0.21–0.46, skin pooled 0.58. Use the

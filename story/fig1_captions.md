@@ -34,11 +34,14 @@ consistent with HFS skin and gum pathology.
   (2,000 draws); capped bars. Fold labels on COL6/ANTXR2 = organ / median organ
   (median organ 17; no median line is drawn).
 - COL6/ANTXR2 = (COL6A1+COL6A2+COL6A3) / ANTXR2, per-donor pooled UMI ratio.
-- All values on the intron-inclusive scale. Exon-only datasets (GCA, dermal
-  atlas) are converted with factors measured on the same reads (gingival
-  fibroblasts, 3′ v3: ANTXR2 +0.53, COL6A1–3 −0.07 to −0.28 log2) and shown as
-  hollow source dots until the GCA re-alignment replaces them (dermal atlas stays
-  converted).
+- All values on the intron-inclusive scale. GCA small-intestine fibroblasts
+  use their own re-aligned intron-inclusive counts (STARsolo GeneFull_Ex50pAS;
+  5 of 7 donors; filled source dot). Datasets without re-aligned reads (the
+  other GCA organs, dermal atlas) are converted donor by donor with factors
+  measured on the same reads, matched to chemistry (median over re-aligned
+  fibroblast libraries; ANTXR2 +0.61 / +0.73 / +0.26 log2 for 3′ v2 / 3′ v3 /
+  5′; COL6A1–3 −0.04 to −0.50) and shown as hollow source dots.
+- Fold labels: gingiva 3.7×, skin 2.4× the median organ (median 16.3).
 - Red = HFS involvement fixed a priori (skin, gingiva / oral mucosa, small and
   large intestine). The ratio tracks the skin and gum involvement, not the
   intestinal one; intestines stay red on purpose (honest reading).
@@ -124,11 +127,16 @@ highest in differentiated absorptive cells, in both intestines.
 **Title.** Counting intronic reads shifts genes by genomic length and cell type;
 the measured shifts explain the cross-atlas differences.
 
-**Caption notes.** Same reads counted with STARsolo Gene vs GeneFull_Ex50pAS
-(3 GCA libraries: 2 sigmoid 3′ v2, 1 gingiva 3′ v3); chemistry-matched factors
-predict TS/IBDverse vs GCA 3′ v3 ratios at slope 0.86–1.11 and remove most of
-the length trend; ANTXR2 residual: epithelium unremarkable, fibroblasts
-+0.7–1.2 log2 (tissue or platform, unresolved).
+**Caption notes.** Rebuilt 2026-11-29 on the full re-alignment (122 GCA
+libraries; factors from 103). (a) Same reads counted with STARsolo Gene vs
+GeneFull_Ex50pAS: the shift tracks genomic span (fibroblasts, 55 3′ v2
+libraries, ρ 0.81). (b) ANTXR2's shift per library: epithelium +1.15 vs
+fibroblasts +0.61 (3′ v2 medians), so exon-only data under-represent epithelial
+ANTXR2 relative to fibroblast; 5′ chemistries shift less. (c) Chemistry-matched
+factors predict TS / GCA 3′ v2 fibroblast ratios (ρ 0.64, slope 1.10).
+(d) Correction removes most of the length trend; ANTXR2 keeps a residual of
++0.7 to +1.8 log2 (3′ v2) that the factors do not explain, so absolute levels
+stay within-class only. 3′ v3 factors rest on 2 libraries (indicative).
 
 ## Open
 - 1a body-wide label placement and the old `fig1_panels.py` assembled Figure 1

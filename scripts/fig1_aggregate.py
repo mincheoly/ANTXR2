@@ -27,14 +27,18 @@ ANNOT = {
     "gca_extended": "level_3_annot",
     "skin_fibroblast": "cluster_robust",
     "ibdverse": "author_cell_type",
+    "gca_realigned": "level_3_annot",          # fig1_realigned_cells.py: re-aligned GCA reads,
+    "gca_realigned_exon": "level_3_annot",     # intron-inclusive and exon-only
 }
 # atlas -> obs column for tissue at the resolution we want
-TISSUE = {"gca_healthy": "organ_groups", "gca_extended": "organ_groups"}
+TISSUE = {a: "organ_groups" for a in ("gca_healthy", "gca_extended", "gca_realigned", "gca_realigned_exon")}
 # atlas -> extra per-unit grouping columns (disease state beyond `disease`)
 EXTRA = {"ibdverse": ["author_inflammation_status", "author_cell_type_category"],
          "skin_fibroblast": ["Author", "development_stage"],
          "gca_extended": ["study", "age_unified", "level_1_annot", "level_2_annot"],
          "gca_healthy": ["study", "age_unified", "level_1_annot", "level_2_annot"],
+         "gca_realigned": ["study", "age_unified", "level_1_annot", "level_2_annot"],
+         "gca_realigned_exon": ["study", "age_unified", "level_1_annot", "level_2_annot"],
          "tabula_sapiens": ["compartment", "tissue_in_publication"]}
 KEYS = ["atlas", "donor", "tissue", "cell_type", "annot", "assay", "suspension", "disease", "extra"]
 

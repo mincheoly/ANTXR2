@@ -15,8 +15,9 @@ Interpreters: the Figure 1 rebuild and the re-alignment use
 | Script | Makes |
 |---|---|
 | `fig1_extract.py` | per-cell counts for a gene panel, streamed from each atlas h5ad -> `cells/` |
+| `fig1_realigned_cells.py` | the same per-cell table from the re-aligned GCA reads (intron-inclusive `gca_realigned`, exon-only `gca_realigned_exon`) |
 | `fig1_aggregate.py` | donor × cell-type units -> `donor_units.parquet` |
-| `fig1_tables.py` | tables (platform test, 1a, 1b/c, gut MRC2) and the intron-counting correction; also a library |
+| `fig1_tables.py` | tables (platform test, 1a, 1b/c, gut MRC2) and the chemistry-matched intron-counting factors (`factor_table`); also a library |
 | `fig1_panels.py` | shared style, `save()` (SVG + PNG), panel letters. Its own `main()` is the superseded a–e layout |
 | `fig1a_dots.py` | 1a: body pictogram + tissue × cell-group dot plot |
 | `fig1b_collagen.py` | 1b: fibroblast ANTXR2 and COL6/ANTXR2 by organ |
@@ -67,6 +68,15 @@ section "Running it".
 | `fig2_fib_scatter.py` | fibroblast cross-dataset scatter (IBDverse vs GCA, vs skin), with and without TF regulons (draft 2b) |
 
 Captions and method notes: `story/fig2_captions.md`.
+
+## Bracq / growth-axis tests (`/data/antxr2/bracq/`)
+
+| Script | Makes |
+|---|---|
+| `bracq_tests.py` | tests 5-7 of the STORY.md 3.4 plan (`robust`, `growth`, `fetal_extract`, `fetal`), plus `genes` (every gene vs the Wnt sets) and `null` (random genes x random programs) |
+| `bracq_genes_plot.py`, `bracq_null_plot.py` | the two diagnostic figures -> `bracq/panels/` |
+
+Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
 
 ## Figure 3 (`/data/antxr2/program_coexpr/output/`)
 

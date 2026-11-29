@@ -128,6 +128,11 @@ def fib_rows(u):
            & (u.x0 == "Stromal")].assign(group=lambda d: d.x1.str.replace("_", " ").str.capitalize(), cls="intron")
     gca = u[(u.atlas == "gca_healthy") & u.x1.isin(ADULT) & (u.x3 == "Fibroblast")] \
         .assign(group=lambda d: d.tissue.str.replace("_", " ").str.capitalize(), cls="exon")
+    # re-aligned GCA reads (fig1_realigned_cells.py), intron-inclusive: they replace
+    # the released counts of the same donors (only small intestine was re-aligned)
+    re = u[(u.atlas == "gca_realigned") & u.x1.isin(ADULT) & (u.x3 == "Fibroblast")] \
+        .assign(atlas="gca_healthy", group=lambda d: d.tissue.str.replace("_", " ").str.capitalize(), cls="intron")
+    gca = pd.concat([gca[~(gca.group + "|" + gca.donor).isin(set(re.group + "|" + re.donor))], re])
     skin = u[(u.atlas == "skin_fibroblast") & (u.disease == "normal") & u.assay.str.startswith("10x 3'")
              & ~u.x1.str.contains("trimester|post-fertilization|fetal|unknown", na=True)] \
         .assign(group="Skin (dermal atlas)", cls="exon")
@@ -137,21 +142,31 @@ def fib_rows(u):
 
 
 FACTORS = Path("/data/antxr2/realign/factors/factors.parquet")
-V3_SAMPLES = {"GSM5005046"}          # gingiva, 10x 3' v3 (matches TS and IBDverse)
+LIBRARIES = Path("/data/antxr2/realign/libraries_inscope.csv")
+V3_SAMPLES = {"GSM5005046"}          # pre-queue gingiva library, 10x 3' v3 (not in libraries_inscope)
 
 
-def intron_factor(group, genes):
-    """Measured log2 library-share shift from counting intronic reads, per gene,
-    for a GCA cell group (Fibroblast / Endothelial / Myeloid / Epithelial):
-    3' v3 library where it has the gene, else the mean of the 3' v2 libraries."""
+def chem_of(assay):
+    """Factor chemistry for a unit's assay: 3' v3, 3' (v1/v2), or 5' (any)."""
+    a = str(assay)
+    return "3' v3" if "3' v3" in a else ("5'" if "5'" in a else "3' v2")
+
+
+def factor_table(group, genes):
+    """Measured log2 library-share shift from counting intronic reads (re-aligned
+    GCA libraries, gca_realign_factors.py), median over the libraries of each
+    chemistry: rows 3' v2 / 3' v3 / 5', columns genes. 2026-11-29: 103 libraries
+    (fibroblasts: 55 3' v2, 3 3' v3, 21 5'), replacing the single gingiva library."""
     f = pd.read_parquet(FACTORS)
-    f = f[f.group == group]
-    out = {}
-    for g in genes:
-        q = f[f.gene == g]
-        v3 = q[q["sample"].isin(V3_SAMPLES)]
-        out[g] = float(v3.lf_share.mean()) if len(v3) else (float(q.lf_share.mean()) if len(q) else np.nan)
-    return pd.Series(out)
+    f = f[(f.group == group) & f.gene.isin(genes)]
+    lib = pd.read_csv(LIBRARIES).set_index("sampleID").assay
+    f = f.assign(chem=[chem_of("10x 3' v3" if s in V3_SAMPLES else lib.get(s, "")) for s in f["sample"]])
+    return f.groupby(["chem", "gene"]).lf_share.median().unstack().reindex(columns=genes)
+
+
+def intron_factor(group, genes, chem="3' v3"):
+    """One chemistry's factors as a Series (default 3' v3, the TS / IBDverse chemistry)."""
+    return factor_table(group, genes).loc[chem]
 
 
 def correct_intron(df, factor, cls_col="cls"):
@@ -174,6 +189,10 @@ def correct_intron(df, factor, cls_col="cls"):
 def fig1bc(u):
     d = fib_rows(u)
     t, don = summarise(d, ["cls", "atlas", "group"])
+    main_assay = (d.groupby(["cls", "atlas", "group", "donor", "assay"], observed=True).n_cells.sum()
+                  .reset_index().sort_values("n_cells").drop_duplicates(["cls", "atlas", "group", "donor"], keep="last")
+                  .drop(columns="n_cells"))
+    don = don.merge(main_assay, on=["cls", "atlas", "group", "donor"], how="left")
     fac = intron_factor("Fibroblast", ["ANTXR2", "ANTXR1", "MRC2"] + COL6)
     print("fibroblast intron factors:", fac.round(2).to_dict())
     t, don = correct_intron(t, fac), correct_intron(don, fac)

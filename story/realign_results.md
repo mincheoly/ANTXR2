@@ -112,3 +112,18 @@ queue's npz; before that they only handled the 3 pre-queue `Solo.out` samples,
 and `validate.py` silently dropped every library outside its hardcoded
 `SAMPLE_CHEM`, resting the whole comparison on 2 fibroblast and 1 epithelial
 sample.
+
+## 6. Downstream: Figure 1 rebuilt (2026-11-29)
+
+- `scripts/fig1_realigned_cells.py` turns the 105 libraries with healthy-reference
+  cells (165,164 cells) into Figure 1 per-cell tables, intron-inclusive and exon-only.
+- Only adult small-intestine fibroblasts among Figure 1's GCA inputs were
+  re-aligned (5 of 7 donors at >= 20 cells). On those donors the exon re-count
+  matches the release (ANTXR2 0.62 vs 0.63 CP10k), and intron counting moves
+  ANTXR2 +0.55 log2.
+- 1b: GCA small intestine uses its own intron-inclusive counts; other GCA organs
+  and the dermal atlas are converted with chemistry-matched medians from this
+  run. Gingiva 69 -> 60 (4.2x -> 3.7x the median organ), skin 41 -> 39; both
+  intestines at the median. Old tables and panels kept in
+  `fig1/{tables,panels}_pre_realign_2026-11-29/`.
+- S1 rebuilt on all libraries.
