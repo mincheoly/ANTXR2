@@ -304,8 +304,10 @@ acts through CMG2–LRP6, so restitution fails. Baseline guts are normal.
   program:** ρ +0.26 to +0.27, 66th–86th matched-gene percentile, in all
   three states. This is the only epithelial population where it is above
   matched genes on that program (stem MKI67 7–60, prog/prec OLFM4lo 6–8).
-  PROGENy WNT coupling in LGR5hi falls with inflammation (ρ 0.47 → 0.38 →
-  0.32; 78th → 18th percentile), untested.
+  The other Wnt sets do not carry this. In this data they mostly track
+  immune, proliferation or pathway-machinery genes ("Wnt gene sets" below),
+  so their changes with inflammation (e.g. PROGENy WNT in LGR5hi, 78th →
+  18th percentile) are not read as Wnt signalling.
 - **Bracq's fetal-like YAP program is inactive in every IBDverse epithelial
   population** (activity SD < 0.2). The regenerative state where their
   phenotype appears is not sampled, so the transition itself cannot be
@@ -339,6 +341,115 @@ while sitting away from growth programs in progenitors. Supporting work:
     (already on disk; check the YAP_fetal program's activity first), or
     ulcer-edge / wound-associated epithelium in IBD if a dataset samples it.
 
+Both are fixed as tests in the plan below.
+
+#### Wnt gene sets: what each measures here (checked 2026-11-29)
+
+Weights are the landscape's (`landscape_ref/weights.csv`): the first
+principal component (PC1) of each set's gene–gene correlation, averaged over
+all filled cells, one vector per program shared by every population.
+"Match" is the cosine between that PC1 and the set's own signed equal
+weights (1 = same direction, 0 = unrelated).
+
+| Set | What it is | Genes used | Bracq genes shared (share of weight²) | Main genes in the score | Match |
+|---|---|---|---|---|---|
+| **`bracq:WNT_output`** | stem-cell Wnt targets: LGR5, ASCL2, AXIN2, RNF43, ZNRF3, SMOC2, EPHB2, EPHB3, SOX9, CCND1 | 10 | all | all 0.27–0.38 except CCND1 0.09 | 0.97 |
+| `progeny:WNT` | signed perturbation footprint, mostly non-gut cells | 199 | RNF43 (1%) | SYK, VAV1, NCKAP1L, RHOH, FGD2 | 0.14 |
+| `hallmark:WNT_BETA_CATENIN_SIGNALING` | pathway parts and Notch crosstalk, not targets | 35 | AXIN2 (5%) | CTNNB1, NUMB, NCOR2, CUL1, CSNK1E, RBPJ, NOTCH1, HEY2 | 0.92 |
+| `cytosig:WNT3A` | top 100 genes responding to WNT3A | 97 | none | TBL1XR1, NFAT5, KDM7A, RB1, MAP3K1 | 0.32 |
+| `collectri:TCF7L2` | curated TF targets | 95 | AXIN2, CCND1 (1%) | KIF15, NCAPG, MYBL2, SMC2, BIRC5, E2F1 (proliferation) | 0.50 |
+| `collectri:LEF1` | curated TF targets | 75 | CCND1, EPHB2, EPHB3 (9%) | TCF4, EPHB2, APP, BCL2 | 0.34 |
+| `collectri:TCF7` | curated TF targets | 21 | CCND1, EPHB2, EPHB3 (47%) | EPHB2, EPHB3 | 0.20 |
+| `collectri:CTNNB1` | curated TF targets | 256 | 4 genes (1%) | TCF4, ZEB1, PTEN, DDX17 | 0.39 |
+
+- **Only Bracq's set holds together here.** PC1 explains 30% of its genes'
+  variation; for the others it is 4–9%. Its LGR5hi percentiles barely move
+  with weighting (80 / 66 / 86 with PC1, 77 / 68 / 84 with equal weights).
+  The others move a lot: e.g. the CTNNB1 regulon in healthy prog/prec crypt
+  OLFM4lo is at the 94th percentile with PC1 and the 11th with equal weights.
+- **The others mostly measure other axes in this tissue.** PROGENy WNT's
+  score loads on immune and cytoskeletal genes; the TCF7L2 regulon's on
+  proliferation, so it inherits ANTXR2's low-growth tilt; hallmark Wnt on
+  pathway machinery and Notch.
+- **Use.** Bracq's set is the primary Wnt readout. Hallmark Wnt/β-catenin is
+  pathway context. PROGENy WNT, CytoSig WNT3A and the regulons go in a
+  supplementary table and do not enter the Bracq claim.
+- **Interpretive limit.** Bracq's set is close to a stem-cell identity
+  signature. Within LGR5hi cells, coupling to it cannot separate "tracks Wnt
+  signalling" from "is higher in the more stem-like cells". LGR5 also defines
+  the population, so one member's range is cut off by selection. Word results
+  as "tracks the stem-cell Wnt-target program".
+
+#### Test plan for A8 / A9 (fixed 2026-11-29, before any test was run)
+
+Already seen: the landscape point estimates (ρ, percentile, activity) for
+these programs and populations, quoted above. No bootstrap test of them has
+been run. Runs wait for the GPU instance and the re-aligned GCA count
+matrices.
+
+**Programs** (from Bracq's mechanism and the growth / IFN axes, not chosen
+from the data):
+- Primary: `bracq:WNT_output`.
+- Context: `hallmark:WNT_BETA_CATENIN_SIGNALING`. Fetal-like:
+  `bracq:YAP_fetal` (reported only where active, activity SD ≥ 0.2) and
+  `collectri:TEAD1`.
+- Supplementary only: `progeny:WNT`, `cytosig:WNT3A`, CollecTRI TCF7L2,
+  LEF1, TCF7, CTNNB1.
+- Growth (A8): hallmark E2F targets, MYC targets V1, mTORC1, G2M.
+- IFN (A8): the 5 non-TF IFN programs.
+
+**Cells:**
+- IBDverse ileum: stem LGR5hi, stem MKI67, prog crypt OLFM4hi, prog/prec
+  crypt OLFM4lo, top villus; each in healthy, CD uninflamed and CD inflamed
+  (15 cells).
+- GCA fetal small-intestine epithelium from the re-aligned
+  (intron-inclusive) counts: Elmentaite 2021, Holloway 2021 and Yu 2021
+  libraries (A9b).
+
+**Tests:**
+1. **One-sample:** ρ ≠ 0 (memento `estimate`). Expected to pass for most
+   programs in most cells (raw ρ to the broad Wnt sets is +0.2 to +0.4
+   everywhere), so it is reported but cannot by itself show a stem-cell
+   link.
+2. **Matched genes:** excess over the cell's 200 span-matched genes ≠ 0, and
+   the percentile (same run). This is the test that can single out LGR5hi.
+   - Resampling for 1–2: proposed donor bootstrap as governing (the claim is
+     about people), cells within donor strata as supporting. Open (D5).
+   - Multiple testing: one BH over primary + context programs × the 15
+     cells; the supplementary sets get their own BH.
+3. **LGR5hi vs stem MKI67 and vs prog crypt OLFM4hi,** within shared donors,
+   per state. Cells resampled within donor strata (D1: a within-donor
+   contrast). Both registers.
+4. **LGR5hi Wnt coupling across states:** read from the existing three-state
+   donor-bootstrap run (`Enterocyte_stem_OLFM4lo_LGR5hi__anova3__rho.csv`),
+   trend and inflamed − healthy. No new compute.
+5. **Robustness of the primary set** in LGR5hi, all states, tests 1–2:
+   Bracq's set without LGR5, and with each of its 10 genes left out in turn.
+   The LGR5hi result counts as robust only if the matched-gene excess stays
+   positive without LGR5 and in every leave-one-out set, in all three
+   states.
+6. **A8, IFN vs growth,** in the three populations where the IFN rise holds
+   (prog/prec crypt OLFM4lo, top villus, stem MKI67), healthy and inflamed:
+   - (a) Stratified: within each donor, split cells into growth-score
+     tertiles (E2F + MYC V1 score, landscape PC1 weights). Make the tertile
+     the subtype stratum and re-estimate IFN coupling. Re-run the healthy →
+     inflamed test on the stratified data (donor bootstrap, D1).
+   - (b) Check by partial correlation: ρ(ANTXR2, IFN | growth) from the
+     ANTXR2–IFN and ANTXR2–growth couplings (same bootstrap draws) and the
+     IFN–growth score correlation.
+   - Reading: if the IFN rise survives conditioning on growth, it is not the
+     growth axis.
+7. **A9b, fetal epithelium.** Gate first:
+   - (i) ANTXR2 clears the raw-mean floor (0.07) in re-aligned fetal
+     epithelium;
+   - (ii) `bracq:YAP_fetal` is active (SD ≥ 0.2) in some fetal epithelial
+     population.
+
+   Only if both hold, run tests 1–2 (fetal-like and Wnt-output programs)
+   there.
+
+Whether panel 2g goes in is decided after these.
+
 ### Figure 2 layout (proposal)
 
 | Panel | Content | Status |
@@ -349,7 +460,7 @@ while sitting away from growth programs in progenitors. Supporting work:
 | 2d | Gut epithelium: ANTXR2 mean vs type I score across samples; mean by state (from 1d) | [have] / test [to do] |
 | 2e | Gut epithelium: IFN coupling healthy → inflamed by population (donor bootstrap; `fig2b_simple` or an IFN-only cut of it); paired uninflamed → inflamed when A1b lands | [have] healthy → inflamed; paired [to do] |
 | 2f | Other organs' epithelium | [to do] (A3) |
-| 2g? | Crypt context for Bracq: ANTXR2 low in growth states, tracking Wnt output in LGR5hi stem cells (§3.4) | candidate; your call after A8/A9 |
+| 2g? | Crypt context for Bracq: ANTXR2 low in growth states, tracking the stem-cell Wnt-target program in LGR5hi stem cells (§3.4) | candidate; decided after the §3.4 test plan |
 
 Extended Data candidates: the 118-program landscape and its goblet/myeloid
 supplement (S2); contamination controls; the ECM-role control genes;
@@ -396,8 +507,8 @@ ISREs.
 | A5 | **Gut type I bridge**: GSE171620 (Triana 2021, human ileal organoids, astrovirus mock / 4 h / 16 h, endogenous IFN response) | links Figure 2's gut to Figure 3's stimulation | low–medium | GEO |
 | A6 | **Interferome lookup** for ANTXR2 (type I / II / III; human vs mouse) | independent corroboration of 3c/3d | very low | interferome.org |
 | A7 | A second human type I vs γ stimulation dataset | 3c no longer rests on 2 HTEC donors | medium | to identify |
-| A8 | IFN vs growth axis: partial coupling (IFN given a growth score) in inflamed progenitors (§3.4) | separates the IFN rise from the growth axis | low | memento adapter |
-| A9 | Bracq-specific: (a) stem-cell Wnt-output coupling formally, LGR5hi vs stem MKI67 within donors; (b) ANTXR2 where the fetal-like program is active (GCA fetal epithelium first) | panel 2g | low–medium | `landscape_ref`; GCA fetal epithelium |
+| A8 | IFN vs growth axis: IFN coupling within growth-score tertiles, plus partial correlation (§3.4 test plan, test 6) | separates the IFN rise from the growth axis | low; needs GPU | memento adapter |
+| A9 | Bracq-specific (§3.4 test plan, tests 1–5 and 7): one-sample and matched-gene tests on the Bracq panel in 15 IBDverse cells; LGR5hi vs other crypt populations within donors; Bracq set robustness (no LGR5, leave-one-out); fetal epithelium from re-aligned GCA counts | panel 2g | medium; needs GPU and the re-aligned matrices | `landscape_ref`; re-aligned GCA fetal epithelium |
 
 Wet-lab items stay out of scope for this paper, but are what would delete
 "possible": human vs mouse (and macaque) fibroblasts ± IFN-β, an ISRE reporter
@@ -440,6 +551,13 @@ Decided 2026-11-28:
     gingiva). The hinge is motivation for looking at programs, not evidence;
     word it as an observation.
 
+Open:
+
+- **D5. Resampling for one-sample tests** (§3.4 test plan, tests 1–2). D1
+  covers contrasts only. Proposed: donor bootstrap governs, because the
+  claim is about people; cells within donor strata are reported as
+  supporting. Waiting on your call.
+
 ---
 
 ## 7. Wording guardrails (standing)
@@ -478,6 +596,10 @@ Decided 2026-11-28:
   tissue, which widens the healthy → inflamed result to three populations;
   the flare step needs paired GCA biopsies. Growth axis kept as the possible
   Bracq panel (§3.4). First fibroblast scatter drawn.
+- 2026-11-29: Wnt gene sets checked (§3.4). Only Bracq's set measures
+  intestinal Wnt output here, so PROGENy WNT's drop in inflamed LGR5hi cells
+  is no longer read as Wnt signalling. Test plan for A8 / A9 fixed before
+  any test was run.
 
 ## 9. Suggested abstract shape
 
