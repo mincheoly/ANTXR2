@@ -46,15 +46,21 @@ def load():
     L["rank_pct"] = L.groupby("state").pct.rank(ascending=False, method="average")
     L["rank_rho"] = L.groupby("state").rho.rank(ascending=False, method="average")
     L["n_active"] = L.groupby("state").unit.transform("size")
+    # coupling.csv keeps the anchors' mean / SD on the beta scale (rho x activity spread);
+    # divide by the activity spread to put them on ANTXR2's rho scale
+    L["anchor_rho_mean"] = L.anchor_mean / L.activity_sd
+    L["anchor_rho_sd"] = L.anchor_sd / L.activity_sd
     return L
 
 
 def main():
     L = load()
     ifn = L[L.unit.isin(IFN5)]
-    tab = ifn[["state", "unit", "rho", "anchor_mean", "anchor_sd", "pct", "rank_rho", "rank_pct", "n_active"]]
+    tab = ifn[["state", "unit", "rho", "anchor_rho_mean", "anchor_rho_sd", "pct", "rank_rho", "rank_pct",
+               "n_active"]]
     tab.to_csv(FIG / "tables/2c_fib_ifn.csv", index=False)
-    summ = ifn.groupby("state").agg(rho_lo=("rho", "min"), rho_hi=("rho", "max"), anchor=("anchor_mean", "mean"),
+    summ = ifn.groupby("state").agg(rho_lo=("rho", "min"), rho_hi=("rho", "max"),
+                                    anchor_med=("anchor_rho_mean", "median"),
                                     med_rank_pct=("rank_pct", "median"), med_rank_rho=("rank_rho", "median"),
                                     best_rank_rho=("rank_rho", "min"), n=("n_active", "first"))
     print(summ.round(3).to_string())
@@ -67,11 +73,12 @@ def main():
         ax = fig.add_subplot(gl[0, j])
         d = ifn[ifn.state == st].set_index("unit").reindex(order)
         y = np.arange(len(order))
-        ax.hlines(y, d.anchor_mean - d.anchor_sd, d.anchor_mean + d.anchor_sd, color=NEUTRAL, lw=2.2, zorder=2)
-        ax.plot(d.anchor_mean, y, "|", color=F.INK2, ms=5, mew=0.8, zorder=3)
+        ax.hlines(y, d.anchor_rho_mean - d.anchor_rho_sd, d.anchor_rho_mean + d.anchor_rho_sd, color=NEUTRAL, lw=2.2,
+                  zorder=2)
+        ax.plot(d.anchor_rho_mean, y, "|", color=F.INK2, ms=5, mew=0.8, zorder=3)
         ax.scatter(d.rho, y, s=22, color=ACCENT, edgecolor=F.SURF, lw=0.6, zorder=4)
         ax.axvline(0, color=F.GRID, lw=0.6, zorder=0)
-        ax.set_xlim(-0.12, 0.5)
+        ax.set_xlim(-0.2, 0.5)
         ax.set_xticks([0, 0.2, 0.4])
         ax.set_ylim(-0.6, len(order) - 0.4)
         ax.set_yticks(y)

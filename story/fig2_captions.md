@@ -283,19 +283,26 @@ fibroblast datasets whose profiles otherwise disagree.
 
 ## Panels drafted 2026-11-29 (layout of `story/STORY.md` §3)
 
-### 2a — `scripts/fig2a_screen.py` -> `panels/fig2a_screen.{svg,png}`
+### 2a — `scripts/fig2a_screen.py` -> `panels/fig2a_screen.{svg,png}`, `tables/2a_example.json`
 
-**Title (draft).** A program co-expression screen in 1.85 M gut cells, read in
-two registers.
+**Title (draft).** How each program is tested: ANTXR2's correlation with a
+program score, placed among 200 genes like it.
 
-**Caption notes.** Left: IBDverse on its published UMAP (was 1c), in-scope
-groups coloured, lymphocytes grey (not analysed). Right: one program in one
-population × state: program score per cell (PC1 weights of the program's genes;
-118 non-TF programs), ANTXR2's noise-corrected correlation with it across cells
-(memento), read as raw ρ and as ANTXR2's percentile among 200 genes matched on
-genomic span and expression. The curve is a normal with the matched genes' mean
-and SD for one real case (pooled fibroblasts, healthy, hallmark IFN-α: ANTXR2 ρ
-0.20, matched genes −0.01 ± 0.09, 91st percentile); its shape is schematic.
+**Caption notes.** Mechanism diagram drawn on one real case: IBDverse ileum,
+pooled fibroblasts, healthy (867 cells, 25 donors), hallmark IFN-α response
+(96 genes). (1) Cells of one population in one state (black on the IBDverse
+UMAP, 1.85 M cells). (2) Each cell gets a program score, the weighted sum of
+the program's genes with PC1 weights (top 6 shown; strip = 36 real cells,
+sorted). (3) ANTXR2 and 200 genes matched to it on genomic span and expression
+are each correlated with the score across cells, corrected for counting noise
+(memento). (4) ANTXR2's ρ (0.20) among the matched genes' ρ (histogram, the
+real 200 values; mean −0.01): 91st percentile, excess +0.21. Bottom: every
+program (118 non-TF) × population × state is scored this way, and each number
+is asked three questions: above its matched genes (excess > 0, donor bootstrap;
+2b, 2c), the same in another dataset (2b), changed with inflammation (Δρ
+inflamed − healthy, donor bootstrap; Figure 3). FDR: BH over all program ×
+population tests. The ANTXR2 value is recomputed here and checked against the
+landscape table.
 
 ### 2c — `scripts/fig2c_fib_ifn.py` -> `panels/fig2c_fib_ifn.{svg,png}`, `tables/2c_fib_ifn.csv`
 
@@ -304,7 +311,8 @@ state, in both registers.
 
 **Caption notes.** IBDverse ileum, pooled fibroblasts. Left: ANTXR2's ρ with
 the 5 non-TF IFN programs (violet) against its 200 matched genes (grey, mean ±
-SD): ANTXR2 0.20–0.45 vs matched genes 0.04–0.05 on average. Right: ANTXR2's
+SD, on the ρ scale): ANTXR2 0.20–0.45 vs a median of 0.03–0.04 for the
+matched genes (SD 0.10–0.16). Right: ANTXR2's
 percentile for every active non-TF program (activity SD ≥ 0.2), IFN programs
 violet; their median rank among 113–114 programs is 6.5, 6.5 and 3 (by ρ: 22,
 11, 24; best 4–6).
