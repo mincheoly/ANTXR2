@@ -58,7 +58,7 @@ LADDER = {
         stem="Epithelial_stem",
         absorptive=["TA", "Enterocyte"],
         secretory=["Goblet_cycling", "Goblet_progenitor", "Goblet", "Paneth"]),
-}[LANDSCAPE_ATLAS]
+}[LANDSCAPE_ATLAS.removesuffix("_re")]
 
 
 def load(pop):

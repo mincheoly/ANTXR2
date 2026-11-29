@@ -250,7 +250,7 @@ User 2026-11-24: the distinguishing version got too complicated; keep two ideas.
   0.15), prog/prec crypt OLFM4lo (0.14 -> 0.19) and top villus (0.14 -> 0.18);
   not drawn (user: no extra numbers on the heatmap).
 
-## 2b (draft 2026-11-28): fibroblast cross-dataset scatter — `scripts/fig2_fib_scatter.py` -> `/data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png}`
+## 2b (draft 2026-11-28; redrawn 2026-11-29): fibroblast cross-dataset scatter — `scripts/fig2_fib_scatter.py` -> `/data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png}`
 
 **Title (draft).** Interferon programs are the extreme ANTXR2 shares across
 fibroblast datasets whose profiles otherwise disagree.
@@ -259,20 +259,23 @@ fibroblast datasets whose profiles otherwise disagree.
 - One point per program; ANTXR2's percentile among its 200 span-matched genes
   (PC1 scheme; programs with activity SD >= 0.2). x = IBDverse ileal
   fibroblasts, mean over the states where the program is active (>= 2 of 3).
-  y = Gut Cell Atlas postnatal fibroblasts (left), dermal fibroblast atlas
-  pooled within donor (right).
+  y = Gut Cell Atlas postnatal fibroblasts counted from the re-aligned reads
+  (intron-inclusive, like IBDverse; 18 donors) (left), dermal fibroblast atlas
+  pooled within donor (exon-only; no public re-alignment) (right).
 - Highlighted: the 8 interferon programs pre-specified on 2026-11-18 (hallmark
   IFN-α / IFN-γ response, CytoSig IFN1 / IFNG, PROGENy JAK-STAT, CollecTRI IRF1
   / IRF2 / STAT1), not chosen from this plot. Grey labels: other programs >=
   90th in both. Shaded corner: >= 90th in both.
 - Two versions (user 2026-11-28, D3): without TF regulons (113 programs scored
-  in both) and with them (558 / 561). Numbers in `story/STORY.md` §3.1 and
+  in both) and with them (559 / 561). Numbers in `story/STORY.md` §3.1 and
   `/data/antxr2/fig2/tables/2_fib_scatter.csv`. Recommendation: non-TF in the
   main figure.
 - The corner statistic in each panel ("rank by the lower of the two") ranks
   programs by min(x, y), i.e. how high a program sits in *both* datasets.
+- Each panel prints both datasets' donor split-half reliability
+  (Spearman-Brown; IBDverse 0.35–0.63 by state, GCA postnatal 0.14, dermal
+  atlas 0.73), so a weak cloud correlation reads against the noise ceiling.
 - Caveats to carry into the legend: programs are redundant (the IFN hits are
-  largely one axis), so ranks are not independent; GCA postnatal fibroblasts
-  are noisy (donor split-half 0.04); IBDverse counts introns, GCA (until the
-  re-alignment) and the dermal atlas do not. Accent colour violet so it does
-  not read as either arm of Figure 2's red/blue coupling scale.
+  largely one axis; module test in `scripts/fig2_modules.py`), so ranks are not
+  independent; the dermal atlas counts exons only. Accent colour violet so it
+  does not read as either arm of Figure 2's red/blue coupling scale.

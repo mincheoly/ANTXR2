@@ -66,7 +66,8 @@ section "Running it".
 | `fig2_state_changes.py` | uninflamed vs inflamed tests and panel; also `display_name()` and `bh()` |
 | `fig2_anova_summary.py` | power of omnibus / trend / pairwise state tests |
 | `fig2g_ifn_registers.py` | IFN coupling by state in raw and matched-gene registers |
-| `fig2_fib_scatter.py` | fibroblast cross-dataset scatter (IBDverse vs GCA released, GCA re-aligned, skin), with and without TF regulons (draft 2b) |
+| `fig2_fib_scatter.py` | fibroblast cross-dataset scatter (IBDverse vs GCA re-aligned, skin), with and without TF regulons, reliability on each panel (2b) |
+| `mean_by_state.py` | 2d: ANTXR2 mean by state in IBDverse ileal epithelium, donor-level tests -> `fig2/tables/2d_mean_by_state.csv` |
 | `a1b_paired.py` | A1b: ANTXR2 and ISG mean, inflamed vs neighbouring uninflamed biopsy within patient (GCA Martin re-aligned, Kong, Parikh) -> `/data/antxr2/a1b/` |
 
 Captions and method notes: `story/fig2_captions.md`.
@@ -79,6 +80,11 @@ Captions and method notes: `story/fig2_captions.md`.
 | `bracq_genes_plot.py`, `bracq_null_plot.py` | the two diagnostic figures -> `bracq/panels/` |
 
 Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
+
+| Script | Makes |
+|---|---|
+| `program_landscape_differentiation.py` | growth axis, matched-gene ladder (stem vs other populations; within-population maturation quartiles); `ANTXR2_LANDSCAPE=gca_re` for the re-aligned GCA |
+| `program_landscape_cycling.py` | growth axis, cycle / growth quartiles vs matched genes; `--all-pops` with `ANTXR2_LANDSCAPE=gca_re ANTXR2_LANDSCAPE_RUN=ref` gives the GCA TA replication |
 
 ## Still-owed checks (2026-11-29)
 
@@ -94,6 +100,7 @@ Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
 | `mechanism_enhancers.py` | candidate IFN elements (ChIP-Atlas STAT/IRF x ENCODE DNase), JASPAR motif scan, overlap with regulon markers |
 | `mechanism_scatac.py` | single-cell ATAC at the candidate elements per blood cell type (10x PBMC multiome) -> `/data/antxr2/mechanism/scatac_pbmc.csv` |
 | `mechanism_r9_species.py` | the +56 kb STAT element across mammals: identity and STAT motif sites vs induction -> `/data/antxr2/mechanism/r9_*.csv` |
+| `hae_ifn.py` | second airway IFN-beta experiment (Bejjani 2026, GSE330155-7 pseudobulk): ANTXR2 means by cell type, r9 / r26 / promoter accessibility -> `/data/antxr2/hae_ifn/` |
 | `hawash_primates.py` | whole blood, human / chimp / rhesus / baboon, gardiquimod and LPS (GSE155918): ANTXR2 per species -> `/data/antxr2/hawash/` |
 | `isre_species.py` | A4: +72 ISRE across species (Ensembl EPO alignment, promoter scan) -> `/data/antxr2/isre/` |
 

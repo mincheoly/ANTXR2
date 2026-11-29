@@ -2,24 +2,24 @@
 
 One point per program: ANTXR2's matched-gene percentile (share of its 200
 span-matched genes it beats for that program) in IBDverse fibroblasts (x) vs
-another dataset's fibroblasts (y). Left: Gut Cell Atlas postnatal fibroblasts
-(the comparison behind "six programs >= 90th in both, all interferon-type").
-Right: dermal fibroblast atlas, pooled. The highlighted set is the 8 interferon
+another dataset's fibroblasts (y). Left: Gut Cell Atlas postnatal fibroblasts,
+counted from the re-aligned reads (intron-inclusive, like IBDverse;
+program_extract_realigned.py). Right: dermal fibroblast atlas, pooled (exon-only;
+no public re-alignment). The highlighted set is the 8 interferon
 programs pre-specified on 2026-11-18 (hallmark IFN-alpha / IFN-gamma, CytoSig
 IFN1 / IFNG, PROGENy JAK-STAT, CollecTRI IRF1 / IRF2 / STAT1), not chosen from
 this plot. Shaded corner: >= 90th percentile in both.
 
-2026-11-29: a middle panel adds GCA from the re-aligned reads
-(intron-inclusive, like IBDverse; program_extract_realigned.py; 18 donors, the
-released run has 24).
+Each panel states both datasets' donor split-half reliability
+(Spearman-Brown, program_landscape_ref_donor_split.py), so a weak cloud
+correlation can be read against the noise ceiling.
 
 Rendered twice (user 2026-11-28, D3): without TF regulons (118 programs, as in
 2b) and with them (all 600; CollecTRI regulons added).
 
 Descriptive only. Programs are redundant (the IFN hits are largely one axis),
-so counts in the corner are not independent; the module-level, selection-aware
-ranking is still owed (story A2). Counting modes differ: IBDverse counts
-introns, GCA (until re-aligned) and the dermal atlas do not.
+so counts in the corner are not independent; the selection-aware module
+ranking is fig2_modules.py.
 
     python scripts/fig2_fib_scatter.py
     -> /data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png}
@@ -46,9 +46,14 @@ ACCENT = "#6250d6"               # violet: not one of the red / blue coupling ar
 NEUTRAL = "#a3a29c"
 IFN8 = ["hallmark:INTERFERON_ALPHA_RESPONSE", "hallmark:INTERFERON_GAMMA_RESPONSE", "cytosig:IFN1",
         "cytosig:IFNG", "progeny:JAK-STAT", "collectri:IRF1", "collectri:IRF2", "collectri:STAT1"]
-PAIRS = [("landscape_gca_ref", "fibroblast (pooled)", "Gut Cell Atlas fibroblasts\n(postnatal, released exon-only)"),
-         ("landscape_gca_re_ref", "fibroblast (pooled)", "Gut Cell Atlas fibroblasts\n(postnatal, re-aligned intron-incl.)"),
+PAIRS = [("landscape_gca_re_ref", "fibroblast (pooled)", "Gut Cell Atlas fibroblasts (postnatal)"),
          ("landscape_skin_ref", "fibroblast (pooled)", "Dermal fibroblast atlas (pooled)")]
+
+
+def reliability(run, pop):
+    """Donor split-half reliability (Spearman-Brown) per state, from <run>/donor_split/summary.csv."""
+    s = pd.read_csv(OUT / run / "donor_split/summary.csv")
+    return s.loc[s.population == pop, "reliability_full"].values
 
 
 def label(u):
@@ -68,8 +73,9 @@ def main():
     x_all = load("landscape_ref", "fibroblast (pooled)", min_states=2)   # IBDverse: >= 2 of 3 states active
     rows = []
     for version, keep_tf in (("nontf", False), ("all", True)):
-        fig, axs = plt.subplots(1, 3, figsize=(10.4, 3.55))
-        fig.subplots_adjust(left=0.06, right=0.99, bottom=0.16, top=0.97, wspace=0.3)
+        fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.55))
+        fig.subplots_adjust(left=0.09, right=0.99, bottom=0.16, top=0.97, wspace=0.32)
+        rel_x = reliability("landscape_ref", "fibroblast (pooled)")
         for ax, (run, pop, name) in zip(axs, PAIRS):
             y = load(run, pop)
             d = pd.concat([x_all.rename("x"), y.rename("y")], axis=1, join="inner")
@@ -104,12 +110,15 @@ def main():
                 ax.spines[sp].set_visible(False)
             ax.set_aspect("equal")
             n_c, n_ci = int(corner.sum()), int((corner & ifn).sum())
+            rel_y = reliability(run, pop)
             ax.text(2, 2, f"{len(d)} programs, Spearman {r:.2f}\n≥ {CUT}th in both: "
                           + (f"{n_c}, of which {n_ci} in the IFN set" if n_c else "none")
-                          + f"\nIFN set, rank by the lower of the two: {', '.join(map(str, ifn_ranks))}",
+                          + f"\nIFN set, rank by the lower of the two: {', '.join(map(str, ifn_ranks))}"
+                          + f"\nreliability: IBDverse {rel_x.min():.2f}–{rel_x.max():.2f}, this dataset {rel_y[0]:.2f}",
                     fontsize=5.6, color=F.INK2, va="bottom", zorder=6,
                     bbox=dict(boxstyle="square,pad=0.15", fc=F.SURF, ec="none", alpha=0.85))
             rows.append(dict(version=version, comparison=name, n_programs=len(d), spearman=r,
+                             reliability_ibdverse=f"{rel_x.min():.2f}-{rel_x.max():.2f}", reliability_y=rel_y[0],
                              corner=n_c, corner_ifn=n_ci, ifn_shown=int(ifn.sum()),
                              ifn_rank_by_lower=", ".join(map(str, ifn_ranks)),
                              corner_programs="; ".join(label(u) for u in d.index[corner]),
