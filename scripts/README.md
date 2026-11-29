@@ -92,6 +92,7 @@ Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
 | `triana_organoids.py` | A5: ileal organoids + astrovirus (GSE171620) -> `/data/antxr2/triana/` |
 | `mechanism_tf.py` | regulon activity, responder vs non-responder cell types at baseline (Kang, HTEC) -> `/data/antxr2/mechanism/` |
 | `mechanism_enhancers.py` | candidate IFN elements (ChIP-Atlas STAT/IRF x ENCODE DNase), JASPAR motif scan, overlap with regulon markers |
+| `mechanism_scatac.py` | single-cell ATAC at the candidate elements per blood cell type (10x PBMC multiome) -> `/data/antxr2/mechanism/scatac_pbmc.csv` |
 | `isre_species.py` | A4: +72 ISRE across species (Ensembl EPO alignment, promoter scan) -> `/data/antxr2/isre/` |
 
 ## Figure 3 (`/data/antxr2/program_coexpr/output/`)

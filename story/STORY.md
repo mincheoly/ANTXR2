@@ -636,14 +636,28 @@ regulons).** Scripts `mechanism_enhancers.py`, `mechanism_tf.py`; data
   and DCs, and ATF3 has a perfect motif in r9, but the ATF3 regulon is lower
   in ciliated than basal / club cells in HTEC.
 - **Overlap: no transcription factor survives both ranks across experiments.**
-  The data fit a coarser model: lineage-level accessibility of the +56 kb
-  STAT element (open in stromal, myeloid and epithelial cells, closed in
-  lymphocytes). It does not explain the within-lineage splits (CD14+ vs
-  FCGR3A+ monocytes; ciliated vs basal / club airway cells). Bronchial
+  The data fit an accessibility model instead: the +56 kb STAT element is
+  open in stromal, myeloid and epithelial cells and closed in lymphocytes
+  (ENCODE), and in blood it also splits CD14+ from FCGR3A+ monocytes (below). Bronchial
   epithelium in ENCODE is cultured and basal-like, yet r9 is open there.
-- Tests that would decide it: single-cell ATAC at r9 for CD14+ vs FCGR3A+
-  monocytes (10x PBMC multiome) and ciliated vs basal airway cells; STAT1/2
-  CUT&RUN in monocytes and fibroblasts ± IFN-β; CRISPRi of r9 in fibroblasts.
+- **Single-cell ATAC, blood (2026-11-29; `scripts/mechanism_scatac.py`, 10x
+  PBMC multiome 10k, RNA-annotated cell types):** r9 is open in exactly the
+  responding blood cell types. Fragments per million: CD14+ monocytes 2.9,
+  cDC 3.0 vs FCGR3A+ monocytes 1.2, pDC 0.8, CD4 T 0.8, NK 0.7, B 0.3, CD8 T
+  0.2; cells with a fragment 5.5% / 6.7% vs ≤ 2.2%. **CD14+ vs FCGR3A+
+  monocytes: 2.4× (186 of 3,388 vs 9 of 475 cells, Fisher p = 0.0003)**, while
+  the canonical promoter is equal (32.2 vs 32.6 per million). r26 is
+  myeloid-wide (CD14+ 6.7, FCGR3A+ 5.7) and does not split the monocytes.
+  So within blood, the +56 kb STAT element explains both the lymphoid split
+  and the within-monocyte split.
+- **Airway (ciliated vs basal / club) is untested.** No public airway
+  single-cell ATAC with cell labels was found in reach: LungMAP snATAC
+  (GSE161383) is 5-kb bins without cell labels (raw reads are controlled
+  access); ENCODE bronchial epithelium is cultured, basal-like and open at r9,
+  which goes against the model there.
+- Remaining tests: an airway scATAC with ciliated / basal / club labels;
+  STAT1/2 CUT&RUN in CD14+ vs FCGR3A+ monocytes and fibroblasts ± IFN-β;
+  CRISPRi of r9 in fibroblasts or monocytes.
 
 ---
 
