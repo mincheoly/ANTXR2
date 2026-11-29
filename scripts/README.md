@@ -87,6 +87,7 @@ Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
 | `fig2_modules.py` | A2: programs -> modules (score co-movement in IBDverse fibroblasts), pre-specified module bar -> `fig2/tables/2_module*.csv` |
 | `shared_axis.py` | composition-axis stratification (`strat`), peer-relative state change (`peer`, A1), within-cell rank (`rank`) -> `/data/antxr2/shared_axis/` |
 | `htec_epithelium.py` | 3.3: airway epithelium (HTEC) stimulated vs control contrasts and within-condition rank |
+| `kang_pbmc_ifnb.py` | Figure 3: PBMC cell types, IFN-beta vs control (Kang 2018, GSE96583), means -> `/data/antxr2/kang/` |
 | `keratinocyte_ifn.py` | A7: keratinocytes IFN-alpha vs IFN-gamma (GSE36287) -> `/data/antxr2/keratinocyte_ifn/` |
 | `triana_organoids.py` | A5: ileal organoids + astrovirus (GSE171620) -> `/data/antxr2/triana/` |
 | `isre_species.py` | A4: +72 ISRE across species (Ensembl EPO alignment, promoter scan) -> `/data/antxr2/isre/` |

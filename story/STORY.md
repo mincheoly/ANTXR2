@@ -561,6 +561,36 @@ per-dataset reliability.
 Largely done (PC § "Stimulated airway epithelium" through "Promoter"). Scripts:
 `program_htec_ifn.py`, `program_ifn_type_split.py`, `program_organoid_ifng.py`.
 
+**Figure 3 is means only (user, 2026-11-29).** Every panel reports ANTXR2's
+mean expression under stimulus; within-cell coupling stays in Figure 2.
+HTEC and Hagai coupling results move to Figure 2 / Extended Data or out.
+
+**Cell-type tally, IFN stimulus datasets only, means** (2026-11-29). Type I
+IFN raises ANTXR2 in 4 cell types and not in 6; 1 inconclusive:
+
+| Cell type | Experiment | Type I IFN | Within-experiment comparison |
+|---|---|---|---|
+| Dermal fibroblasts | Hagai IFN-β bulk (6 donors); Shaw; Hagai dsRNA | up (+0.53 log2, 6 of 6; dsRNA 1.5×) | — |
+| Airway ciliated | HTEC (2 donors) | up (1.2–2.2×) | vs basal / club, same cultures |
+| CD14+ monocytes | Kang 2018 PBMC IFN-β 6 h (8 donors) | up (1.57×, 8 of 8, p = 0.008) | vs lymphocytes, same pools |
+| Dendritic cells | Kang 2018 | up (2.0×, 5 of 5, t p = 0.036) | |
+| FCGR3A+ monocytes | Kang 2018 | flat (0.92×) | |
+| B cells | Kang 2018 | flat / down (0.82×, n.s.) | |
+| CD4 T cells | Kang 2018 | down trend (0.78×, 2 of 8 up, p = 0.055) | |
+| CD8 T cells | Kang 2018 | flat / down (0.65×, n.s.) | |
+| Airway club | HTEC | flat | |
+| Airway basal | HTEC | down (0.5–0.8×) | |
+| Skin keratinocytes | GSE36287 (3 donors) | inconclusive: IFN-α arm weak (MX1 +1.5 log2); fibroblast-scaled expectation ~+0.08 | |
+
+Every Kang cell type mounts a similar ISG response (MX1 +4.9 to +5.9 log2),
+so the split is not stimulus strength. Wording: *type I IFN raises ANTXR2
+in a cell-type-dependent way: in fibroblasts, ciliated airway cells,
+classical monocytes and dendritic cells, but not in lymphocytes,
+non-classical monocytes, or airway basal and club cells.* Scripts:
+`scripts/kang_pbmc_ifnb.py` (-> `/data/antxr2/kang/`), `keratinocyte_ifn.py`.
+The human-only result (Shaw, Hagai) is from fibroblasts and should be
+stated for that cell type.
+
 | Panel | Content | Status |
 |---|---|---|
 | 3a | **ISG, weak.** HTEC ciliated cells: ANTXR2 mean α 1.2–2.2×, β 1.25–1.5× at every time point. Hagai dermal fibroblasts, paired bulk, IFN-β 8 h: human +0.53 log2, 6 of 6 donors | [have] |
@@ -698,6 +728,11 @@ Open:
   primate-wide (incl. rhesus), so "human-specific motif" is dropped;
   organoid astrovirus bridge negative at the bulk level; Interferome down.
 
+- 2026-11-29: Figure 3 is means only. Kang 2018 PBMCs added: CD14+
+  monocytes and dendritic cells rise, lymphocytes do not; the ISG claim is
+  now "cell-type-dependent" (4 of 10 cell types up, keratinocytes
+  inconclusive).
+
 ## 9. Suggested abstract shape
 
 1. CMG2/ANTXR2 is a collagen VI receptor and Wnt co-receptor; its loss causes
@@ -713,8 +748,11 @@ Open:
    in progenitor, proliferating-stem and villus enterocytes; within the same
    patient, epithelial ANTXR2 is ~1.5× higher in inflamed mucosa. Airway
    epithelium shows the same coupling under type I IFN in vitro.
-5. Stimulation shows ANTXR2 is a weak type I ISG (~2× vs MX1 ~950×), induced
-   in human cells but in none of 11 other species, despite a conserved protein.
+5. Stimulation shows type I IFN raises ANTXR2 modestly (~1.5–2× vs MX1
+   ~950×) and cell-type-dependently: in fibroblasts, ciliated airway cells,
+   classical monocytes and dendritic cells, not in lymphocytes or airway
+   basal / club cells. In fibroblasts the induction is human-only among 11
+   species, despite a conserved protein.
 6. A primate-specific ISRE in an upstream promoter may permit induction, but
    it is shared with non-induced rhesus, so the human-specific step is open.
 7. A regulatory input to human CMG2 that mouse models cannot report on.
