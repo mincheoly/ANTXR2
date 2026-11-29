@@ -655,7 +655,22 @@ regulons).** Scripts `mechanism_enhancers.py`, `mechanism_tf.py`; data
   (GSE161383) is 5-kb bins without cell labels (raw reads are controlled
   access); ENCODE bronchial epithelium is cultured, basal-like and open at r9,
   which goes against the model there.
+- **Species (2026-11-29; `scripts/mechanism_r9_species.py`, Ensembl
+  EPO_EXTENDED):** r9 itself is old and conserved (aligns in 77 mammals;
+  rhesus 96% identical over the core, mouse 63%). Of its four STAT-type PWM
+  sites, the one ISGF3-type site (JASPAR STAT1::STAT2, chr4:80,017,509;
+  human `AGAACTAGAAAGT`) is **great-ape-derived**: human, chimp, bonobo,
+  gorilla and orangutan share an A where Old and New World monkeys, cow,
+  sheep, horse and bat have C (`AGACCTAGAAAG`), and the C→A change raises the
+  STAT1::STAT2 score from 0.76 to 0.88 (threshold 0.85). Mouse and dog carry
+  other changes (0.63–0.65); gibbon has a different change (0.74). Every
+  species with induction data except human lacks the site, matching
+  human-only induction (rhesus, mouse, rat, cow, sheep, pig, horse, dog,
+  bat). Prediction: great-ape fibroblasts induce ANTXR2 (no data yet); the
+  claim rests on one base and a PWM threshold, so it is a candidate, not a
+  mechanism. The other three STAT1 sites are shared with rhesus.
 - Remaining tests: an airway scATAC with ciliated / basal / club labels;
+  a chimpanzee (or other great ape) fibroblast or monocyte IFN stimulation;
   STAT1/2 CUT&RUN in CD14+ vs FCGR3A+ monocytes and fibroblasts ± IFN-β;
   CRISPRi of r9 in fibroblasts or monocytes.
 
