@@ -94,6 +94,7 @@ Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
 | `mechanism_enhancers.py` | candidate IFN elements (ChIP-Atlas STAT/IRF x ENCODE DNase), JASPAR motif scan, overlap with regulon markers |
 | `mechanism_scatac.py` | single-cell ATAC at the candidate elements per blood cell type (10x PBMC multiome) -> `/data/antxr2/mechanism/scatac_pbmc.csv` |
 | `mechanism_r9_species.py` | the +56 kb STAT element across mammals: identity and STAT motif sites vs induction -> `/data/antxr2/mechanism/r9_*.csv` |
+| `hawash_primates.py` | whole blood, human / chimp / rhesus / baboon, gardiquimod and LPS (GSE155918): ANTXR2 per species -> `/data/antxr2/hawash/` |
 | `isre_species.py` | A4: +72 ISRE across species (Ensembl EPO alignment, promoter scan) -> `/data/antxr2/isre/` |
 
 ## Figure 3 (`/data/antxr2/program_coexpr/output/`)

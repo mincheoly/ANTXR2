@@ -666,11 +666,21 @@ regulons).** Scripts `mechanism_enhancers.py`, `mechanism_tf.py`; data
   other changes (0.63–0.65); gibbon has a different change (0.74). Every
   species with induction data except human lacks the site, matching
   human-only induction (rhesus, mouse, rat, cow, sheep, pig, horse, dog,
-  bat). Prediction: great-ape fibroblasts induce ANTXR2 (no data yet); the
-  claim rests on one base and a PWM threshold, so it is a candidate, not a
-  mechanism. The other three STAT1 sites are shared with rhesus.
+  bat). Prediction: great-ape cells induce ANTXR2; the claim rests on one
+  base and a PWM threshold. The other three STAT1 sites are shared with
+  rhesus.
+  - **Decision (user, 2026-11-29): include only if great-ape data exist and
+    support it. Not included.** The one same-design great-ape dataset,
+    Hawash et al. 2021 (GSE155918; whole blood, human / chimpanzee / rhesus
+    / baboon, gardiquimod or LPS, 4 and 24 h; `scripts/hawash_primates.py`),
+    cannot test it: ANTXR2 falls in human whole blood under gardiquimod
+    (−0.57 log2 at 4 h, 0 of 6 up; ISG15 +5.3) and in chimpanzee (−0.29), so
+    the human positive control fails (whole blood is mostly cells that do
+    not induce ANTXR2). No great-ape fibroblast, monocyte or epithelial IFN
+    dataset was found.
 - Remaining tests: an airway scATAC with ciliated / basal / club labels;
-  a chimpanzee (or other great ape) fibroblast or monocyte IFN stimulation;
+  a chimpanzee (or other great ape) fibroblast or monocyte IFN stimulation
+  (none public found; this is what the species claim would need);
   STAT1/2 CUT&RUN in CD14+ vs FCGR3A+ monocytes and fibroblasts ± IFN-β;
   CRISPRi of r9 in fibroblasts or monocytes.
 
