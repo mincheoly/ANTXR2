@@ -15,7 +15,7 @@ needs narrowing or a check · **[to do]** not done.
 Every analysis uses intron-inclusive counts where they exist (IBDverse,
 Tabula Sapiens, re-aligned GCA). Exon-only counts are allowed where no raw
 reads are public, with a data-source note; where reads are public but not yet
-re-aligned, the use is owed (A12), except the Figure 3 ratios accepted in §4.
+re-aligned, the use is owed (A12), unless marked as an exception below.
 Validation of the re-alignment lives in `story/realign_results.md`, not in the
 story.
 
@@ -35,10 +35,13 @@ released counts in 1b.
 - Exon-only counts still in use:
   - **no public reads** (allowed): Kong 2023 and the two unpublished sets;
   - **public reads, not re-aligned** (owed, A12): the other GCA organs in 1b
-    and D4, Parikh 2019 in A1b, the dermal atlas (1b, 2b, §3.1) and HTEC
-    coupling (2f);
-  - **accepted as exon-only:** the Figure 3 stimulation ratios (see the
-    counting-mode note in §4).
+    and D4, and the dermal atlas (1b, 2b, §3.1);
+  - **exceptions, exon-only by decision (user, 2026-11-29: "I wouldn't chase
+    this"):** the Figure 3 stimulation ratios (counting-mode note in §4);
+    Parikh 2019 in A1b (a within-patient ratio, so the counting factor
+    cancels; re-counting adds reads but not patients); HTEC coupling in 2f
+    (every claim is within HTEC against length-matched genes, and ANTXR2 is
+    well detected in ciliated cells).
 
 ---
 
@@ -236,7 +239,7 @@ paired biopsies: Martin 2019 (CD ileum; re-aligned reads only: 10 of its 11
 paired patients were re-aligned, and 4 have ≥ 20 cells on both sides), Kong
 2023 (CD ileum, 6 donors; colon, 4; released counts, no public reads) and
 Parikh 2019 (UC colon, 3; released counts; raw reads are public, GSE116222,
-but not yet re-aligned, A12). Mean expression,
+but kept exon-only by decision, see the data rule). Mean expression,
 within patient, inflamed vs neighbouring uninflamed biopsy; per patient ×
 population log2(inflamed / uninflamed) of pooled CP10k, ≥ 20 cells each side.
 - **Epithelium, one value per patient** (mean over its populations): ANTXR2
@@ -504,8 +507,9 @@ re-aligned, for three reasons:
   measured. Intronic reads also report nascent transcription, so the rise
   might appear earlier or larger at 2 h. "Weak" is stated for mature mRNA (exon
   counts) against MX1 measured the same way.
-Within-cell coupling in HTEC (2f) is different: it is not a ratio, so it is
-listed as owed (A12).
+Within-cell coupling in HTEC (2f) is not a ratio, but it is also kept
+exon-only by decision (data rule): its claims are within HTEC, against
+length-matched genes.
 
 **Cell-type tally, IFN stimulus datasets only, means** (2026-11-29). Type I
 IFN raises ANTXR2 in 4 cell types and not in 5; airway basal cells disagree
@@ -690,7 +694,7 @@ not planned for submission (user, 2026-11-29).
 | A9 | Bracq-specific tests (one-sample, matched-gene, within-donor, robustness, fetal) | panel 2g | [done: no specific link; 2g dropped, §3.4] |
 | A10 | Second airway IFN-β experiment (Bejjani 2026): means by cell type, r9 accessibility | 3a, 3d, mechanism | [done, §4] |
 | A11 | Mechanism, last try: locus-wide element scan; non-STAT interferon factors | mechanism (Extended Data) | [done: both negative, §4; search closed, D10] |
-| A12 | Re-alignment beyond GCA small intestine (public reads, exon-only in use): other GCA organs for 1b / D4 (~121 libraries, ~5 TB raw, ~6–8 days on the same queue); Parikh 2019 for A1b (9 runs, ~61 GB, < 1 day); HTEC for 2f coupling (84 runs, ~640 GB, ~1–2 days); dermal atlas (21 studies, mixed chemistries incl. MARS-seq and Seq-Well; several TB plus per-chemistry setup) | 1b, D4, A1b, 2b, 2f | [owed: user decision before any download] |
+| A12 | Re-alignment beyond GCA small intestine (public reads, exon-only in use): other GCA organs for 1b / D4 (~121 libraries, ~5 TB raw, ~6–8 days on the same queue); dermal atlas (21 studies, mixed chemistries incl. MARS-seq and Seq-Well; several TB plus per-chemistry setup) | 1b, D4, 2b | [owed: user decision before any download]. Parikh 2019 and HTEC dropped from A12 (user, 2026-11-29): exon-only by decision |
 | — | *Optional:* Tabula Sapiens fibroblasts as a third fibroblast dataset | 2b | [to do] |
 | — | Figure panels: 2a schematic, 2c, 2d, 2e paired, 2f; Figure 3 assembly | figures | [to do] |
 
@@ -840,7 +844,8 @@ Decided 2026-11-29:
   - Parikh 2019 corrected: its raw reads are public.
   - Fibroblast factor library counts corrected to 46 / 3 / 15.
   - Figure 3 exon-only ratios accepted, with reasons.
-  - Remaining re-alignment listed as A12.
+  - Remaining re-alignment listed as A12. Parikh 2019 (A1b) and HTEC (2f)
+    marked as exon-only exceptions (user).
 
 ## 9. Suggested abstract shape
 

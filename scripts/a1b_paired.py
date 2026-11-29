@@ -11,8 +11,9 @@ within donor (D1). Three studies:
   Kong 2023    Crohn's ileum / colon biopsies, released counts (exon-only; no
                public reads), pairs within the same organ
   Parikh 2019  UC colon biopsies, released counts (exon-only), 3 patients. Raw
-               reads ARE public (GEO GSE116222, 9 runs, ~61 GB) but not yet
-               re-aligned (audit 2026-11-29: class c)
+               reads are public (GEO GSE116222, 9 runs, ~61 GB); kept exon-only
+               by decision (user 2026-11-29): the readout is a within-patient
+               ratio, so the counting factor cancels
 Counting mode is the same on both sides of every pair, so within-patient
 ratios are comparable across studies.
 
