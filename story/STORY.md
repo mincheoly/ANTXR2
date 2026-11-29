@@ -588,6 +588,31 @@ regulons).** Scripts `isre_species.py`, `mechanism_enhancers.py`,
     basal cells in HTEC.
   - IRF6, IRF7 and BATF2 have no ChIP-Atlas data; none passes blood anyway.
   - **Negative. The search stops here (D10).**
+- **Accessibility trend only** (user, 2026-11-29: drop expression beyond
+  "nonzero"; `mechanism_nonstat_tf.py --trend` -> `mechanism/nonstat_trend.csv`;
+  criteria fixed before looking). 13 factors detected in responders of both
+  lineages and with ChIP data; 36 of the 68 airway peaks are bound by one.
+  Direction only, no all-donor or significance bar: ciliated > secretory
+  mean (0 h or 6 h), and CD14+ > FCGR3A+ with CD14+ and cDC above every
+  lymphocyte type.
+  - **Bound elements fit no better than unbound ones**: both lineages 1 of 36
+    (3%) vs 2 of 26 unbound (8%); blood alone 14% vs 23%.
+  - The three "fits" are ties. −4.3 kb (HIF1A / RELA / STAT1): ciliated 0.44
+    vs secretory 0.42 at 0 h, reversed at 6 h and in the multiome. +15.1 kb:
+    11 vs 2 counts, blood margins 10–20%. −69.3 kb: 1 of 3 donors.
+  - **Closest partial fit: an intronic element at +14.6 kb**
+    (chr4:80,058,784–996). Airway fits cleanly: ciliated cells are the most
+    open airway type at 0, 2 and 6 h (89 / 100 / 118 counts vs secretory 17 /
+    30 / 34), 3 of 3 donors at both times, and the multiome agrees. It is an
+    interferon-type element: ChIP-bound by all five NF-κB subunits, IRF1, ELF1
+    and STAT1, with κB, IRF1, ELF1 and STAT1::STAT2 motifs and no
+    ciliated-lineage (RFX / FOXJ) motif. But it is equally open in every blood
+    cell type (19–25 per million), so it says nothing about the blood split.
+    It was already one of the 13 airway passers in the locus scan.
+  - Reading: the best the data offer is two lineage-specific elements, +14.6
+    kb for airway and r9 for blood, each flat or wrong in the other lineage.
+    That is the generic "chromatin differs by cell type" statement, so it
+    goes into Extended Data as an observation, not a mechanism.
 
 Reading: r9 is a blood-and-fibroblast candidate, not a general explanation.
 Ciliated airway cells raise ANTXR2 while every STAT-bound element in the locus
@@ -675,7 +700,8 @@ Decided 2026-11-29:
   element, and no non-STAT interferon factor fits both lineages. A
   cell-type-specific chromatin explanation is possible but too generic to be
   a finding. Extended Data: r9 in blood scATAC and in airway, the locus scan,
-  and the factor test. Main text: one Discussion sentence.
+  the factor test and the accessibility-trend check (+14.6 kb fits airway
+  only). Main text: one Discussion sentence.
 
 ---
 
@@ -751,6 +777,8 @@ Decided 2026-11-29:
   and non-STAT interferon factor test (none fits; RELA passes on mRNA but
   fails donor robustness and NF-κB activity). Mechanism moved to Extended
   Data, search closed (D10); the claim and abstract no longer lead with r9.
+  Accessibility-only check of non-STAT-bound elements: nothing fits both
+  lineages beyond ties; +14.6 kb fits airway only.
 
 ## 9. Suggested abstract shape
 

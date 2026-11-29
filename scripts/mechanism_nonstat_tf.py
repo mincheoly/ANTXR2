@@ -367,6 +367,75 @@ def followup():
     print(f.round(2).to_string())
 
 
+# ---------- accessibility trend only (user 2026-11-29, after the negative main test) ----------
+def trend():
+    """User: forget expression as long as it is nonzero; do the elements the non-STAT
+    factors bind at least follow the responder trend in accessibility?
+    Fixed before looking at per-element values:
+      factors   the 18, kept if CP10k > 0 at IFN-beta 6 h in CD14+ monocytes, dendritic
+                cells (Kang) and ciliated cells (Bejjani), and with ChIP-Atlas data;
+      elements  the 68 airway snATAC peaks in the locus, bound (ChIP-Atlas) by >= 1
+                kept factor;
+      T_air     ciliated mean > secretory mean per million (snATAC, 3 donors) at 0 h or
+                6 h; no all-donor or significance requirement;
+      T_blood   CD14+ > FCGR3A+ monocytes AND min(CD14+, cDC) > max(B, CD4 T, CD8 T, NK)
+                per million (PBMC multiome; no significance requirement);
+      fits      T_air and T_blood.
+    Null: the pass rate among locus peaks bound by none of the 18. Annotations: donors
+    agreeing, raw counts (to tell trend from noise), multiome direction, STAT binding.
+    -> /data/antxr2/mechanism/nonstat_trend.csv"""
+    ls = pd.read_csv(D / "locus_scan.csv", index_col=0)
+    tf = pd.read_csv(D / "nonstat_tf.csv", index_col=0)
+    kept = tf[(tf.kang_resp_min_6h > 0) & (tf.air_cil_6h > 0) & tf.chip_data].index.tolist()
+    ch = chip(ls[["start", "end"]])
+    bound_any = ch.groupby("element").tf.apply(lambda v: ",".join(sorted(set(v))))
+    bound_kept = ch[ch.tf.isin(kept)].groupby("element").tf.apply(lambda v: ",".join(sorted(set(v))))
+    P = pd.read_excel(HAE / "GSE330156_snATAC_HAEifn_pseudobulk.xlsx",
+                      sheet_name="scatac_IFN_bulk_major_group_raw", index_col=0)
+    tot = P.sum(0)
+    pk = P.index.to_series().str.replace("chr", "", regex=False).str.split("-", expand=True)
+    sel = (pk[0] == "4") & (pk[2].astype(int) >= LO) & (pk[1].astype(int) <= HI)
+    C = P[sel.values]
+    C.index = [f"{s}-{e}" for s, e in zip(pk[1][sel], pk[2][sel])]
+    meta = pd.Series(C.columns).str.rsplit("_", n=2, expand=True)
+    meta.columns = ["cell_type", "time", "donor"]
+    meta.index = C.columns
+    r = ls[["start", "end", "kb_from_canonical_tss", "chip_tfs"]].rename(columns={"chip_tfs": "stat_irf_chip"})
+    r["nonstat_bound"] = bound_kept.reindex(r.index)
+    r["any18_bound"] = bound_any.reindex(r.index).notna()
+    t_air = pd.Series(False, index=r.index)
+    for t in ("0", "6"):
+        ci = meta[(meta.cell_type == "Ciliated") & (meta.time == t)].index
+        se = meta[(meta.cell_type == "Secretory") & (meta.time == t)].index
+        cpm = (C[ci] / tot[ci] * 1e6).set_axis([meta.donor[c] for c in ci], axis=1)
+        spm = (C[se] / tot[se] * 1e6).set_axis([meta.donor[c] for c in se], axis=1)[cpm.columns]
+        r[f"cil_{t}h"], r[f"sec_{t}h"] = cpm.mean(1), spm.mean(1)
+        r[f"cil_counts_{t}h"], r[f"sec_counts_{t}h"] = C[ci].sum(1), C[se].sum(1)
+        r[f"donors_cil_gt_sec_{t}h"] = (cpm > spm).sum(1)
+        t_air |= cpm.mean(1) > spm.mean(1)
+    r["T_air"] = t_air
+    r["mo_cil_gt_sec_0h"] = ls.mo_cil_0h > ls.mo_sec_0h
+    lym = ls[[f"pbmc_{c}" for c in ["B", "CD4 T", "CD8 T", "NK"]]].max(1)
+    r["pbmc_cd14"], r["pbmc_fcgr3a"], r["pbmc_cdc"], r["pbmc_lymph_max"] = (
+        ls["pbmc_CD14+ monocytes"], ls["pbmc_FCGR3A+ monocytes"], ls["pbmc_cDC"], lym)
+    r["T_blood"] = (r.pbmc_cd14 > r.pbmc_fcgr3a) & (r[["pbmc_cd14", "pbmc_cdc"]].min(1) > lym)
+    r["fits"] = r.T_air & r.T_blood
+    r.to_csv(D / "nonstat_trend.csv")
+
+    b, u = r[r.nonstat_bound.notna()], r[~r.any18_bound]
+    print(f"kept factors ({len(kept)}): {kept}")
+    print(f"bound elements {len(b)} of {len(r)}; unbound by any of the 18: {len(u)}")
+    for name, x in (("bound", b), ("unbound (null)", u), ("all", r)):
+        print(f"  {name:15s} T_air {x.T_air.sum():2d} ({x.T_air.mean():.2f})  T_blood {x.T_blood.sum():2d} "
+              f"({x.T_blood.mean():.2f})  fits {x.fits.sum():2d} ({x.fits.mean():.2f})")
+    pd.set_option("display.width", 260)
+    pd.set_option("display.max_columns", 40)
+    show = ["kb_from_canonical_tss", "nonstat_bound", "stat_irf_chip", "cil_0h", "sec_0h", "donors_cil_gt_sec_0h",
+            "cil_6h", "sec_6h", "donors_cil_gt_sec_6h", "cil_counts_0h", "sec_counts_0h", "mo_cil_gt_sec_0h",
+            "pbmc_cd14", "pbmc_fcgr3a", "pbmc_cdc", "pbmc_lymph_max", "T_air", "T_blood"]
+    print(b[b.T_air | b.T_blood][show].round(2).to_string())
+
+
 if __name__ == "__main__":
     import sys
-    followup() if "--followup" in sys.argv else main()
+    followup() if "--followup" in sys.argv else trend() if "--trend" in sys.argv else main()
