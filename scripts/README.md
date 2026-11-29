@@ -99,6 +99,7 @@ Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
 | `mechanism_tf.py` | regulon activity, responder vs non-responder cell types at baseline (Kang, HTEC) -> `/data/antxr2/mechanism/` |
 | `mechanism_enhancers.py` | candidate IFN elements (ChIP-Atlas STAT/IRF x ENCODE DNase), JASPAR motif scan, overlap with regulon markers |
 | `mechanism_scatac.py` | single-cell ATAC at the candidate elements per blood cell type (10x PBMC multiome) -> `/data/antxr2/mechanism/scatac_pbmc.csv` |
+| `mechanism_locus_scan.py` | every airway snATAC peak in the ANTXR2 locus vs the responder pattern in airway (Bejjani) and blood (PBMC multiome), pre-set criteria -> `/data/antxr2/mechanism/locus_scan.csv` |
 | `mechanism_r9_species.py` | the +56 kb STAT element across mammals: identity and STAT motif sites vs induction -> `/data/antxr2/mechanism/r9_*.csv` |
 | `hae_ifn.py` | second airway IFN-beta experiment (Bejjani 2026, GSE330155-7 pseudobulk): ANTXR2 means by cell type, r9 / r26 / promoter accessibility -> `/data/antxr2/hae_ifn/` |
 | `hawash_primates.py` | whole blood, human / chimp / rhesus / baboon, gardiquimod and LPS (GSE155918): ANTXR2 per species -> `/data/antxr2/hawash/` |

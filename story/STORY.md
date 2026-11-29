@@ -500,7 +500,7 @@ result (Shaw, Hagai) is from fibroblasts and is stated for that cell type.
 | 3c | **Type I-specific.** HTEC: α and β raise ANTXR2 in ciliated cells, γ and λ ≈ 1 (basal cells go down under γ). Mouse colon organoids + IFN-γ: no rise. Keratinocytes: IFN-γ lowers ANTXR2 (−0.5 to −0.6 log2), IFN-α does not raise it (mild arm). Ileal organoids + astrovirus (mostly type III; GSE171620): no bulk rise | [have]; "γ does not raise it" rests on 3 systems |
 | 3d | **Cell-type-dependent.** The tally above; within-experiment splits in Kang (myeloid vs lymphoid; CD14+ vs FCGR3A+) and airway (ciliated vs secretory) | [have] |
 | 3e | **Human-only in fibroblasts.** Shaw 2017, 10 species, type I IFN: human +1.13 (FDR 5e-18), no other species up; ANTXR2 present and expressed in all 10. Hagai bulk: rhesus −0.11, mouse −0.19, rat +0.08. Protein conserved (dN/dS 0.18–0.26, 86–91% identity): conserved sequence, unconserved regulation | [have] |
-| 3f? | **Candidate element.** r9 accessibility matches responders in blood (below); fails in airway. Main figure only if framed as a blood-restricted observation | candidate |
+| 3f? | **Candidate element.** r9 accessibility matches responders in blood (below); fails in airway, and a locus-wide scan finds no element that fits both | decision pending: main figure as a myeloid-restricted candidate, or Extended Data |
 
 **Mechanism (2026-11-29; user: overlap of an enhancer search and TF
 regulons).** Scripts `isre_species.py`, `mechanism_enhancers.py`,
@@ -543,11 +543,29 @@ regulons).** Scripts `isre_species.py`, `mechanism_enhancers.py`,
   included.** The one same-design great-ape dataset (Hawash 2021, whole blood,
   `scripts/hawash_primates.py`) fails its human positive control; no
   great-ape fibroblast, monocyte or epithelial IFN dataset was found.
+- **Locus-wide scan for one element that fits both blood and airway**
+  (`scripts/mechanism_locus_scan.py` -> `mechanism/locus_scan.csv`; criteria
+  fixed before looking). Elements: the 68 airway snATAC peaks in
+  chr4:79.85–80.20 Mb. A (airway): ciliated > secretory in all 3 donors at 0 h
+  or 6 h. B (blood): CD14+ > FCGR3A+ monocytes (Fisher p < 0.05), and cDC and
+  CD14+ above every lymphocyte type.
+  - **No element passes both** (A 13, B 5, both 0; 1.0 expected by chance).
+  - The B elements (r9's two peaks, −4 kb, −54 kb, r26), all STAT1/STAT2
+    bound, are **more** open in secretory than ciliated cells, the wrong
+    direction for airway.
+  - Post hoc, not a criterion: the −54 kb element (STAT1/STAT2/IRF1 bound, 6
+    type I experiments) passes B and "opens" with IFN-β in ciliated cells
+    while closing in secretory cells. Per donor this rests on 0 → 4, 52 → 49
+    and 9 → 26 counts, so it is noise. It is also most open in airway basal
+    cells and open in ENCODE CD4 T cells. Not a candidate.
 
 Reading: r9 is a blood-and-fibroblast candidate, not a general explanation.
-Ciliated airway cells raise ANTXR2 with r9 closed, so either another element
-acts there or r9 is incidental. The mechanism of cell-type dependence is open,
-and the paper says so. The tests that would settle it (STAT1/2 CUT&RUN in
+Ciliated airway cells raise ANTXR2 while every STAT-bound element in the locus
+is less open in them than in non-responding secretory cells. So no single
+accessible element explains cell-type dependence across lineages. The most the
+data support is a lineage-restricted candidate: r9 for myeloid cells (and
+plausibly fibroblasts), with the airway route unexplained. The mechanism of
+cell-type dependence is open, and the paper says so. The tests that would settle it (STAT1/2 CUT&RUN in
 CD14+ vs FCGR3A+ monocytes and fibroblasts ± IFN-β; CRISPRi of r9; a great-ape
 fibroblast or monocyte IFN stimulation) are future work for the Discussion,
 not planned for submission (user, 2026-11-29).
