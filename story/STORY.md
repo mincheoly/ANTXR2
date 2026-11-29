@@ -143,8 +143,30 @@ IRF2, STAT1) sit at 55–57 in skin, and the 440 extra regulons mostly add
 noise. Recommendation: non-TF version in the main figure, TF version in
 Extended Data.
 
+**Checks run 2026-11-29** (`scripts/fig2_modules.py`, `scripts/shared_axis.py`):
+- **Module test: the pre-specified bar is NOT met.** Programs were clustered by
+  score co-movement in IBDverse fibroblasts (r ≥ 0.5, fixed before ranking):
+  118 programs → 22 modules. The IFN programs merge with IL-6/JAK-STAT3, OSM,
+  LTA, IL-10, complement and allograft rejection into one 13-program
+  inflammatory module. It ranks 2nd of 18 vs GCA re-aligned (permutation
+  p = 0.09) and 3rd of 18 vs skin (p = 0.25); the bar was top 3 with p < 0.05
+  in both. Post hoc sensitivity only: with tighter cuts (r ≥ 0.6 / 0.7) an
+  IFN-only module ranks 1st vs GCA (p = 0.009 / 0.005) but 5th / 4th vs skin
+  (p = 0.24 / 0.09). Reading: the gut replication is strong; skin supports
+  direction but not rank.
+- **Reliability (donor split-half, Spearman-Brown):** IBDverse fibroblasts
+  0.35–0.63; GCA re-aligned postnatal 0.14 (released 0.07), postnatal +
+  fetal 0.47; skin 0.73. GCA postnatal agreement is capped by its own noise.
+- **Within-cell calibration** (each IFN program's percentile ranked among all
+  active non-TF programs of the same cell): IBDverse fibroblasts 94th–97th,
+  GCA 96th (released and re-aligned), skin 82nd–87th. IFN stands out within
+  fibroblasts, not just above the matched-gene bar.
+- **Shared composition axis:** fibroblast IFN coupling (ρ and excess) is
+  unchanged when cells are stratified within donor by long-gene share or
+  mito + ribo share.
+
 Analysis still needed before this panel can carry the claim:
-1. **Selection-aware statistic.** Programs are redundant: the six shared hits
+1. **Selection-aware statistic.** [done: bar not met, above] Programs are redundant: the six shared hits
    are largely one IFN axis. So collapse programs into modules first (by
    gene overlap or score correlation). Rank modules by min(pct_A, pct_B), and
    report where the IFN module ranks in each dataset pair. Pre-register the
@@ -238,6 +260,26 @@ cells each side; Martin from the re-aligned reads, Kong and Parikh released.
 - Caveat: within-population state shifts (e.g. maturation, which raises
   ANTXR2 in IBDverse) are not controlled.
 
+**A1 and the shared axis (2026-11-29, `scripts/shared_axis.py`):**
+- *Peer-relative change* (IFN Δρ minus the median Δρ of all ~470–500 active
+  programs, same donor-bootstrap draws): prog/prec crypt OLFM4lo +0.09 to
+  +0.17 (5 of 5 p ≤ 0.03; 79th–95th percentile of all program changes);
+  stem MKI67 +0.12 to +0.23 (2–3 of 4 p < 0.05); top villus +0.03 to +0.10
+  (4 of 5 p < 0.01). The median program barely moves (−0.004 to +0.055), so
+  the IFN rise is specific, not a cell-wide lift.
+- *Stratified by long-gene share or mito + ribo share* (within-donor
+  tertiles): the healthy → inflamed IFN rises are unchanged or slightly
+  larger in all three populations. Peer-relative under long-gene
+  stratification: holds in prog/prec (5 of 5) and stem MKI67; weakens at the
+  villus top (2 of 5 on ρ).
+- *What the axis does inflate:* healthy-state raw coupling (e.g. prog/prec
+  JAK-STAT ρ +0.28 → +0.14 with mito + ribo held fixed). Do not cite healthy
+  epithelial raw ρ as evidence.
+- *Within-cell calibration:* in inflamed villus the IFN programs rank only
+  55th among the cell's programs (nearly everything is high there); inflamed
+  stem MKI67 88th, prog/prec 65th. The epithelial claim is about the state
+  change, not about IFN standing out within a single state.
+
 The defensible sentence now: *ANTXR2's coupling to interferon programs is
 higher in inflamed Crohn's ileum than in healthy ileum in progenitor,
 proliferating-stem and villus enterocytes; within the same patient, epithelial
@@ -268,29 +310,31 @@ level, not coupling.
   overstates the epithelial IFN level (see above); retitle it or move it to
   Extended Data.
 
-### 3.3 Epithelium in other organs [to do: not started]
+### 3.3 Epithelium in other organs (user 2026-11-29: use the HTEC cells)
 
-The story needs this to say "epithelium", not "gut epithelium". Nothing has
-been run. Proposal:
-- **Pick datasets by interferon state, not just by inflammation.** The most
-  informative design pairs a type I IFN-high condition with an inflamed but
-  IFN-low one in the same tissue. That separates "tracks interferon" from
-  "tracks inflammation".
-  - Skin keratinocytes: cutaneous lupus (type I-driven) vs psoriasis or
-    atopic dermatitis (IL-17 / type 2) vs healthy.
-  - Airway ciliated and secretory cells: viral infection such as COVID-19
-    nasal or bronchial samples (type I/III-high). This matches the HTEC cell
-    type in Figure 3.
-  - Kidney tubular epithelium in lupus nephritis, or salivary gland
-    epithelium in Sjögren's, if epithelial cell numbers allow.
+**Airway epithelium, HTEC ciliated cells** (GSE274751, 2 donors;
+`scripts/htec_epithelium.py`):
+- Coupling to the 5 IFN programs: unstimulated 61st–84th percentile (n.s.);
+  IFN-α 91st–94th and IFN-β 95th–97th (q < 0.03); IFN-γ 61st–86th (n.s.);
+  IFN-λ 88th–97th (borderline).
+- Within-condition rank among all the cell's programs: α / β / λ 90th–94th,
+  control 70th, γ 66th. Under type I IFN, the IFN programs stand out within
+  the airway cell, which the gut villus does not show.
+- Formal stimulated vs control contrasts (cells within donor × time): point
+  estimates up under α and β (Δρ +0.07 to +0.21) but underpowered; only
+  β JAK-STAT reaches p = 0.02 (q 0.12). The control arm is small.
+- Mean: Figure 3a (ANTXR2 up 1.2–2.2× under α, 1.25–1.5× under β).
 
-  Accessions are to be identified. Check each atlas's counting mode on
-  intake (rule: compare within a counting class only).
-- **Readouts identical to gut**, fixed before reading any data: ANTXR2 mean
-  vs type I and γ set scores across samples (donor-clustered), and ANTXR2-IFN
-  coupling by state with both tests.
-- This is a replication of a named result, so pre-register the prediction,
-  the populations and the threshold in this file before opening the data.
+**Skin keratinocytes** (GSE36287, Swindell 2012, 3 donors, arrays;
+`scripts/keratinocyte_ifn.py`, also serves A7): ANTXR2 does not rise with
+IFN-α (+0.03 to +0.14 log2 on the expressed probes, n.s.) and falls with
+IFN-γ (−0.50 / −0.61, p = 0.06–0.26). The IFN-α arm is mild here (MX1 ×2.9,
+RSAD2 ×17; IFN-γ gives CXCL10 ×390).
+
+Reading: a second epithelium (airway) reproduces the pattern under type I
+IFN in vitro; skin keratinocytes do not show a type I rise at this dose.
+No in vivo non-gut epithelium has been analysed; the HTEC data are 2 donors.
+Word it as "airway epithelium in vitro", not "epithelium in general".
 
 ### 3.4 The growth axis, and Bracq's stem-cell theory (D2)
 
@@ -521,21 +565,18 @@ Largely done (PC § "Stimulated airway epithelium" through "Promoter"). Scripts:
 |---|---|---|
 | 3a | **ISG, weak.** HTEC ciliated cells: ANTXR2 mean α 1.2–2.2×, β 1.25–1.5× at every time point. Hagai dermal fibroblasts, paired bulk, IFN-β 8 h: human +0.53 log2, 6 of 6 donors | [have] |
 | 3b | **Scale.** ANTXR2 against MX1 / IFIT1 / RSAD2 in the same experiments (Shaw: +1.13 vs MX1 +9.89; Hagai: +0.53 vs ISGs 5–9) | [have] |
-| 3c | **Type I-specific.** HTEC: α/β induce and couple (8 of 8 IFN programs q < 0.05), γ and λ ≈ 1 (basal cells go down under γ). Mouse colon organoids + IFN-γ: no induction. Hagai dermal fibroblasts, IFN-β 6 h: coupling 7 of 8. Between-sample means name the cytokine where within-cell coupling cannot (methods point) | [have]; rests partly on 2 HTEC donors |
+| 3c | **Type I-specific.** HTEC: α/β induce and couple (8 of 8 IFN programs q < 0.05), γ and λ ≈ 1 (basal cells go down under γ). Mouse colon organoids + IFN-γ: no induction. Hagai dermal fibroblasts, IFN-β 6 h: coupling 7 of 8. Keratinocytes (GSE36287, 3 donors): IFN-γ lowers ANTXR2 (−0.5 to −0.6 log2), IFN-α does not raise it (mild arm). Ileal organoids + astrovirus (mostly type III; GSE171620): no bulk rise | [have]; "γ does not induce" now 3 systems; "α induces" HTEC + Hagai only |
 | 3d | **Human-specific.** Shaw 2017, 10 species, type I IFN: human +1.13 (FDR 5e-18), no other species up; ANTXR2 present and expressed in all 10. Hagai bulk: rhesus −0.11, mouse −0.19, rat +0.08. Protein conserved (dN/dS 0.18–0.26, 86–91% identity): conserved sequence, unconserved regulation | [have] |
-| 3e | **Candidate mechanism.** Human promoter carries a canonical ISRE at +72 (`AGTTTCTTTTTCT`) plus a core match at −179; mouse has none in the window. ChIP-Atlas STAT1 / IRF occupancy at GAPDH level, consistent with a weak responder | [partial]: see A4 |
+| 3e | **Motif: primate-specific, not human-specific.** The ISRE (`AGTTTCTTTTTCT`, chr4:80,125,370–382) sits +72 from the TSS of ENST00000506286, an upstream alternative first exon (the canonical TSS is 52 kb downstream), at the edge of an L1M1 repeat. It is identical in 17 of 19 primates in Ensembl's EPO alignment, including rhesus, which is not induced (Hagai). No non-primate aligns there or has a strict ISRE within 1 kb of any annotated TSS. So it cannot explain human-only induction | [done]: drop "human-specific motif" |
 
-**What "human-specific motif" needs before it can be said** (A4). The motif
-claim was made from human vs mouse only. Induction is absent in rhesus
-(Hagai) and in 9 non-primate species (Shaw). If rhesus carries the same +72
-ISRE, the motif does not explain the species pattern.
-
-The test: align the orthologous promoter windows for every species with an
-induction measurement (human, chimp if available, rhesus, mouse, rat, cow,
-sheep, pig, horse, dog, both bats, chicken). Score the ISRE at the
-+72-aligned position, and tabulate motif against induction. Also widen the
-window and check alternative TSSs, since the same scan misses MX1's known
-ISREs.
+**A4 result (2026-11-29, `scripts/isre_species.py` -> `/data/antxr2/isre/`).**
+The motif is primate-wide and present in rhesus, whose fibroblasts do not
+induce ANTXR2. What it can support: a primate-specific ISRE that may make
+induction possible; what makes human differ from rhesus is unexplained
+(other cis changes, TSS usage of the upstream exon, or the single-study
+rhesus result). Check next, if pursued: whether ENST00000506286's upstream
+exon is used in human fibroblasts / epithelium (its usage decides whether
++72 is in a promoter at all), and rhesus vs human usage.
 
 ---
 
@@ -543,14 +584,14 @@ ISREs.
 
 | # | Analysis | Unlocks | Cost | Inputs |
 |---|---|---|---|---|
-| A1 | **IFN-specific state change in gut epithelium.** Per population, IFN Δρ (healthy → inflamed) minus the median Δρ of all active programs, with the same donor-bootstrap draws (the adapter must keep its draws). Plus a donor-bootstrap test of ANTXR2's mean, inflamed vs healthy, by population | 2e; "more than a general rise" | low: data on disk | `landscape_ref/test_memento/*anova3*`, `fig1/cells/ibdverse.parquet` |
+| A1 | [done 2026-11-29, §3.2: peer-relative rise holds; mean test is A1b] **IFN-specific state change in gut epithelium.** Per population, IFN Δρ (healthy → inflamed) minus the median Δρ of all active programs, with the same donor-bootstrap draws (the adapter must keep its draws). Plus a donor-bootstrap test of ANTXR2's mean, inflamed vs healthy, by population | 2e; "more than a general rise" | low: data on disk | `landscape_ref/test_memento/*anova3*`, `fig1/cells/ibdverse.parquet` |
 | A1b | [done 2026-11-29, mean; coupling not feasible, §3.2] **Paired uninflamed → inflamed** within donor (D1): GCA Martin 2019 (CD ileum, 11 donors; re-aligned counts), Kong 2023 (CD ileum, 6), Parikh 2019 (UC colon, 3). Mean per population first; coupling if detection allows | the "flare" sentence | medium | `fig1/cells/gca_extended.parquet`, re-aligned Martin libraries |
-| A2 | **Fibroblast cross-dataset scatter**: draft done; GCA re-aligned done 2026-11-29. Still owed: module-level, selection-aware ranking; reliability alongside | 2b; the "consistent across datasets" sentence | medium: GCA re-run after the queue | `landscape_ref`, `landscape_gca_ref`, `landscape_skin_ref` |
-| A3 | **Other organs' epithelium**: dataset search (IFN-high vs IFN-low inflammation), pre-registration, extraction, both readouts | 2f; "epithelium" rather than "gut epithelium" | high: new data | to identify |
-| A4 | **Promoter ISRE across species** vs induction | 3e; "human-specific motif" | low–medium | Ensembl / UCSC orthologous sequence |
-| A5 | **Gut type I bridge**: GSE171620 (Triana 2021, human ileal organoids, astrovirus mock / 4 h / 16 h, endogenous IFN response) | links Figure 2's gut to Figure 3's stimulation | low–medium | GEO |
-| A6 | **Interferome lookup** for ANTXR2 (type I / II / III; human vs mouse) | independent corroboration of 3c/3d | very low | interferome.org |
-| A7 | A second human type I vs γ stimulation dataset | 3c no longer rests on 2 HTEC donors | medium | to identify |
+| A2 | **Fibroblast cross-dataset scatter**: draft done; GCA re-aligned done 2026-11-29. Module test and reliability done (§3.1): pre-specified bar not met | 2b; the "consistent across datasets" sentence | medium: GCA re-run after the queue | `landscape_ref`, `landscape_gca_ref`, `landscape_skin_ref` |
+| A3 | [done with HTEC + keratinocytes, §3.3] **Other organs' epithelium**: dataset search (IFN-high vs IFN-low inflammation), pre-registration, extraction, both readouts | 2f; "epithelium" rather than "gut epithelium" | high: new data | to identify |
+| A4 | [done: motif primate-wide, incl. non-induced rhesus, §4] **Promoter ISRE across species** vs induction | 3e; "human-specific motif" | low–medium | Ensembl / UCSC orthologous sequence |
+| A5 | [done: no bulk rise; astrovirus response is mostly type III; ISG-high bystanders carry more ANTXR2 in 4 of 5 16 h samples (`scripts/triana_organoids.py`)] **Gut type I bridge**: GSE171620 (Triana 2021, human ileal organoids, astrovirus mock / 4 h / 16 h, endogenous IFN response) | links Figure 2's gut to Figure 3's stimulation | low–medium | GEO |
+| A6 | [blocked: interferome.org down for maintenance on 2026-11-29] **Interferome lookup** for ANTXR2 (type I / II / III; human vs mouse) | independent corroboration of 3c/3d | very low | interferome.org |
+| A7 | [done: keratinocytes GSE36287, §3.3] A second human type I vs γ stimulation dataset | 3c no longer rests on 2 HTEC donors | medium | to identify |
 | A8 | IFN vs growth axis: IFN coupling within growth-score tertiles, plus partial correlation (§3.4 test plan, test 6) | separates the IFN rise from the growth axis | low; needs GPU | memento adapter |
 | A9 | Bracq-specific (§3.4 test plan, tests 1–5 and 7): one-sample and matched-gene tests on the Bracq panel in 15 IBDverse cells; LGR5hi vs other crypt populations within donors; Bracq set robustness (no LGR5, leave-one-out); fetal epithelium from re-aligned GCA counts | panel 2g | medium; needs GPU and the re-aligned matrices | `landscape_ref`; re-aligned GCA fetal epithelium |
 
@@ -606,6 +647,11 @@ Open:
 
 ## 7. Wording guardrails (standing)
 
+- **Raw ρ is not centred on 0.** Random genes correlate +0.06 to +0.18 with
+  random positively weighted programs (a long-gene vs mito / ribo axis;
+  `bracq_tests.py null`). Specificity claims need the matched-gene register,
+  a within-cell rank, or a stratified check.
+
 - **Name the register.** Raw ρ ("does ANTXR2 move with the program") vs
   matched-gene excess / percentile ("more than a typical gene of its
   length"). A negative excess with a positive ρ is not negative coupling.
@@ -645,6 +691,13 @@ Open:
   is no longer read as Wnt signalling. Test plan for A8 / A9 fixed before
   any test was run.
 
+- 2026-11-29 (still-owed items): module bar not met (IFN module 2nd / 3rd of
+  18); IFN results survive composition-axis stratification; peer-relative
+  epithelial rise holds; airway epithelium (HTEC) added as the other-organ
+  arm; keratinocytes: γ lowers, α does not raise; the +72 ISRE is
+  primate-wide (incl. rhesus), so "human-specific motif" is dropped;
+  organoid astrovirus bridge negative at the bulk level; Interferome down.
+
 ## 9. Suggested abstract shape
 
 1. CMG2/ANTXR2 is a collagen VI receptor and Wnt co-receptor; its loss causes
@@ -652,14 +705,16 @@ Open:
 2. ANTXR2 is broadly expressed. In fibroblasts, the collagen-producing cells
    implicated in HFS, its receptor/substrate ratio fits skin and gingiva but
    not the HFS-involved gut.
-3. A program co-expression screen finds interferon, alone, at the top of
-   ANTXR2's fibroblast profile across independent datasets.
+3. A program co-expression screen places interferon programs at the top of
+   ANTXR2's fibroblast profile in two gut datasets, and high in skin; as a
+   module (with other inflammatory cytokine programs) it ranks 2nd–3rd of 18.
 4. In gut epithelium ANTXR2 tracks type I interferon activity, and its
    interferon coupling is higher in inflamed Crohn's than in healthy ileum
    in progenitor, proliferating-stem and villus enterocytes; within the same
-   patient, epithelial ANTXR2 is ~1.5× higher in inflamed mucosa. Other
-   organs pending.
+   patient, epithelial ANTXR2 is ~1.5× higher in inflamed mucosa. Airway
+   epithelium shows the same coupling under type I IFN in vitro.
 5. Stimulation shows ANTXR2 is a weak type I ISG (~2× vs MX1 ~950×), induced
    in human cells but in none of 11 other species, despite a conserved protein.
-6. A human ISRE nominates a mechanism (pending the cross-species check).
+6. A primate-specific ISRE in an upstream promoter may permit induction, but
+   it is shared with non-induced rhesus, so the human-specific step is open.
 7. A regulatory input to human CMG2 that mouse models cannot report on.

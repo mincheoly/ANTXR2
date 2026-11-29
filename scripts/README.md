@@ -80,6 +80,17 @@ Captions and method notes: `story/fig2_captions.md`.
 
 Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
 
+## Still-owed checks (2026-11-29)
+
+| Script | Covers |
+|---|---|
+| `fig2_modules.py` | A2: programs -> modules (score co-movement in IBDverse fibroblasts), pre-specified module bar -> `fig2/tables/2_module*.csv` |
+| `shared_axis.py` | composition-axis stratification (`strat`), peer-relative state change (`peer`, A1), within-cell rank (`rank`) -> `/data/antxr2/shared_axis/` |
+| `htec_epithelium.py` | 3.3: airway epithelium (HTEC) stimulated vs control contrasts and within-condition rank |
+| `keratinocyte_ifn.py` | A7: keratinocytes IFN-alpha vs IFN-gamma (GSE36287) -> `/data/antxr2/keratinocyte_ifn/` |
+| `triana_organoids.py` | A5: ileal organoids + astrovirus (GSE171620) -> `/data/antxr2/triana/` |
+| `isre_species.py` | A4: +72 ISRE across species (Ensembl EPO alignment, promoter scan) -> `/data/antxr2/isre/` |
+
 ## Figure 3 (`/data/antxr2/program_coexpr/output/`)
 
 | Script | Covers |
