@@ -125,7 +125,7 @@ def main():
     top, mid = 0.97, 0.69
 
     # 1 cells
-    step(L, 0.035, top, 1, "Pick cells")
+    step(L, 0.035, top, 1, "Define population")
     au = A([0.03, 0.47, 0.16, 0.41])
     umap(au)
     note(L, 0.133, 0.51, "fibroblasts", ha="left", va="center", color=F.INK, fontsize=5.4)
@@ -134,7 +134,7 @@ def main():
     arrow(L, (0.2, mid), (0.25, mid), "counts")
 
     # 2 score a program
-    step(L, 0.26, top, 2, "Score a program")
+    step(L, 0.26, top, 2, "Program scoring")
     aw = A([0.315, 0.6, 0.11, 0.25])
     tw = pd.Series(ex["top_weights"])[::-1]
     aw.barh(np.arange(len(tw)), tw.values, height=0.65, color=NEUTRAL, lw=0)
@@ -158,7 +158,7 @@ def main():
     arrow(L, (0.455, 0.46), (0.505, mid), "score")
 
     # 3 correlate
-    step(L, 0.51, top, 3, "Correlate genes with it")
+    step(L, 0.51, top, 3, "Co-expression")
     note(L, 0.6, 0.86, "across cells, noise-corrected (memento)", ha="center", va="center", style="italic",
          fontsize=5.2)
     L.add_patch(FancyBboxPatch((0.515, 0.715), 0.17, 0.08, boxstyle="round,pad=0.004,rounding_size=0.01",
@@ -171,12 +171,12 @@ def main():
         L.add_patch(FancyBboxPatch((0.515 + 0.006 * k, 0.545 - 0.02 * k), 0.17, 0.08,
                                    boxstyle="round,pad=0.004,rounding_size=0.01", transform=L.transData,
                                    fc=PANEL_BG, ec=NEUTRAL, lw=0.6))
-    L.text(0.525, 0.585, "200 matched genes", transform=L.transData, fontsize=6.0, color=F.INK, va="center")
+    L.text(0.525, 0.585, "matched genes", transform=L.transData, fontsize=6.0, color=F.INK, va="center")
     note(L, 0.6, 0.47, "a ρ for each; same genomic\nspan and expression as ANTXR2", ha="center", va="top")
     arrow(L, (0.7, mid), (0.75, mid), "compare")
 
     # 4 compare
-    step(L, 0.76, top, 4, "Place ANTXR2 among them")
+    step(L, 0.76, top, 4, "Matched-gene test")
     ah = A([0.775, 0.515, 0.205, 0.32])
     bins = np.linspace(min(anc.min(), -0.3), max(anc.max(), ex["rho"]) + 0.02, 26)
     ah.hist(anc, bins=bins, color=NEUTRAL, lw=0)
@@ -193,7 +193,7 @@ def main():
     for s in ("top", "right", "left"):
         ah.spines[s].set_visible(False)
     ah.tick_params(axis="x", labelsize=5.2, length=2, pad=1)
-    ah.set_xlabel("ρ with the score (200 matched genes)", fontsize=5.3, labelpad=1)
+    ah.set_xlabel("ρ of the matched genes with the score", fontsize=5.3, labelpad=1)
     note(L, 0.877, 0.41, f"percentile {ex['pct']:.0f}\nexcess +{excess:.2f} (ρ minus their mean)",
          ha="center", va="top", color=F.INK, fontsize=5.6)
 
