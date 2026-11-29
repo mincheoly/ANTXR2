@@ -30,9 +30,9 @@ oesophagus, salivary gland; D4). Validation of the re-alignment lives in
 > epithelium, ANTXR2 tracks interferon tone and inflammation. Exogenous
 > stimulation shows why: ANTXR2 is a **weak**, **type I**,
 > **cell-type-dependent** interferon-stimulated gene, and in fibroblasts the
-> induction is **human-only**. In blood, which cells respond matches the
-> accessibility of a STAT1/STAT2-bound intronic element; in airway epithelium
-> it does not, so the mechanism is open.
+> induction is **human-only**. What sets which cells respond is open: a
+> STAT1/STAT2-bound intronic element matches the blood responders but not the
+> airway ones, and no non-STAT interferon factor fits both (Extended Data).
 
 The qualifiers are measurements, not hedges, and belong in the abstract.
 "Weak": in the same Shaw experiment that puts ANTXR2 at +1.13 log2, MX1 is at
@@ -500,7 +500,7 @@ result (Shaw, Hagai) is from fibroblasts and is stated for that cell type.
 | 3c | **Type I-specific.** HTEC: α and β raise ANTXR2 in ciliated cells, γ and λ ≈ 1 (basal cells go down under γ). Mouse colon organoids + IFN-γ: no rise. Keratinocytes: IFN-γ lowers ANTXR2 (−0.5 to −0.6 log2), IFN-α does not raise it (mild arm). Ileal organoids + astrovirus (mostly type III; GSE171620): no bulk rise | [have]; "γ does not raise it" rests on 3 systems |
 | 3d | **Cell-type-dependent.** The tally above; within-experiment splits in Kang (myeloid vs lymphoid; CD14+ vs FCGR3A+) and airway (ciliated vs secretory) | [have] |
 | 3e | **Human-only in fibroblasts.** Shaw 2017, 10 species, type I IFN: human +1.13 (FDR 5e-18), no other species up; ANTXR2 present and expressed in all 10. Hagai bulk: rhesus −0.11, mouse −0.19, rat +0.08. Protein conserved (dN/dS 0.18–0.26, 86–91% identity): conserved sequence, unconserved regulation | [have] |
-| 3f? | **Candidate element.** r9 accessibility matches responders in blood (below); fails in airway, and a locus-wide scan finds no element that fits both | decision pending: main figure as a myeloid-restricted candidate, or Extended Data |
+| ED (was 3f) | **Mechanism, negative.** r9 accessibility matches responders in blood, fails in airway; the locus-wide scan and the non-STAT factor test find nothing that fits both | **Extended Data** (user, 2026-11-29, D10) |
 
 **Mechanism (2026-11-29; user: overlap of an enhancer search and TF
 regulons).** Scripts `isre_species.py`, `mechanism_enhancers.py`,
@@ -559,12 +559,43 @@ regulons).** Scripts `isre_species.py`, `mechanism_enhancers.py`,
     and 9 → 26 counts, so it is noise. It is also most open in airway basal
     cells and open in ENCODE CD4 T cells. Not a candidate.
 
+- **Non-STAT interferon factors, the last try** (user, 2026-11-29: "if
+  negative, give up"; `scripts/mechanism_nonstat_tf.py` ->
+  `mechanism/nonstat_tf*.csv`; criteria fixed before looking). Model: the
+  chromatin is open in responders, and a second interferon factor that binds
+  the locus is higher in responders. Factors: the DNA-binding non-STAT
+  factors in the Hallmark IFN-α / IFN-γ sets (IRF1, 2, 4, 5, 7, 8, NFKB1,
+  ELF1, BATF2, ARID5B, HIF1A, SP110), with the IRF and NF-κB families
+  completed (IRF3, IRF6, RELA, RELB, REL, NFKB2); 18 in all. A factor passes
+  if, at IFN-β 6 h, its mRNA is higher in every blood responder than every
+  non-responder (Kang), higher in ciliated than secretory cells in all 4
+  Bejjani donors, and it is ChIP-bound (ChIP-Atlas) at an element open in
+  both ciliated cells and CD14+ monocytes / cDC.
+  - 8 of the 68 elements are open in responders of both lineages: the
+    canonical promoter peaks, an intronic element at +14.6 kb
+    (chr4:80,058,784–996; the most open after the promoter), one at +15 kb
+    and one at −125 kb. 14 factors are ChIP-bound at one of them.
+  - Blood 2 (RELA, RELB), airway 5 (IRF2, IRF3, IRF5, IRF6, RELA), both 1
+    (0.6 expected by chance). **No IRF passes blood**: non-responders express
+    as much or more (IRF1 4.2 vs 1.8 CP10k, IRF7 19.4 vs 15.3, IRF8 8.8 vs
+    1.0, ELF1 3.1 vs 1.1).
+  - **RELA passes on paper and fails both follow-ups** (post hoc). Its blood
+    margin is 5% (0.353 vs 0.335 CP10k), holds in 3 of 8 donors, and has a
+    donor-bootstrap probability of 0.70. NF-κB *activity* (CollecTRI NFKB and
+    RELA regulons, PROGENy NFkB) does not follow responders anywhere: in blood
+    FCGR3A+ monocytes score above dendritic cells; in airway ciliated cells
+    score **below** secretory cells in all 4 Bejjani donors and below club and
+    basal cells in HTEC.
+  - IRF6, IRF7 and BATF2 have no ChIP-Atlas data; none passes blood anyway.
+  - **Negative. The search stops here (D10).**
+
 Reading: r9 is a blood-and-fibroblast candidate, not a general explanation.
 Ciliated airway cells raise ANTXR2 while every STAT-bound element in the locus
 is less open in them than in non-responding secretory cells. So no single
 accessible element explains cell-type dependence across lineages. The most the
 data support is a lineage-restricted candidate: r9 for myeloid cells (and
-plausibly fibroblasts), with the airway route unexplained. The mechanism of
+plausibly fibroblasts), with the airway route unexplained. No non-STAT
+interferon factor rescues a shared route either. The mechanism of
 cell-type dependence is open, and the paper says so. The tests that would settle it (STAT1/2 CUT&RUN in
 CD14+ vs FCGR3A+ monocytes and fibroblasts ± IFN-β; CRISPRi of r9; a great-ape
 fibroblast or monocyte IFN stimulation) are future work for the Discussion,
@@ -587,6 +618,7 @@ not planned for submission (user, 2026-11-29).
 | A8 | IFN vs growth axis | separates the IFN rise from the growth axis | [done: independent, §3.2] |
 | A9 | Bracq-specific tests (one-sample, matched-gene, within-donor, robustness, fetal) | panel 2g | [done: no specific link; 2g dropped, §3.4] |
 | A10 | Second airway IFN-β experiment (Bejjani 2026): means by cell type, r9 accessibility | 3a, 3d, mechanism | [done, §4] |
+| A11 | Mechanism, last try: locus-wide element scan; non-STAT interferon factors | mechanism (Extended Data) | [done: both negative, §4; search closed, D10] |
 | — | *Optional:* Tabula Sapiens fibroblasts as a third fibroblast dataset | 2b | [to do] |
 | — | Figure panels: 2a schematic, 2c, 2d, 2e paired, 2f; Figure 3 assembly | figures | [to do] |
 
@@ -638,6 +670,12 @@ Decided 2026-11-29:
 - **D8. Great-ape r9 site:** out unless great-ape data exist and support it.
 - **D9. Public data only for submission.** No wet-lab experiments; the
   Interferome lookup is dropped. Mechanism stays a candidate in the text.
+- **D10. Mechanism goes to Extended Data, and the search is closed** (user,
+  2026-11-29). r9 fails in ciliated cells, the locus scan finds no shared
+  element, and no non-STAT interferon factor fits both lineages. A
+  cell-type-specific chromatin explanation is possible but too generic to be
+  a finding. Extended Data: r9 in blood scATAC and in airway, the locus scan,
+  and the factor test. Main text: one Discussion sentence.
 
 ---
 
@@ -666,7 +704,8 @@ Decided 2026-11-29:
 - **Within-cell coupling cannot name the upstream cytokine** (HTEC positive
   control); cytokine identity comes from stimulation and between-sample means.
 - **Mechanism:** r9 explains the blood pattern only. Don't call it the
-  mechanism of cell-type dependence.
+  mechanism of cell-type dependence. Main text says the basis of cell-type
+  dependence is open and points to Extended Data.
 
 ---
 
@@ -708,6 +747,10 @@ Decided 2026-11-29:
     moved to future work, not planned for submission (D9).
   - Stale lines fixed: the claim no longer cites a human-specific promoter
     ISRE; Shaw is 10 species, not 11.
+- 2026-11-29, evening: locus-wide scan (no element fits blood and airway)
+  and non-STAT interferon factor test (none fits; RELA passes on mRNA but
+  fails donor robustness and NF-κB activity). Mechanism moved to Extended
+  Data, search closed (D10); the claim and abstract no longer lead with r9.
 
 ## 9. Suggested abstract shape
 
@@ -730,7 +773,6 @@ Decided 2026-11-29:
    classical monocytes and dendritic cells, not in lymphocytes, non-classical
    monocytes or airway secretory cells. In fibroblasts the induction is
    human-only among 10 species, despite a conserved protein.
-6. In blood, the responding cell types are those where a STAT1/STAT2-bound
-   intronic element is accessible; airway ciliated cells respond without it,
-   so the basis of cell-type dependence is open.
+6. What sets which cells respond is open: no regulatory element or non-STAT
+   interferon factor in public data fits responders across blood and airway.
 7. A regulatory input to human CMG2 that mouse models cannot report on.
