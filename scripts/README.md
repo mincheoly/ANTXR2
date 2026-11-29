@@ -90,6 +90,8 @@ Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
 | `kang_pbmc_ifnb.py` | Figure 3: PBMC cell types, IFN-beta vs control (Kang 2018, GSE96583), means -> `/data/antxr2/kang/` |
 | `keratinocyte_ifn.py` | A7: keratinocytes IFN-alpha vs IFN-gamma (GSE36287) -> `/data/antxr2/keratinocyte_ifn/` |
 | `triana_organoids.py` | A5: ileal organoids + astrovirus (GSE171620) -> `/data/antxr2/triana/` |
+| `mechanism_tf.py` | regulon activity, responder vs non-responder cell types at baseline (Kang, HTEC) -> `/data/antxr2/mechanism/` |
+| `mechanism_enhancers.py` | candidate IFN elements (ChIP-Atlas STAT/IRF x ENCODE DNase), JASPAR motif scan, overlap with regulon markers |
 | `isre_species.py` | A4: +72 ISRE across species (Ensembl EPO alignment, promoter scan) -> `/data/antxr2/isre/` |
 
 ## Figure 3 (`/data/antxr2/program_coexpr/output/`)

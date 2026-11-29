@@ -608,6 +608,43 @@ rhesus result). Check next, if pursued: whether ENST00000506286's upstream
 exon is used in human fibroblasts / epithelium (its usage decides whether
 +72 is in a promoter at all), and rhesus vs human usage.
 
+**Mechanism search (2026-11-29; user: overlap of an enhancer search and TF
+regulons).** Scripts `mechanism_enhancers.py`, `mechanism_tf.py`; data
+`/data/antxr2/mechanism/`, `/data/antxr2/raw/fantom5/`.
+- **The +72 ISRE promoter is essentially unused.** FANTOM5 CAGE: the upstream
+  exon's TSS (p32@ANTXR2) has 296 tags over 1,829 samples vs 180,309 for
+  ANTXR2's main promoters (0.16%), mostly cell lines; zero in primary CD14+
+  monocytes, DCs, T, B, NK cells, dermal fibroblasts and bronchial
+  epithelium. FANTOM5 CD14+ monocytes treated with "IFN + N-hexane" (IFN type
+  not confirmed) show no ANTXR2 change (128–140 vs mock 105–142 TPM) and no
+  upstream TSS use. Drop the +72 element from the mechanism.
+- **Rank 1, IFN-responsive elements in the locus** (ChIP-Atlas STAT1 / STAT2 /
+  IRF9 / IRF1, chr4:79.85–80.20 Mb; ENCODE DNase in primary cells). ISGF3 binds
+  intronic elements at +36, +65 and +66 kb and the canonical promoter, but
+  those are either liver-line-only or open in every cell type. One element
+  tracks the responder pattern: **r9, intron +56 kb (chr4:80,017,397–805)**,
+  STAT1 + STAT2 bound under type I IFN (fibroblast-derived 2fTGH, fibrosarcoma),
+  STAT1::STAT2 and GAS-type motifs, open in every responder cell type with
+  DNase data (dermal, foreskin and lung fibroblasts; CD14+ monocytes; bronchial
+  epithelium), open in ≤ 40% of T / B / NK samples. Secondary: r26 (−69 kb
+  upstream; STAT1/2 + IRF1 bound in CD14+ monocytes; open in monocytes and
+  bronchial epithelium, less specific).
+- **Rank 2, regulons** (baseline ULM, CollecTRI; responders above every
+  non-responder within the experiment): Kang 96 of 476 TFs, HTEC 50 of 520;
+  only 4 in both (TBX5, NR1H4, ZBTB33, THRA), none a plausible IFN cofactor.
+  Within Kang the CRE / ATF family (ATF3, CREB1) and IRF5 mark CD14+ monocytes
+  and DCs, and ATF3 has a perfect motif in r9, but the ATF3 regulon is lower
+  in ciliated than basal / club cells in HTEC.
+- **Overlap: no transcription factor survives both ranks across experiments.**
+  The data fit a coarser model: lineage-level accessibility of the +56 kb
+  STAT element (open in stromal, myeloid and epithelial cells, closed in
+  lymphocytes). It does not explain the within-lineage splits (CD14+ vs
+  FCGR3A+ monocytes; ciliated vs basal / club airway cells). Bronchial
+  epithelium in ENCODE is cultured and basal-like, yet r9 is open there.
+- Tests that would decide it: single-cell ATAC at r9 for CD14+ vs FCGR3A+
+  monocytes (10x PBMC multiome) and ciliated vs basal airway cells; STAT1/2
+  CUT&RUN in monocytes and fibroblasts ± IFN-β; CRISPRi of r9 in fibroblasts.
+
 ---
 
 ## 5. Analyses owed, ranked by what they unlock
