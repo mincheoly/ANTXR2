@@ -39,13 +39,7 @@ REG = [("Enterocyte_stem_OLFM4lo_LGR5hi", "stem OLFM4lo LGR5hi"),
        ("fibroblast_pooled", "fibroblasts")]
 
 
-def main():
-    t = pd.read_csv(MEAN)
-    fits = pd.read_csv(FITS)
-    fig = plt.figure(figsize=(7.0, 2.3))
-    ax = fig.add_axes([0.2, 0.2, 0.33, 0.64])
-    axc = fig.add_axes([0.75, 0.2, 0.23, 0.64])
-
+def draw_mean(ax, t):
     n = len(t)
     y = np.arange(n)[::-1]
     for tag, st, off in (("U", "cd_uninflamed", 0.17), ("I", "cd_inflamed", -0.17)):
@@ -77,6 +71,9 @@ def main():
               bbox_to_anchor=(0.0, 1.02), ncol=3, fontsize=5.6, handlelength=1.6, borderaxespad=0.0,
               columnspacing=1.0)
 
+
+
+def draw_typeI(axc, fits):
     rows = []
     for pop, lab in REG:
         f = fits[fits.model == pop].set_index("term")
@@ -104,10 +101,28 @@ def main():
          plt.Line2D([], [], marker="o", ls="-", lw=1.1, ms=4.2, color=NEUTRAL)]
     axc.legend(h, ["type I-biased", "IFN-γ-biased"], loc="lower left", bbox_to_anchor=(-0.05, 1.02),
                ncol=2, fontsize=5.6, handlelength=1.6, borderaxespad=0.0, columnspacing=1.0)
+    return rows
+
+
+def main():
+    t = pd.read_csv(MEAN)
+    fits = pd.read_csv(FITS)
+    fig = plt.figure(figsize=(7.0, 2.3))
+    draw_mean(fig.add_axes([0.2, 0.2, 0.33, 0.64]), t)
+    rows = draw_typeI(fig.add_axes([0.75, 0.2, 0.23, 0.64]), fits)
     png = FIG / "panels/fig2d_epi_mean.png"
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)
     print(f"wrote {png}")
+    # single panels for the Figure 3 layout (fig_assemble.py): level row and interferon row
+    for name, w, box, fn, arg in (("fig3_mean_by_state", 3.9, [0.36, 0.2, 0.6, 0.64], draw_mean, t),
+                                  ("fig3_typeI", 3.1, [0.43, 0.2, 0.53, 0.64], draw_typeI, fits)):
+        f1 = plt.figure(figsize=(w, 2.3))
+        fn(f1.add_axes(box), arg)
+        out = FIG / f"panels/{name}.png"
+        f1.savefig(out.with_suffix(".svg"))
+        f1.savefig(out, dpi=300)
+        print(f"wrote {out}")
     print(pd.DataFrame([(r[0], r[1].coef, r[1].p, r[2].coef, r[2].p) for r in rows],
                        columns=["population", "typeI", "p_I", "gamma", "p_G"]).round(3).to_string(index=False))
 

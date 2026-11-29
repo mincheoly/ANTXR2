@@ -55,14 +55,7 @@ def coupling():
     return a[a.unit.isin(IFN5)]
 
 
-def main():
-    a = coupling()
-    a.to_csv(FIG / "tables/2e_ifn_coupling_IH.csv", index=False)
-    p = pd.read_csv(PAIRS)
-    fig = plt.figure(figsize=(7.0, 2.5))
-    ax = fig.add_axes([0.17, 0.19, 0.33, 0.6])
-    axp = fig.add_axes([0.73, 0.19, 0.25, 0.6])
-
+def draw_change(ax, a):
     n = len(POPS)
     y0 = np.arange(n)[::-1]
     offs = np.linspace(0.28, -0.28, len(IFN5))
@@ -97,6 +90,9 @@ def main():
               fontsize=5.6, handletextpad=0.3, borderaxespad=0.0, columnspacing=1.0,
               title="5 interferon programs per population", title_fontsize=5.6)
 
+
+
+def draw_pairs(axp, p):
     m = len(GROUPS)
     yg = np.arange(m)[::-1]
     rng = np.random.default_rng(2)
@@ -125,10 +121,29 @@ def main():
          plt.Line2D([], [], marker="o", ls="", ms=4, mfc=F.SURF, mec=ACCENT)]
     axp.legend(h, ["ANTXR2", "ISG score"], loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=2, fontsize=5.6,
                handletextpad=0.3, borderaxespad=0.0, columnspacing=1.0, title=stat, title_fontsize=5.6)
+    return stat
+
+
+def main():
+    a = coupling()
+    a.to_csv(FIG / "tables/2e_ifn_coupling_IH.csv", index=False)
+    p = pd.read_csv(PAIRS)
+    fig = plt.figure(figsize=(7.0, 2.5))
+    draw_change(fig.add_axes([0.17, 0.19, 0.33, 0.6]), a)
+    stat = draw_pairs(fig.add_axes([0.73, 0.19, 0.25, 0.6]), p)
     png = FIG / "panels/fig2e_inflammation.png"
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)
     print(f"wrote {png}\n{stat}")
+    # single panels for the Figure 3 layout (fig_assemble.py)
+    for name, w, box, fn, arg in (("fig3_coupling_change", 3.9, [0.36, 0.19, 0.6, 0.6], draw_change, a),
+                                  ("fig3_paired", 3.1, [0.45, 0.19, 0.52, 0.6], draw_pairs, p)):
+        f1 = plt.figure(figsize=(w, 2.5))
+        fn(f1.add_axes(box), arg)
+        out = FIG / f"panels/{name}.png"
+        f1.savefig(out.with_suffix(".svg"))
+        f1.savefig(out, dpi=300)
+        print(f"wrote {out}")
 
 
 if __name__ == "__main__":

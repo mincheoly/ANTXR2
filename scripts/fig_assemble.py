@@ -3,7 +3,7 @@ fig1_assemble.py, whose panels draw their own letters).
 
 Four-figure layout (user 2026-11-29, "for now"):
   fig2  fibroblasts:  a screen + UMAP, b cross-dataset scatter, c IFN in every state
-  fig3  epithelium:   added when its rows are drawn
+  fig3  epithelium:   a mean by state, b same patient | c coupling change, d type I vs gamma | e airway HTEC
   fig4  stimulation:  added when its rows are drawn
 
 Same method as fig1_assemble.py: the SVG master nests each panel's SVG at a y
@@ -19,9 +19,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-FIGS = {
+FIGS = {   # rows of panels; a row may hold several panels side by side (widths sum to 7.0 in)
     "fig2": (Path("/data/antxr2/fig2/panels"),
-             [("a", "fig2a_screen"), ("b", "fig2_fib_scatter_nontf"), ("c", "fig2c_fib_ifn")]),
+             [[("a", "fig2a_screen")], [("b", "fig2_fib_scatter_nontf")], [("c", "fig2c_fib_ifn")]]),
+    "fig3": (Path("/data/antxr2/fig2/panels"),
+             [[("a", "fig3_mean_by_state"), ("b", "fig3_paired")],
+              [("c", "fig3_coupling_change"), ("d", "fig3_typeI")],
+              [("e", "fig3_htec")]]),
 }
 SURF = (252, 252, 251)
 LETTER_PT = 10
@@ -32,54 +36,62 @@ def unit(v):
     return float(re.sub(r"[a-z]+$", "", v))
 
 
+def svg_parts(pan, name, i):
+    head = re.compile(r"<svg[^>]*>", re.S)
+    s = (pan / f"{name}.svg").read_text()
+    s = s[s.index("<svg"):]
+    tag = head.search(s).group(0)
+    w = unit(re.search(r'width="([^"]+)"', tag).group(1))
+    h = unit(re.search(r'height="([^"]+)"', tag).group(1))
+    for k in sorted(set(re.findall(r'id="([^"]+)"', s)), key=len, reverse=True):
+        s = (s.replace(f'id="{k}"', f'id="p{i}_{k}"').replace(f"url(#{k})", f"url(#p{i}_{k})")
+              .replace(f'xlink:href="#{k}"', f'xlink:href="#p{i}_{k}"'))
+    return s, tag, w, h
+
+
 def svg_master(pan, rows, out):
     head = re.compile(r"<svg[^>]*>", re.S)
-    bodies, heights, width = [], [], None
-    for i, (_, name) in enumerate(rows):
-        s = (pan / f"{name}.svg").read_text()
-        s = s[s.index("<svg"):]
-        tag = head.search(s).group(0)
-        w = unit(re.search(r'width="([^"]+)"', tag).group(1))
-        h = unit(re.search(r'height="([^"]+)"', tag).group(1))
-        width = width or w
-        if abs(w - width) > 0.5:
-            raise SystemExit(f"{name}: width {w} != {width}")
-        ids = set(re.findall(r'id="([^"]+)"', s))
-        for k in sorted(ids, key=len, reverse=True):
-            s = (s.replace(f'id="{k}"', f'id="p{i}_{k}"').replace(f"url(#{k})", f"url(#p{i}_{k})")
-                  .replace(f'xlink:href="#{k}"', f'xlink:href="#p{i}_{k}"'))
-        bodies.append(s)
-        heights.append(h)
-    total = sum(heights)
+    placed, width, y, i = [], None, 0.0, 0
+    for row in rows:
+        x, hmax = 0.0, 0.0
+        for letter, name in row:
+            s, _, w, h = svg_parts(pan, name, i)
+            placed.append((letter, s, x, y))
+            x, hmax, i = x + w, max(hmax, h), i + 1
+        width = width or x
+        if abs(x - width) > 0.5:
+            raise SystemExit(f"row {[n for _, n in row]}: width {x} != {width}")
+        y += hmax
     o = ['<?xml version="1.0" encoding="utf-8" standalone="no"?>',
          f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-         f'width="{width}pt" height="{total:.2f}pt" viewBox="0 0 {width} {total:.2f}" version="1.1">',
-         f'<rect width="{width}" height="{total:.2f}" fill="#fcfcfb"/>']
-    y = 0.0
-    for (letter, _), s, h in zip(rows, bodies, heights):
+         f'width="{width}pt" height="{y:.2f}pt" viewBox="0 0 {width} {y:.2f}" version="1.1">',
+         f'<rect width="{width}" height="{y:.2f}" fill="#fcfcfb"/>']
+    for letter, s, x0, y0 in placed:
         tag = head.search(s).group(0)
-        o.append(s.replace(tag, tag[:-1] + f' x="0" y="{y:.2f}">', 1))
-        o.append(f'<text x="3" y="{y + LETTER_PT + 1:.2f}" font-family="DejaVu Sans" font-weight="bold" '
-                 f'font-size="{LETTER_PT}" fill="#0b0b0b">{letter}</text>')
-        y += h
+        o.append(s.replace(tag, tag[:-1] + f' x="{x0:.2f}" y="{y0:.2f}">', 1))
+        o.append(f'<text x="{x0 + 3:.2f}" y="{y0 + LETTER_PT + 1:.2f}" font-family="DejaVu Sans" '
+                 f'font-weight="bold" font-size="{LETTER_PT}" fill="#0b0b0b">{letter}</text>')
     o.append("</svg>")
     out.with_suffix(".svg").write_text("\n".join(o))
-    return width, total
+    return width, y
 
 
 def png_preview(pan, rows, out, width_pt):
-    ims = [Image.open(pan / f"{n}.png").convert("RGB") for _, n in rows]
-    W = max(im.width for im in ims)
-    ims = [im if im.width == W else im.resize((W, round(im.height * W / im.width)), Image.LANCZOS) for im in ims]
-    canvas = Image.new("RGB", (W, sum(im.height for im in ims)), SURF)
-    draw = ImageDraw.Draw(canvas)
+    ims = [[Image.open(pan / f"{n}.png").convert("RGB") for _, n in row] for row in rows]
+    W = max(sum(im.width for im in r) for r in ims)
     px_per_pt = W / width_pt
+    H = sum(max(im.height for im in r) for r in ims)
+    canvas = Image.new("RGB", (W, H), SURF)
+    draw = ImageDraw.Draw(canvas)
     font = ImageFont.truetype(FONT, round(LETTER_PT * px_per_pt))
     y = 0
-    for (letter, _), im in zip(rows, ims):
-        canvas.paste(im, (0, y))
-        draw.text((round(3 * px_per_pt), y + round(1 * px_per_pt)), letter, fill=(11, 11, 11), font=font)
-        y += im.height
+    for row, r in zip(rows, ims):
+        x = 0
+        for (letter, _), im in zip(row, r):
+            canvas.paste(im, (x, y))
+            draw.text((x + round(3 * px_per_pt), y + round(1 * px_per_pt)), letter, fill=(11, 11, 11), font=font)
+            x += im.width
+        y += max(im.height for im in r)
     canvas.save(out.with_suffix(".png"))
     return canvas.size
 
@@ -89,7 +101,7 @@ def main(name):
     out = pan / name
     w, h = svg_master(pan, rows, out)
     pw, ph = png_preview(pan, rows, out, w)
-    print(f"{name}: rows {', '.join(f'{l}={n}' for l, n in rows)}")
+    print(f"{name}: " + " | ".join(", ".join(f"{l}={n}" for l, n in row) for row in rows))
     print(f"svg {w / 72:.2f} x {h / 72:.2f} in; png {pw} x {ph} px -> {out}.svg / {out}.png")
 
 
