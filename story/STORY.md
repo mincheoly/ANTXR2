@@ -546,10 +546,11 @@ regulons).** Scripts `isre_species.py`, `mechanism_enhancers.py`,
 
 Reading: r9 is a blood-and-fibroblast candidate, not a general explanation.
 Ciliated airway cells raise ANTXR2 with r9 closed, so either another element
-acts there or r9 is incidental. The mechanism of cell-type dependence is open.
-Remaining tests (outside this paper's data): STAT1/2 CUT&RUN in CD14+ vs
-FCGR3A+ monocytes and fibroblasts ± IFN-β; CRISPRi of r9 in monocytes or
-fibroblasts; a great-ape fibroblast or monocyte IFN stimulation.
+acts there or r9 is incidental. The mechanism of cell-type dependence is open,
+and the paper says so. The tests that would settle it (STAT1/2 CUT&RUN in
+CD14+ vs FCGR3A+ monocytes and fibroblasts ± IFN-β; CRISPRi of r9; a great-ape
+fibroblast or monocyte IFN stimulation) are future work for the Discussion,
+not planned for submission (user, 2026-11-29).
 
 ---
 
@@ -563,7 +564,7 @@ fibroblasts; a great-ape fibroblast or monocyte IFN stimulation.
 | A3 | Other organs' epithelium | 2f | [done with HTEC + keratinocytes, §3.3] |
 | A4 | +72 ISRE across species | 3e | [done: primate-wide, dropped] |
 | A5 | Gut type I bridge (Triana 2021 ileal organoids + astrovirus) | links Figure 2's gut to Figure 3 | [done: no bulk rise; response mostly type III] |
-| A6 | Interferome lookup for ANTXR2 | independent corroboration of 3c/3e | **blocked**: interferome.org and its Monash mirror refuse connections (2026-11-29, second try); the Monash Bridges record has no downloadable files |
+| A6 | Interferome lookup for ANTXR2 | independent corroboration of 3c/3e | **dropped** (user, 2026-11-29): site unreachable on two tries; not needed |
 | A7 | Second human type I vs γ stimulation | 3c | [done: keratinocytes, §3.3] |
 | A8 | IFN vs growth axis | separates the IFN rise from the growth axis | [done: independent, §3.2] |
 | A9 | Bracq-specific tests (one-sample, matched-gene, within-donor, robustness, fetal) | panel 2g | [done: no specific link; 2g dropped, §3.4] |
@@ -571,9 +572,11 @@ fibroblasts; a great-ape fibroblast or monocyte IFN stimulation.
 | — | *Optional:* Tabula Sapiens fibroblasts as a third fibroblast dataset | 2b | [to do] |
 | — | Figure panels: 2a schematic, 2c, 2d, 2e paired, 2f; Figure 3 assembly | figures | [to do] |
 
-Wet-lab items stay out of scope for this paper, but are what would delete
-"possible": human vs mouse (and macaque) fibroblasts ± IFN-β, r9 CRISPRi, and a
-functional readout (collagen VI uptake ± IFN-β).
+**Wet-lab work is not planned for submission (user, 2026-11-29).** It goes in
+the Discussion as future work: human vs mouse (and macaque) fibroblasts ±
+IFN-β, r9 CRISPRi, STAT1/2 CUT&RUN, and a functional readout (collagen VI
+uptake ± IFN-β). The paper's claims must stand on the public data alone, so
+mechanism wording stays at "candidate" and "open".
 
 ---
 
@@ -615,6 +618,8 @@ Decided 2026-11-29:
 - **D6. Re-aligned data only** (see the data rule at the top).
 - **D7. Figure 3 is means only;** coupling stays in Figure 2.
 - **D8. Great-ape r9 site:** out unless great-ape data exist and support it.
+- **D9. Public data only for submission.** No wet-lab experiments; the
+  Interferome lookup is dropped. Mechanism stays a candidate in the text.
 
 ---
 
@@ -681,7 +686,8 @@ Decided 2026-11-29:
   - Second airway IFN-β experiment (Bejjani 2026): ciliated rise replicates;
     basal cells disagree with HTEC, so they leave the tally as non-responders;
     r9 is closed in ciliated cells, so r9 explains blood only.
-  - D5 decided (donor bootstrap governs). Interferome still unreachable.
+  - D5 decided (donor bootstrap governs). Interferome dropped; wet-lab work
+    moved to future work, not planned for submission (D9).
   - Stale lines fixed: the claim no longer cites a human-specific promoter
     ISRE; Shaw is 10 species, not 11.
 
