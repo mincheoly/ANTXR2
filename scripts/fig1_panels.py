@@ -35,8 +35,23 @@ plt.rcParams.update({
     "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.linewidth": 0.6,
     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "axes.spines.top": False,
     "axes.spines.right": False, "figure.facecolor": SURF, "axes.facecolor": SURF,
-    "savefig.facecolor": SURF, "legend.frameon": False, "font.family": "DejaVu Sans",
+    "savefig.facecolor": SURF, "legend.frameon": False, "font.family": "DejaVu Sans", "svg.fonttype": "none",
 })
+def save(fig, png, dpi=220, crop_vertical=False, pad=0.05, **kw):
+    """Write the figure as SVG (editable text; the master copy) and as PNG (for viewing).
+    crop_vertical: trim empty space top and bottom but keep the full figure width, so
+    panels drawn at the same width stack at the same scale (font sizes stay comparable)."""
+    from pathlib import Path as _P
+    from matplotlib.transforms import Bbox
+    png = _P(png)
+    if crop_vertical:
+        fig.canvas.draw()
+        tb = fig.get_tightbbox(fig.canvas.get_renderer())
+        kw["bbox_inches"] = Bbox([[0, max(tb.y0 - pad, 0)], [fig.get_figwidth(), min(tb.y1 + pad, fig.get_figheight())]])
+    fig.savefig(png.with_suffix(".svg"), **kw)
+    fig.savefig(png, dpi=dpi, **kw)
+
+
 LETTERS = []
 
 
@@ -92,32 +107,44 @@ def panel_a(ax, axc):
     l.append(f"< {T.THIN_DONORS} donors")
     ax.legend(h, l, loc="lower left", ncol=2, handletextpad=0.2, columnspacing=0.8)
 
-    # compartment / stroma on three platforms
+    # compartment / stroma by platform, before and after the measured intron-counting correction
     u = T.load()
-    rows = []
-    for name, d, key in [("TS 10x 3′ v3\n(intron-incl.)", u[(u.atlas == "tabula_sapiens") & (u.assay == "10x 3' v3")], "x0"),
-                         ("TS Smart-seq2\n(full-length)", u[(u.atlas == "tabula_sapiens") & (u.assay == "Smart-seq2")], "x0"),
-                         ("GCA adult gut\n(exon-only)", u[(u.atlas == "gca_healthy") & u.x1.isin(T.ADULT)], "x2")]:
+    myeloid = r"neutrophil|monocyte|macrophage|dendritic|mast cell|basophil|myeloid|granulocyte|phagocyte|microglial"
+
+    def comp_means(d, key, ts):
+        d = d.copy()
+        if ts:   # split TS immune into myeloid (has a measured factor) and the rest (dropped)
+            mye = (d[key] == "Immune") & d.cell_type.str.contains(myeloid)
+            d[key] = np.where(mye, "Myeloid", np.where(d[key] == "Immune", "Other immune", d[key]))
         s, _ = T.summarise(d, [key])
-        s = s.set_index(key).cp10k_ANTXR2
-        s = s.rename({"Mesenchymal": "Stromal", "Myeloid": "Immune", "Epithelial": "Epithelium",
-                      "Endothelial": "Endothelium"})
-        ref = s["Stromal"]
-        for comp in ["Immune", "Epithelium", "Endothelium"]:
-            rows.append((name, comp, np.log2(s[comp] / ref)))
+        return s.set_index(key).cp10k_ANTXR2.rename({"Mesenchymal": "Stromal", "Epithelial": "Epithelium",
+                                                      "Endothelial": "Endothelium"})
+    ts3 = comp_means(u[(u.atlas == "tabula_sapiens") & (u.assay == "10x 3' v3")], "x0", True)
+    fac = {c: T.intron_factor(g, ["ANTXR2"])["ANTXR2"] for c, g in
+           [("Stromal", "Fibroblast"), ("Myeloid", "Myeloid"), ("Endothelium", "Endothelial"),
+            ("Epithelium", "Epithelial")]}
+    platforms = [("TS 10x 3′ v3\n(intron-incl.)", ts3),
+                 ("TS 10x 3′ v3,\ncorrected", ts3 / pd.Series({c: 2 ** f for c, f in fac.items()}).reindex(ts3.index)),
+                 ("TS Smart-seq2\n(full-length)",
+                  comp_means(u[(u.atlas == "tabula_sapiens") & (u.assay == "Smart-seq2")], "x0", True)),
+                 ("GCA adult gut\n(exon-only)", comp_means(u[(u.atlas == "gca_healthy") & u.x1.isin(T.ADULT)], "x2", False))]
+    comps = ["Myeloid", "Epithelium", "Endothelium"]
+    rows = [(name, c, np.log2(s[c] / s["Stromal"])) for name, s in platforms for c in comps if c in s]
     r = pd.DataFrame(rows, columns=["platform", "comp", "lr"])
-    plats = r.platform.unique()
-    for j, comp in enumerate(["Immune", "Epithelium", "Endothelium"]):
+    plats = [p for p, _ in platforms]
+    col = {"Myeloid": COMP_COL["Immune"], "Epithelium": COMP_COL["Epithelium"], "Endothelium": COMP_COL["Endothelium"]}
+    for j, comp in enumerate(comps):
         d = r[r.comp == comp].set_index("platform").reindex(plats)
         yy = np.arange(len(plats)) + (j - 1) * 0.22
-        axc.hlines(yy, 0, d.lr, color=COMP_COL[comp], lw=1.6, zorder=3)
-        axc.scatter(d.lr, yy, s=14, color=COMP_COL[comp], zorder=4, lw=0)
+        axc.hlines(yy, 0, d.lr, color=col[comp], lw=1.6, zorder=3)
+        axc.scatter(d.lr, yy, s=14, color=col[comp], zorder=4, lw=0, label=comp)
     axc.axvline(0, color=COMP_COL["Stromal"], lw=1.0)
+    axc.axhspan(0.5, 1.5, color="#f0efec", zorder=0)
     axc.set_yticks(range(len(plats)))
     axc.set_yticklabels(plats)
     axc.invert_yaxis()
-    axc.set_xlabel("log2 (compartment / stroma)\nstroma = 0 (blue line)")
-    axc.set_title("Immune rank depends\non platform", loc="left")
+    axc.set_xlabel("log2 (compartment / stroma = 0)\nbars, top to bottom: myeloid,\nepithelium, endothelium")
+    axc.set_title("Myeloid > stroma only\nwhen introns are counted", loc="left")
     grid(axc)
 
 
@@ -132,12 +159,12 @@ METRICS = [("cp10k_ANTXR2", None, "ANTXR2 (CP10k)", "b"),
 def panel_bc(fig, gs):
     t = pd.read_csv(TAB / "1bc_fibroblasts.csv")
     don = pd.read_csv(TAB / "1bc_fibroblasts_donors.csv")
-    blocks = [("intron", "intron-inclusive"), ("exon", "exon-only")]
+    blocks = [("intron", "intron-incl.\n(corrected)"), ("exon", "exon-only")]
     sizes = [len(t[t.cls == c]) for c, _ in blocks]
     sub = gs.subgridspec(2, 4, height_ratios=sizes, hspace=0.18, wspace=0.12)
     axes = np.empty((2, 4), object)
     for bi, (cls, title) in enumerate(blocks):
-        tb = t[t.cls == cls].sort_values(["atlas", "cp10k_ANTXR2"], ascending=[False, True]).reset_index(drop=True)
+        tb = t[t.cls == cls].sort_values(["atlas", "cp10k_ANTXR2_corr"], ascending=[False, True]).reset_index(drop=True)
         tb = tb.iloc[::-1].reset_index(drop=True)
         for mi, (col, lr, xl, let) in enumerate(METRICS):
             ax = fig.add_subplot(sub[bi, mi], sharex=axes[0, mi] if bi else None)
@@ -145,10 +172,13 @@ def panel_bc(fig, gs):
             y = np.arange(len(tb))
             for i, r in tb.iterrows():
                 d = don[(don.atlas == r.atlas) & (don.group == r.group)]
-                v = 2 ** d[lr] if lr else d[col]
+                v = 2 ** d[lr + "_corr"] if lr else d[col + "_corr"]
                 ax.scatter(v, np.full(len(v), i) + np.random.default_rng(i).uniform(-0.18, 0.18, len(v)),
                            s=3, color=NEUTRAL, lw=0, alpha=0.6, zorder=2)
-            ax.scatter(tb[col], y, s=20, color=INK, zorder=4, lw=0, marker="D" if True else "o")
+            if cls == "intron":   # uncorrected value, to show the size of the correction
+                ax.hlines(y, tb[col], tb[col + "_corr"], color=INK2, lw=0.5, zorder=3)
+                ax.scatter(tb[col], y, s=16, facecolor=SURF, edgecolor=INK2, lw=0.7, zorder=3, marker="D")
+            ax.scatter(tb[col + "_corr"], y, s=20, color=INK, zorder=4, lw=0, marker="D")
             ax.set_xscale("log")
             ax.set_yticks(y)
             ax.set_ylim(len(tb) - 0.5, -0.5)
@@ -158,8 +188,8 @@ def panel_bc(fig, gs):
                 for tl, h in zip(ax.get_yticklabels(), tb.hfs):
                     if h:
                         tl.set_fontweight("bold")
-                yb = -0.25
-                ax.text(0.057, yb, title, fontsize=6, color=INK2, style="italic", va="center", ha="left")
+                ax.text(0.057, -0.35, title, fontsize=6, color=INK2, style="italic", va="top", ha="left",
+                        linespacing=1.0)
             else:
                 ax.set_yticklabels([])
             # separate atlases inside a block
@@ -267,12 +297,7 @@ def panel_e(ax, axw):
     axw.set_title("Within populations: holds,\nexcept inflamed top villus", loc="left")
 
 
-FOOT_BC = ("Bold rows: tissues with HFS involvement fixed a priori (skin, gingiva, intestine).  Grey dots: donors; "
-           "black: donor mean; (n) donors.\nRatios: per-donor pooled UMI ratios, geometric mean.  "
-           "Values are not comparable between the two blocks.\n"
-           "Intron-inclusive: Tabula Sapiens (Cell Ranger 7.0.1) and IBDverse (Cell Ranger 7.2.0), which count "
-           "intronic reads by default.\nExon-only: Gut Cell Atlas (released STARsolo Gene counts) and the dermal "
-           "fibroblast atlas (no long-gene excess vs GCA).")
+FOOT_BC = 'Bold rows: tissues with HFS involvement fixed a priori (skin, gingiva, intestine).  Grey dots: donors; black: donor mean; (n) donors.\nRatios: per-donor pooled UMI ratios, geometric mean.  Exon-only: Gut Cell Atlas (STARsolo Gene counts), dermal fibroblast atlas.\nIntron-inclusive (Tabula Sapiens, Cell Ranger 7.0.1; IBDverse, 7.2.0): corrected to the exon-only scale with factors measured on\nthe same reads (gingival fibroblasts, 3′ v3: ANTXR2 +0.53, ANTXR1 +1.53, COL6A1-3 −0.07 to −0.28, MRC2 +0.02 log2); hollow = uncorrected.\nAfter correction, fibroblast ANTXR2 is still ~1.7× higher in TS / IBDverse than in GCA 3′ v3 fibroblasts (tissue or platform; Fig. S1).'
 
 
 def main():
@@ -296,7 +321,7 @@ def main():
     y0 = bc[1, 0].get_tightbbox(fig.canvas.get_renderer()).transformed(fig.transFigure.inverted()).y0
     fig.text(0.04, y0 - 0.005, FOOT_BC, fontsize=5.6, color=INK2, va="top")
     place_letters(fig)
-    fig.savefig(OUT / "fig1.png", dpi=220)
+    save(fig, OUT / "fig1.png")
     print(f"-> {OUT / 'fig1.png'}")
 
 

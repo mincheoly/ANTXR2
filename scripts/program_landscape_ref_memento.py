@@ -51,11 +51,23 @@ def setup():
     return progs, units, sigma
 
 
-def load_cell(cell):
-    """Counts, obs (donor, fine, condition) and adjusted size factors of one filled cell."""
+_POP = {}
+
+
+def load_cell(cell, lean=False):
+    """Counts, obs (donor, fine, condition) and adjusted size factors of one filled cell.
+    lean: load the population once for both sides of a compare and skip its
+    normalised copy (memory; results unchanged -- verified against a full run)."""
     cells = REF.filled_cells().set_index("cell")
     pop, scale = cells.population[cell], cells.scale[cell]
-    X, Y, sf, obs, genes, groups = PL.load_population(pop)
+    if lean:
+        if pop not in _POP:
+            _POP.clear()
+            X, _, sf, obs, genes, groups = PL.load_population(pop, normalised=False)
+            _POP[pop] = (X, sf, obs, genes, groups)
+        X, sf, obs, genes, groups = _POP[pop]
+    else:
+        X, Y, sf, obs, genes, groups = PL.load_population(pop)
     gc = groups[groups.cell_type == cell]
     rows = np.concatenate(gc.rows.values)
     o = pd.DataFrame({"donor": obs.donor.values[rows], "fine": obs.fine.values[rows], "condition": cell,
@@ -92,10 +104,13 @@ def memento_adata(X, obs, genes):
 
 
 def test(a, W, sigma, refs, contrast, args, seed=SEED):
+    # stat "rho": scale=None makes memento report the correlation itself, so
+    # coef = rho and excess = rho - mean anchor rho (the correlation contrast);
+    # default "beta" = rho x activity spread (reference-scaled coupling).
     r = memento.ht_program_correlation(
         a, W, [TARGET], "condition", None if args.mode == "cells" else "donor", contrast=contrast,
-        references=refs, scale=sigma, num_boot=args.boot, resample_cells=args.mode != "donors",
-        random_state=seed, backend=args.backend)
+        references=refs, scale=None if getattr(args, "stat", "beta") == "rho" else sigma,
+        num_boot=args.boot, resample_cells=args.mode != "donors", random_state=seed, backend=args.backend)
     return r
 
 
@@ -122,9 +137,14 @@ def wide(r, kind, condition):
 
 def cmd_compare(args):
     progs, units, sigma = setup()
-    Xa, oa, genes, anc_a = load_cell(args.a)
-    Xb, ob, gb, anc_b = load_cell(args.b)
+    Xa, oa, genes, anc_a = load_cell(args.a, args.lean)
+    Xb, ob, gb, anc_b = load_cell(args.b, args.lean)
     assert genes.equals(gb)
+    if args.lean:   # keep only genes the estimate reads: program genes, ANTXR2, both anchor sets
+        _POP.clear()
+        need = set(weight_frame(progs, units, genes).index) | {TARGET} | set(anc_a) | set(anc_b)
+        keep = np.where(genes.isin(need))[0]
+        Xa, Xb, genes = Xa[:, keep], Xb[:, keep], genes[keep]
     if args.shared:   # donors as strata: keep only donors that carry both cells
         both = set(oa.donor) & set(ob.donor)
         ka, kb = oa.donor.isin(both).values, ob.donor.isin(both).values
@@ -133,31 +153,119 @@ def cmd_compare(args):
     t0 = time.time()
     r = test(a, weight_frame(progs, units, genes), sigma, {args.a: anc_a, args.b: anc_b}, (args.a, args.b), args)
     secs = time.time() - t0
+    rho = args.stat == "rho"
+    raw, rel = ("rho", "contrast") if rho else ("beta", "excess")   # column names in the output
     out = pd.DataFrame({"unit": units})
     for cell, tag in ((args.a, "a"), (args.b, "b")):
         act, full = active(cell, units)
         w = wide(r, "estimate", cell).reindex(units)
-        # the observed row must reproduce the scored coupling
-        assert args.shared or np.allclose(w[("coef", "coef")].values, full.beta.values, rtol=1e-4, atol=1e-6,
+        # the observed row must reproduce the scored coupling (rho or beta)
+        assert args.shared or np.allclose(w[("coef", "coef")].values, full[raw].values, rtol=1e-4, atol=1e-6,
                                           equal_nan=True), cell
         out[f"active_{tag}"] = act
-        out[f"beta_{tag}"], out[f"excess_{tag}"] = w[("coef", "coef")].values, w[("coef", "excess")].values
+        out[f"{raw}_{tag}"], out[f"{rel}_{tag}"] = w[("coef", "coef")].values, w[("coef", "excess")].values
     w = wide(r, "contrast", f"{args.a} - {args.b}").reindex(units)
-    for stat, name in (("coef", "d_beta"), ("excess", "d_excess")):
+    for stat, name in (("coef", f"d_{raw}"), ("excess", f"d_{rel}")):
         out[name] = w[("coef", stat)].values
         for k in ("se", "ci_lo", "ci_hi", "pval"):
             out[f"{name}_{k}"] = w[(k, stat)].values
         out[f"{name}_q"] = bh(out[f"{name}_pval"])
-    tag = ("__shared" if args.shared else "") + ("" if args.mode == "donors" else f"__{args.mode}")  # donors-mode files keep the bare name
+    tag = (("__shared" if args.shared else "") + ("" if args.mode == "donors" else f"__{args.mode}")
+           + ("__rho" if rho else ""))  # donors-mode beta files keep the bare name
     path = OUT / f"{args.a}__vs__{args.b}{tag}.csv"
     out.to_csv(path, index=False)
     either = out[out.active_a | out.active_b]
     print(f"{args.a} vs {args.b}: {a.n_obs} cells, {len(a.uns['memento']['groups'])} groups, "
           f"{r.attrs['memento']['n_replicates']} replicates, {args.boot} draws, resampled: {args.mode}, "
           f"{args.backend}, {secs:.0f}s -> {path}")
-    for k in ("d_beta", "d_excess"):
+    for k in (f"d_{raw}", f"d_{rel}"):
         print(f"{k}: {len(either)} programs active in either; q < 0.05: {(either[f'{k}_q'] < 0.05).sum()}, "
               f"p < 0.05: {(either[f'{k}_pval'] < 0.05).sum()}; median se {either[f'{k}_se'].median():.4f}")
+
+
+def cmd_anova(args):
+    """Three-state test of one population (healthy, CD uninflamed, CD inflamed)
+    from ONE donor-bootstrap run, so all three estimates share draws (user
+    2026-11-24: an ANOVA-style test may have more power than pairwise ones):
+      omnibus  Wald test that the three state means are equal: d = (U-H, I-U),
+               W = d' S^-1 d with S the bootstrap covariance of d, chi2 2 df;
+      trend    precision-weighted slope on ordered scores H=0, U=1, I=2 (1 df;
+               U enters with weight in proportion to its precision), normal p;
+      pairwise I-H, I-U, U-H from the same draws, for a like-for-like power
+               comparison.
+    For the raw statistic (rho, or beta with --stat beta) and the peer-relative
+    one (rho - anchor rho, or excess). -> test_memento/{pop}__anova3[__rho].csv"""
+    from scipy.stats import chi2, norm
+    progs, units, sigma = setup()
+    states = ("normal", "cd_uninflamed", "cd_inflamed")
+    cells = [f"{args.pop}@{s}" for s in states]
+    loaded = [load_cell(c, args.lean) for c in cells]
+    genes = loaded[0][2]
+    assert all(lo[2].equals(genes) for lo in loaded)
+    Xs, obs = [lo[0] for lo in loaded], [lo[1] for lo in loaded]
+    anc = {c: lo[3] for c, lo in zip(cells, loaded)}
+    if args.lean:
+        _POP.clear()
+        need = set(weight_frame(progs, units, genes).index) | {TARGET} | set().union(*map(set, anc.values()))
+        keep = np.where(genes.isin(need))[0]
+        Xs, genes = [X[:, keep] for X in Xs], genes[keep]
+    a = memento_adata(sp.vstack(Xs), pd.concat(obs), genes)
+    W = weight_frame(progs, units, genes)
+    rho = args.stat == "rho"
+    raw, rel = ("rho", "contrast") if rho else ("beta", "excess")
+    t0 = time.time()
+    r, draws = memento.ht_program_correlation(
+        a, W, [TARGET], "condition", "donor", references=anc, scale=None if rho else sigma,
+        num_boot=args.boot, resample_cells=args.mode == "both", random_state=SEED, backend=args.backend,
+        return_draws=True)
+    secs = time.time() - t0
+    assert list(W.columns) == list(units)
+    out = pd.DataFrame({"unit": units})
+    out["active_all"] = np.column_stack([active(c, units)[0] for c in cells]).all(1)
+    for c in cells:   # the observed row must reproduce the scored coupling
+        assert np.allclose(draws[(c, "coef")][0, :, 0], active(c, units)[1][raw].values, rtol=1e-4,
+                           atol=1e-6, equal_nan=True), c
+    x = np.array([0.0, 1.0, 2.0])
+    C = np.array([[-1.0, 1.0, 0.0], [0.0, -1.0, 1.0]])
+    for stat, name in (("coef", raw), ("excess", rel)):
+        th = np.stack([draws[(c, stat)][:, :, 0] for c in cells], axis=-1)    # (1+B, P, 3)
+        ob, bs = th[0], th[1:]
+        for k, s in enumerate("HUI"):
+            out[f"{name}_{s}"] = ob[:, k]
+            out[f"{name}_{s}_se"] = np.nanstd(bs[:, :, k], axis=0, ddof=1)
+        d_ob, d_bs = ob @ C.T, bs @ C.T                                        # (P, 2), (B, P, 2)
+        wald = np.full(len(units), np.nan)
+        for j in range(len(units)):
+            z = d_bs[:, j, :]
+            z = z[np.isfinite(z).all(1)]
+            if len(z) < 100 or not np.isfinite(d_ob[j]).all():
+                continue
+            try:
+                wald[j] = d_ob[j] @ np.linalg.solve(np.cov(z, rowvar=False), d_ob[j])
+            except np.linalg.LinAlgError:
+                pass
+        out[f"{name}_wald"] = wald
+        out[f"{name}_p_omnibus"] = chi2.sf(wald, 2)
+        w = 1 / np.nanvar(bs, axis=0, ddof=1)                                  # (P, 3) precisions
+        xbar = (w * x).sum(1) / w.sum(1)
+        cw = w * (x[None, :] - xbar[:, None])
+        den = (cw * (x[None, :] - xbar[:, None])).sum(1)
+        slope = (cw * ob).sum(1) / den
+        slope_bs = (cw[None] * bs).sum(2) / den[None]
+        se = np.nanstd(slope_bs, axis=0, ddof=1)
+        out[f"{name}_trend"], out[f"{name}_trend_se"] = slope, se
+        out[f"{name}_p_trend"] = 2 * norm.sf(np.abs(slope / se))
+        for (i, j), tag in (((2, 0), "IH"), ((2, 1), "IU"), ((1, 0), "UH")):
+            dd, ds = ob[:, i] - ob[:, j], bs[:, :, i] - bs[:, :, j]
+            out[f"{name}_d_{tag}"] = dd
+            out[f"{name}_p_{tag}"] = 2 * norm.sf(np.abs(dd / np.nanstd(ds, axis=0, ddof=1)))
+    path = OUT / f"{args.pop}__anova3{'__rho' if rho else ''}.csv"
+    out.to_csv(path, index=False)
+    act = out[out.active_all]
+    print(f"{args.pop} anova3 ({raw}): {a.n_obs} cells, {len(a.uns['memento']['groups'])} groups, "
+          f"{r.attrs['memento']['n_replicates']} replicates, {args.boot} draws, {args.backend}, {secs:.0f}s -> {path}")
+    for t in ("p_omnibus", "p_trend", "p_IH", "p_IU"):
+        print(f"  {raw}_{t}: {len(act)} programs active in all states; p < 0.05: {(act[f'{raw}_{t}'] < 0.05).sum()}")
 
 
 def cmd_estimate(args):
@@ -277,6 +385,15 @@ if __name__ == "__main__":
     c.add_argument("--a", required=True)
     c.add_argument("--b", required=True)
     c.add_argument("--shared", action="store_true", help="keep only donors present in both cells")
+    c.add_argument("--stat", choices=["beta", "rho"], default="beta",
+                   help="beta: reference-scaled coupling (rho x activity spread); rho: the correlation itself "
+                        "(memento scale=None); its 'excess' is then rho - mean anchor rho")
+    c.add_argument("--lean", action="store_true",
+                   help="low memory: one population load, no normalised copy, only genes the estimate reads")
+    an = sub.add_parser("anova")
+    an.add_argument("--pop", required=True, help="population slug, e.g. Enterocyte_stem_MKI67")
+    an.add_argument("--stat", choices=["beta", "rho"], default="rho")
+    an.add_argument("--lean", action="store_true")
     e = sub.add_parser("estimate")
     e.add_argument("--cell", required=True)
     e.add_argument("--units", nargs="*", help="only these programs (q over them)")
@@ -287,10 +404,11 @@ if __name__ == "__main__":
     k = sub.add_parser("calibrate")
     k.add_argument("--cells", nargs="+", required=True)
     k.add_argument("--splits", type=int, default=20)
-    for p in (c, k, e, gn):
+    for p in (c, k, e, gn, an):
         p.add_argument("--boot", type=int, default=N_BOOT)
         p.add_argument("--mode", default="cells", choices=["donors", "both", "cells"],
                        help="what is resampled: cells within donor x subtype strata, all donors (default, agreed 2026-11-15), donors, or both")
         p.add_argument("--backend", default="gpu", choices=["gpu", "cpu"])
     a = ap.parse_args()
-    {"compare": cmd_compare, "calibrate": cmd_calibrate, "estimate": cmd_estimate, "genes": cmd_genes}[a.cmd](a)
+    {"compare": cmd_compare, "anova": cmd_anova, "calibrate": cmd_calibrate, "estimate": cmd_estimate,
+     "genes": cmd_genes}[a.cmd](a)

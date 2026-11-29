@@ -1,6 +1,6 @@
 """Reference-scaled ANTXR2 x program coupling: every program gets a number in
 every population x state cell, near 0 where the program is not expressed
-(planning_summaries/program_coexpression.md, "Reference-scaled coupling").
+(archive/docs/planning_summaries/program_coexpression.md, "Reference-scaled coupling").
 
 The landscape (program_landscape.py) scores a program only where >= 80% of a
 matrix-wide core clears the floor, so lineage-restricted programs (collagens)

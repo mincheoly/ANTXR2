@@ -2,7 +2,7 @@
 fibroblast - enterocyte) in ANTXR2 x gene-program association, with one fixed
 weight vector per program shared by both populations.
 
-Estimator (planning_summaries/program_coexpression.md, "Estimator"): memento's
+Estimator (archive/docs/planning_summaries/program_coexpression.md, "Estimator"): memento's
 hypergeometric model corrects only the diagonal of the covariance, so for a
 fixed weight vector a on the X/sf scale and a target gene g outside the program,
 within one group
@@ -101,12 +101,13 @@ def load_library():
                               for k, v in fixed.items()], ignore_index=True)
 
 
-def size_factors(X, genes):
+def size_factors(X, genes, copy=True):
     """memento's size factors on fibroblasts + enterocytes jointly, so both
-    cell types share one normalisation."""
+    cell types share one normalisation. copy=False skips duplicating X:
+    setup_memento only reads adata.X (verified identical output)."""
     import anndata as ad
     import memento
-    A = ad.AnnData(X=X.copy(), obs=pd.DataFrame(index=[f"c{i}" for i in range(X.shape[0])]),
+    A = ad.AnnData(X=X.copy() if copy else X, obs=pd.DataFrame(index=[f"c{i}" for i in range(X.shape[0])]),
                    var=pd.DataFrame(index=genes))
     A.obs["q"] = Q
     memento.setup_memento(A, q_column="q", filter_mean_thresh=FILTER_MEAN_THRESH,

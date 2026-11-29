@@ -136,16 +136,54 @@ def fib_rows(u):
     return pd.concat([ts, ibd, gca, skin])
 
 
+FACTORS = Path("/data/antxr2/realign/factors/factors.parquet")
+V3_SAMPLES = {"GSM5005046"}          # gingiva, 10x 3' v3 (matches TS and IBDverse)
+
+
+def intron_factor(group, genes):
+    """Measured log2 library-share shift from counting intronic reads, per gene,
+    for a GCA cell group (Fibroblast / Endothelial / Myeloid / Epithelial):
+    3' v3 library where it has the gene, else the mean of the 3' v2 libraries."""
+    f = pd.read_parquet(FACTORS)
+    f = f[f.group == group]
+    out = {}
+    for g in genes:
+        q = f[f.gene == g]
+        v3 = q[q["sample"].isin(V3_SAMPLES)]
+        out[g] = float(v3.lf_share.mean()) if len(v3) else (float(q.lf_share.mean()) if len(q) else np.nan)
+    return pd.Series(out)
+
+
+def correct_intron(df, factor, cls_col="cls"):
+    """Put intron-inclusive values on the exon-only scale: CP10k / 2^f, gene
+    ratios / 2^(f_a - f_b). Adds *_corr columns (equal to raw for exon-only rows)."""
+    df = df.copy()
+    on = (df[cls_col] == "intron").values if cls_col in df else np.ones(len(df), bool)
+    f_col6 = np.log2(np.mean([2 ** factor[g] for g in COL6]))
+    shifts = {"cp10k_ANTXR2": factor["ANTXR2"], "cp10k_MRC2": factor["MRC2"],
+              "gm_col6_antxr2": f_col6 - factor["ANTXR2"], "gm_antxr1_antxr2": factor["ANTXR1"] - factor["ANTXR2"]}
+    for c, sh in shifts.items():
+        if c in df:
+            df[c + "_corr"] = np.where(on, df[c] / 2 ** sh, df[c])
+    for c, sh in {"lr_col6_antxr2": f_col6 - factor["ANTXR2"], "lr_antxr1_antxr2": factor["ANTXR1"] - factor["ANTXR2"]}.items():
+        if c in df:
+            df[c + "_corr"] = np.where(on, df[c] - sh, df[c])
+    return df
+
+
 def fig1bc(u):
     d = fib_rows(u)
     t, don = summarise(d, ["cls", "atlas", "group"])
+    fac = intron_factor("Fibroblast", ["ANTXR2", "ANTXR1", "MRC2"] + COL6)
+    print("fibroblast intron factors:", fac.round(2).to_dict())
+    t, don = correct_intron(t, fac), correct_intron(don, fac)
     t["hfs"] = t.group.str.replace("IBDverse ileum", "Small intestine").str.replace("IBDverse rectum", "Large intestine") \
         .isin(HFS_TISSUES)
     t = t[t.n_donors >= 2].sort_values(["cls", "atlas", "cp10k_ANTXR2"], ascending=[False, False, False])
     t.to_csv(TAB / "1bc_fibroblasts.csv", index=False)
     don.to_csv(TAB / "1bc_fibroblasts_donors.csv", index=False)
-    cols = ["cls", "atlas", "group", "hfs", "n_donors", "n_cells", "cp10k_ANTXR2", "gm_col6_antxr2",
-            "gm_antxr1_antxr2", "cp10k_MRC2"]
+    cols = ["cls", "atlas", "group", "hfs", "n_donors", "cp10k_ANTXR2", "cp10k_ANTXR2_corr", "gm_col6_antxr2",
+            "gm_col6_antxr2_corr", "gm_antxr1_antxr2", "gm_antxr1_antxr2_corr", "cp10k_MRC2_corr"]
     print(t[cols].round(2).to_string(index=False))
 
 

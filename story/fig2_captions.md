@@ -1,0 +1,278 @@
+# Figure 2 caption material (titles are not drawn inside panels)
+
+Same convention as Figure 1 (user, 2026-11-23): panels carry only their letter,
+axis labels and legends; titles and method notes live here. Panel order follows
+global -> specific (user, 2026-11-24). Letters below use the 2026-11-24 order
+(2a dataset, 2b landscape, 2c replicability, 2d-e growth axis, 2f collagen,
+2g interferon), superseded by the layout in `story/STORY.md` §3 (2026-11-28).
+
+## 2b — `scripts/fig2b_landscape.py` -> `/data/antxr2/fig2/panels/fig2b_landscape.{svg,png}`
+
+**Title.** Across 118 programs, ANTXR2's coupling in enterocytes and fibroblasts
+falls into a few broad patterns: below matched genes for growth and
+biosynthesis in the crypt, above them for inflammatory signalling everywhere
+except LGR5hi stem cells.
+
+**Caption notes.**
+- IBDverse ileum. Rows: every non-TF program (Hallmark 50, CytoSig 43,
+  PROGENy 14, NABA matrisome 8, Bracq 2, IEG core 1). TF regulons (CollecTRI,
+  482) are left out (user 2026-11-24): they outnumber the rest 4:1 and their
+  labels read as single genes. Columns: the five enterocyte populations
+  (crypt -> villus, as in 2d) and pooled fibroblasts, by tissue state (18
+  cells). Goblet and myeloid populations are in Supplementary S2 (user
+  2026-11-24). The ADAMDEC1 fibroblast subtypes are single-state and appear in
+  2f. Lymphocytes not analysed.
+- Colour = ANTXR2's percentile among 200 genes matched to it on genomic span,
+  for that program in that cell (50 = a typical matched gene). PC1 scheme.
+  Grey = program inactive in that cell (activity SD < 0.2), so no coupling is
+  drawn; this is why the matrisome sets are grey in enterocytes.
+- **Raw-rho version** (`/data/antxr2/fig2/panels/fig2b_landscape_rho.{svg,png}`,
+  same rows): colour = ANTXR2-program correlation, limit ±0.5 (0.2% of cells
+  clipped), drawn on a power curve (|rho|^1.8) so weak and moderate coupling
+  stays light and strong red marks strong coupling (user 2026-11-24: the
+  linear scale saturated too fast and hid the inflamed > healthy step). The
+  colour bar shows the curve; the legend must say "non-linear colour scale".
+  Colour map: the palette's blue ramp and a red arm built to the same
+  lightness steps (OKLab), neutral grey midpoint. Trade-off: weak negatives
+  render paler than on a linear scale (strong negatives stay blue).
+  A strip above the heatmap gives the mean over the 5 IFN programs per column
+  with values; a gutter marks the rows panels 2d-2g zoom into.
+- Rows clustered on these 18 cells (Ward, masked cells as neutral, optimal
+  leaf order), cut at k = 8. Clusters named from their members where a theme
+  is clear, "mixed" where not. Boundaries are method-dependent (adjusted Rand
+  0.32-0.58 against average/complete linkage, row-mean imputation, 75% column
+  subsamples). The inflammatory core is the most stable (53-100% of member
+  pairs stay together); growth & biosynthesis keeps 33-54% (it tends to split
+  its core E2F / MYC / mTORC1 / DNA repair from a few cytokine sets). No result
+  rests on cluster membership: 2d-2g test their programs directly.
+  Reproduce: `python scripts/fig2b_landscape.py --explore` (and `--splits`).
+- Cluster means (percentile − 50; crypt = the four crypt populations):
+  growth & biosynthesis −34 crypt, −3 top villus, −4 fibroblasts;
+  inflammatory & interferon +23, +40, +37; growth factor & TGF-β +24, +37, +3;
+  mitosis & structural ECM −11, +21, −31.
+- **"Mitosis & structural ECM" is a shared pattern, not a biological link.**
+  The two sets stay in one cluster up to k = 11 because both sit low in
+  fibroblasts and lift at top villus (and the ECM sets are masked in
+  enterocytes). Say so in the legend.
+- **The matrisome splits in two.** Structural ECM sits low in pooled
+  fibroblasts (collagens 13th, core matrisome 15th, basement membranes 12th
+  percentile, healthy) while glycoproteins, proteoglycans and secreted factors
+  sit at the 70th-90th ("morphogen & secreted matrix"). Raw correlation says
+  the same: structural ECM −0.15 to −0.24, glycoproteins +0.29, secreted
+  factors +0.17, proteoglycans +0.11, against matched-gene means of −0.02 to
+  +0.07. The ECM weak positive control passes on raw coupling (ANTXR2 tracks
+  ECM glycoproteins); no collagen correlation is expected. The low collagen value
+  is the pooled anti-coupling that 2f resolves as subtype mixing (COL6A1
+  −0.178 pooled -> −0.087, n.s., within subtype). The legend should point to 2f.
+- **LGR5hi stem is the exception for inflammatory coupling:** cluster mean 49
+  / 39 / 30 percentile by state, against +23 to +40 above typical in every
+  other column (taken up in 2g).
+- **Why percentile, not a raw statistic** (`--compare`, `--metric`; renders in
+  `/data/antxr2/fig2/panels/compare/`). From the estimator, excess = program
+  activity spread x (ANTXR2 rho − mean anchor rho); the percentile ranks the
+  second factor only, so it compares ANTXR2 with its matched genes on equal
+  terms in every cell. excess_z ranks the same (Spearman 0.99). Excess
+  (Spearman 0.94) keeps the patterns but weights each cell by how much its
+  programs vary: fibroblasts and inflamed cells dominate, LGR5hi stem washes
+  out. Raw rho (0.56) answers a different question -- does ANTXR2 move with
+  the program at all -- with no comparison to genes of its length. The two
+  registers agree for fibroblast IFN (rho 0.32, matched genes 0.03), the growth
+  axis, and fibroblast structural ECM (rho −0.15 collagens, matched +0.07).
+  They disagree where every gene moves with a program: in LGR5hi stem the
+  matched genes sit at 0.30-0.39 for nearly every positive theme, so ANTXR2's
+  IFN rho of 0.26 is below its peers (excess −0.01). A negative excess with a
+  positive rho means "tracks the program, less than a typical gene of its
+  length", not negative coupling (user 2026-11-24); claims must name their
+  register. Re-clustering agrees with the drawn clustering at ARI 0.46 (z),
+  0.27 (excess), 0.17 (rho).
+- **State effects are not this panel's job.** Pooled-fibroblast IFN coupling
+  (5 non-TF IFN programs) rises 0.13 -> 0.18 -> 0.23 in excess but reads
+  96 -> 96 -> 99 here, and that is not only the rank's ceiling: the correlation
+  contrast is flat (0.24 -> 0.22 -> 0.27) while the IFN programs' activity
+  spread rises (0.52 -> 0.68 -> 0.88). In epithelium the contrast itself rises
+  (top villus 0.08 -> 0.16, prog/prec crypt OLFM4lo 0.06 -> 0.21, stem MKI67
+  0.00 -> 0.25).
+
+## IFN level by column: where the one-sample signal is (2026-11-26)
+
+Rank of the 5 non-TF IFN programs among active non-TF programs in each
+column (1 = strongest), median over the 5:
+- Pooled fibroblasts: raw rho 0.30-0.33 (matched genes 0.03), median rank by
+  rho 11-24 of ~113 (best 4-6), by percentile 3-6.5; the same in all three
+  states. This is the robust one-sample IFN result, in both registers.
+- Epithelium (stem MKI67, prog/prec crypt OLFM4lo, top villus): IFN
+  percentiles 86-99 look high, but 16-52% of *all* programs sit at >= 90th
+  percentile in those columns (46-52% in inflamed tissue; 15-19% in
+  fibroblasts), so IFN is not distinctive there (median
+  percentile rank 12-45, raw-rho rank 46-61 of ~100). LGR5hi stem: below
+  peers (percentile 18-33). Prog crypt OLFM4hi: middling.
+- So the 2b title's "above matched genes for inflammatory signalling
+  everywhere except LGR5hi stem cells" overstates the epithelial part: there,
+  ANTXR2 sits above the 90th percentile for a sixth to half of the library.
+
+## 2g — open issue raised by the 2b metric comparison
+
+2g plots excess and says IFN coupling rises with inflammation "in every
+population". In fibroblasts that rise is the IFN programs varying more in
+inflamed tissue, with ANTXR2 tracking them no more tightly (correlation
+contrast 0.24 -> 0.27); in epithelium the contrast itself rises 2-100x. The 2g
+legend needs to say which, or 2g should show both factors.
+
+**Without peer genes** (`scripts/fig2g_ifn_registers.py`, 5 non-TF IFN
+programs, median raw rho healthy -> CD inflamed; peers' rho in brackets):
+stem MKI67 0.08 -> 0.27 (0.08 -> 0.03); prog/prec crypt OLFM4lo 0.10 -> 0.27
+(0.05 -> 0.04); top villus 0.13 -> 0.22 (0.05 -> 0.06); fibroblasts 0.32 ->
+0.33 (0.03 -> 0.04); stem LGR5hi 0.26 -> 0.16 (0.30 -> 0.25); prog crypt
+OLFM4hi 0.20 -> 0.12 (0.15 -> 0.07). The rise holds in raw correlation in the
+same three epithelial populations where it holds against peers (4/4, 5/5, 4/5
+programs at cell-bootstrap z > 2), because peers stay low and flat there.
+Fibroblasts are coupled already in healthy tissue and do not rise in either
+correlation register. Caveat: healthy vs inflamed are different donor groups
+and the cell bootstrap does not resample donors; the only donor-bootstrap state
+test on disk (fibroblasts, CD uninflamed vs inflamed) is null for all five
+programs in both registers (p 0.33-0.76). The epithelial rises need the same
+donor-level test before the paper claims them.
+
+**Donor-bootstrap tests, CD inflamed − healthy** (memento compare, `--mode
+donors`, 2000 draws; `/data/antxr2/fig2/runs/donor_state_tests.sh`; outputs
+`test_memento/{pop}@cd_inflamed__vs__{pop}@normal.csv`). memento tests the raw
+register as β (= rho x activity spread), not rho.
+- stem MKI67 (7,331 cells, 44 donor groups): all five IFN programs rise in
+  both registers; raw Δβ +0.07 to +0.11 (p 0.025-0.068), peer-relative Δexcess
+  +0.07 to +0.11 (p 0.014-0.058). Consistent direction, nominal evidence; no
+  program of 512 survives BH across the whole library (61 / 75 at p < 0.05,
+  ~26 expected).
+- prog/prec crypt OLFM4lo, top villus: running (lean mode, gated on RAM
+  headroom; see below).
+- Lean mode (`compare --lean`): one population load, no normalised copy, no
+  defensive copy in size_factors, only the genes the estimate reads. Verified
+  bit-identical to the full-memory run on stem MKI67 (all 600 programs, every
+  column); peak RSS 5.2 -> 4.4 GB.
+  Table: `/data/antxr2/fig2/tables/2b_landscape.csv` (drawn order, top -> bottom).
+
+## S2 — goblet and myeloid landscape -> `/data/antxr2/fig2/panels/figS2_landscape_goblet_myeloid.{svg,png}`
+
+**Title.** The program-coupling landscape in goblet and myeloid populations,
+in the row order of Figure 2b.
+
+**Caption notes.**
+- Same programs, colour and masking as 2b. Columns: four goblet populations
+  (MUC2 lo -> hi) and two myeloid populations (monocyte S100A8/9 is inflamed
+  tissue only; macrophage CD163hi has no healthy cell), 14 cells.
+- Rows, dendrogram and cluster brackets are 2b's, computed on 2b's 18 cells
+  only, so the two panels can be read row for row; these columns did not
+  influence the clustering. Supplement number is provisional.
+  Table: `/data/antxr2/fig2/tables/S2_landscape_goblet_myeloid.csv`.
+
+## State-change panel — `scripts/fig2_state_changes.py` -> `/data/antxr2/fig2/panels/fig2_state_changes_rho_cd_uninflamed.{svg,png}`
+
+**Title (draft).** Which programs' coupling to ANTXR2 changes from uninflamed
+to inflamed CD ileum, by cell type.
+
+**Caption notes.**
+- Test: memento donor bootstrap (2000 draws), CD inflamed − CD uninflamed, per
+  population, on Δrho (the plotted quantity; memento `scale=None`), with the
+  peer-relative Δ(rho − anchor rho) alongside. Each run reproduced the
+  landscape's scored rho exactly. Rows: programs with BH q < 0.10 within at
+  least one population (filled dot on that population's inflamed cell) or
+  nominal p < 0.01 only (hollow); bold = q < 0.10 under one BH over all 621
+  program x population tests. Colour = raw rho on 2b's scale.
+- Counts: 33 tests pass q < 0.10 within population (26 of them in prog/prec
+  crypt OLFM4lo); 5 survive the single BH over all tests (OXPHOS ↓ in
+  fibroblasts; peroxisome ↓ and fatty-acid metabolism ↓ in prog/prec crypt
+  OLFM4lo; WNT (PROGENy) ↓ and ECM-affiliated ↑ in top villus); 5 more at
+  p < 0.01 only, ~6 expected by chance.
+- In prog/prec crypt OLFM4lo the inflammatory programs rise together
+  (TNF, NF-κB, IL-1α, TRAIL, TWEAK, CD40L, IL-17A, inflammatory response;
+  within-population q ≈ 0.06) while metabolism and MYC fall.
+- **IFN does not pass in any cell type.** Δrho, uninflamed -> inflamed:
+  stem MKI67 +0.09 to +0.19 (SE 0.11-0.14, p 0.14-0.46); prog/prec crypt
+  OLFM4lo +0.05 to +0.09 (p 0.14-0.26); top villus 0 to +0.03; fibroblasts
+  −0.01 to +0.10 (SE 0.12-0.15); LGR5hi −0.02 to −0.08; prog crypt OLFM4hi ~0.
+  The point estimates match the earlier tables; the earlier "4/4 programs
+  z > 2" came from the cell bootstrap, which treats donors as fixed.
+- **No pairing in IBDverse ileum:** in every epithelial population no patient
+  contributes both an uninflamed and an inflamed sample (groups = replicates:
+  LGR5hi 38, stem MKI67 30, prog crypt OLFM4hi 54, prog/prec 82, top villus 75
+  patients); fibroblasts 1 shared of 31. Uninflamed vs inflamed is therefore a
+  between-patient contrast, and stem MKI67 rests on 30 patients.
+- Healthy vs inflamed on Δβ (5 of 6 populations, `--ref normal --stat beta`)
+  passes all five IFN programs in prog/prec crypt OLFM4lo (q 0.001-0.009), but
+  β also rises when a program merely varies more; the healthy-vs-inflamed rho
+  test has not been run.
+
+## 2b, distinguishing version — `scripts/fig2b_distinct.py` -> `/data/antxr2/fig2/panels/fig2b_distinct.{svg,png}`
+
+User 2026-11-24: shared red blocks that do not separate cell types or states
+make a boring figure; filter for significance.
+- Rows (57 of 118): programs that distinguish the 18 cells (Cochran's Q on rho
+  with donor-bootstrap SEs, BH q < 0.01, AND noise-corrected spread
+  tau >= 0.06; significance alone keeps 101 of 118) OR change with disease
+  state (ordered trend H -> U -> I, BH q < 0.01 over all program x population
+  tests). 30 distinguish, 38 change with state, 11 both; indicator squares
+  show which.
+- Colour = rho minus the program's precision-weighted mean over the 18 cells
+  (shared coupling reads neutral); the mean is the bar beside the labels.
+  Dots = trend q < 0.10 within that cell type. Rows clustered on deviations.
+- Inflammatory / IFN programs barely vary across cells (only 4 at tau >= 0.05,
+  none at 0.06): they enter through the state criterion. IFN rows kept: IFN-γ
+  (CytoSig), IFN-α response, IFN-γ response (trend in prog/prec crypt OLFM4lo,
+  q 0.001-0.003 over all tests); type I IFN and JAK-STAT miss at q < 0.01.
+- Height: 57 rows = 7.1 in at 0.095 in/row. Trend q < 0.001 gives 30 rows but
+  drops every IFN program; an effect-size floor on the trend removes nothing
+  (passing slopes are already large, median 0.067 rho/step). Open: compress
+  rows, or full panel to Extended Data with a shorter main version.
+
+## 2b, simple version — `scripts/fig2b_simple.py` -> `/data/antxr2/fig2/panels/fig2b_simple.{svg,png}`
+
+User 2026-11-24: the distinguishing version got too complicated; keep two ideas.
+- Columns: 6 populations (5 enterocyte + pooled fibroblasts) x 3 tissue states
+  (healthy, CD uninflamed, CD inflamed) = 18 columns.
+- Rows (38 of 118): programs whose ANTXR2 coupling changes with disease state
+  in at least one population (ordered trend healthy -> uninflamed -> inflamed,
+  donor bootstrap, BH q < 0.01 over all program x population tests).
+- Colour: rho minus the program's plain average across the 18 columns; the
+  average is the bar beside the label. Dots: populations where the trend is
+  significant (q < 0.10 within population), on the inflamed column.
+- Not shown: programs that separate populations without changing with state
+  (mainly the growth axis, which has its own panel). Height 5.5 in.
+- Row order (user 2026-11-26: clustering across all 38 rows scattered the
+  themes): rows grouped by 2b's themes in 2b's top-to-bottom order (the two
+  "mixed" clusters merged, placed last), Ward + optimal leaf order within each
+  group, one bracket per group. Groups: inflammatory & interferon 11, growth
+  factor & TGF-β 10, morphogen & secreted matrix 6, energy metabolism 1,
+  mitosis & structural ECM 2, growth & biosynthesis 3, mixed 5.
+- Row-centred, not column-centred (2026-11-26): over the 38 x 18 matrix, rows
+  carry 85% of the variance of rho, columns 3%, program x column 12%; column
+  centring would leave the shared-coupling blocks, and row centring keeps every
+  within-row state difference intact, so dots and colour agree. Column means of
+  rho over all 118 programs do rise with inflammation in stem MKI67 (0.09 ->
+  0.15), prog/prec crypt OLFM4lo (0.14 -> 0.19) and top villus (0.14 -> 0.18);
+  not drawn (user: no extra numbers on the heatmap).
+
+## 2b (draft 2026-11-28): fibroblast cross-dataset scatter — `scripts/fig2_fib_scatter.py` -> `/data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png}`
+
+**Title (draft).** Interferon programs are the extreme ANTXR2 shares across
+fibroblast datasets whose profiles otherwise disagree.
+
+**Caption notes.**
+- One point per program; ANTXR2's percentile among its 200 span-matched genes
+  (PC1 scheme; programs with activity SD >= 0.2). x = IBDverse ileal
+  fibroblasts, mean over the states where the program is active (>= 2 of 3).
+  y = Gut Cell Atlas postnatal fibroblasts (left), dermal fibroblast atlas
+  pooled within donor (right).
+- Highlighted: the 8 interferon programs pre-specified on 2026-11-18 (hallmark
+  IFN-α / IFN-γ response, CytoSig IFN1 / IFNG, PROGENy JAK-STAT, CollecTRI IRF1
+  / IRF2 / STAT1), not chosen from this plot. Grey labels: other programs >=
+  90th in both. Shaded corner: >= 90th in both.
+- Two versions (user 2026-11-28, D3): without TF regulons (113 programs scored
+  in both) and with them (558 / 561). Numbers in `story/STORY.md` §3.1 and
+  `/data/antxr2/fig2/tables/2_fib_scatter.csv`. Recommendation: non-TF in the
+  main figure.
+- The corner statistic in each panel ("rank by the lower of the two") ranks
+  programs by min(x, y), i.e. how high a program sits in *both* datasets.
+- Caveats to carry into the legend: programs are redundant (the IFN hits are
+  largely one axis), so ranks are not independent; GCA postnatal fibroblasts
+  are noisy (donor split-half 0.04); IBDverse counts introns, GCA (until the
+  re-alignment) and the dermal atlas do not. Accent colour violet so it does
+  not read as either arm of Figure 2's red/blue coupling scale.

@@ -1,0 +1,77 @@
+# Scripts used by the current story
+
+Every script here feeds `story/STORY.md`. Analyses outside the story are in
+`archive/scripts/`. Scripts import each other by module name, so run them from
+this folder (or with `PYTHONPATH=scripts`). Outputs go to `/data/antxr2/`, not
+the repo.
+
+Interpreters: the Figure 1 rebuild and the re-alignment use
+`/home/ubuntu/my_python/bin/python`. The program pipeline and Figures 2–3 use
+`/data/antxr2/venv/bin/python`. Memento-backed tests also need
+`PYTHONPATH=/home/ubuntu/Github/memento-program-correlation`.
+
+## Figure 1 (`/data/antxr2/fig1/`)
+
+| Script | Makes |
+|---|---|
+| `fig1_extract.py` | per-cell counts for a gene panel, streamed from each atlas h5ad -> `cells/` |
+| `fig1_aggregate.py` | donor × cell-type units -> `donor_units.parquet` |
+| `fig1_tables.py` | tables (platform test, 1a, 1b/c, gut MRC2) and the intron-counting correction; also a library |
+| `fig1_panels.py` | shared style, `save()` (SVG + PNG), panel letters. Its own `main()` is the superseded a–e layout |
+| `fig1a_dots.py` | 1a: body pictogram + tissue × cell-group dot plot |
+| `fig1b_collagen.py` | 1b: fibroblast ANTXR2 and COL6/ANTXR2 by organ |
+| `fig1cd_row.py` | IBDverse UMAP + crypt-to-surface boxes (story: 2a and the mean-by-state readout) |
+| `fig1_s1_calibration.py` | S1: counting-mode calibration |
+| `fig1_assemble.py` | stacks panel SVGs into `panels/fig1.{svg,png}` |
+
+Captions and method notes: `story/fig1_captions.md`; build history:
+`story/fig1_rebuild.md`.
+
+## GCA re-alignment: intron-inclusive counts (`/data/antxr2/realign/`)
+
+`gca_realign_manifest.py` (library list) -> `gca_realign_queue.py` (download +
+STARsolo; was running on 2026-11-28, don't move or edit it while it runs) with
+`fetch_parallel.py` (chunked download, MD5) and the `gca_realign.sh` recipe.
+Then `gca_realign_check.py`, `gca_realign_validate.py` (exon-only re-count vs
+released counts) and `gca_realign_factors.py` (per-gene intron factors used by
+Figure 1).
+
+## Program co-expression pipeline (Figure 2 inputs; `/data/antxr2/program_coexpr/`)
+
+How to run it on a new host: `archive/docs/planning_summaries/program_coexpression.md`,
+section "Running it".
+
+| Script | Role |
+|---|---|
+| `program_config.py` | settings (`ANTXR2_ROOT`, `ANTXR2_LANDSCAPE`, `ANTXR2_LANDSCAPE_RUN`) |
+| `program_genesets.py` | builds `genesets/programs_long.csv` |
+| `program_extract.py`, `fib_cell_extract.py` | per-source cell extracts |
+| `gene_span.py` | genomic spans (anchors are span-matched) |
+| `program_scores.py` | the coupling estimator |
+| `program_landscape.py`, `program_landscape_ref.py` | landscape -> `output/landscape_ref*/coupling.csv` (IBDverse, GCA, skin) |
+| `program_landscape_ref_memento.py` | memento adapter: `estimate`, `compare`, `anova`, `genes` -> `<run>/test_memento/` |
+| `program_landscape_ref_controls.py` | ECM-role control genes against their own anchors |
+| `program_landscape_ref_donor_split.py` | donor split-half reliability |
+| `program_landscape_ref_scatter.py` | cross-dataset scatter (starting point for story A2) |
+
+## Figure 2 (`/data/antxr2/fig2/`)
+
+| Script | Makes |
+|---|---|
+| `fig2b_landscape.py` | 118-program percentile landscape + goblet/myeloid supplement; also holds Figure 2's shared style, population list and colour maps |
+| `fig2b_simple.py` | state-trend panel: programs with a healthy -> uninflamed -> inflamed trend, row-centred ρ, grouped by theme (current draft for 2e) |
+| `fig2b_distinct.py` | the "distinguishing" variant; its `load()` supplies ρ and the trend tests to `fig2b_simple.py` |
+| `fig2_state_changes.py` | uninflamed vs inflamed tests and panel; also `display_name()` and `bh()` |
+| `fig2_anova_summary.py` | power of omnibus / trend / pairwise state tests |
+| `fig2g_ifn_registers.py` | IFN coupling by state in raw and matched-gene registers |
+| `fig2_fib_scatter.py` | fibroblast cross-dataset scatter (IBDverse vs GCA, vs skin), with and without TF regulons (draft 2b) |
+
+Captions and method notes: `story/fig2_captions.md`.
+
+## Figure 3 (`/data/antxr2/program_coexpr/output/`)
+
+| Script | Covers |
+|---|---|
+| `program_htec_ifn.py` | HTEC α/β/γ/λ (GSE274751): ANTXR2 means and coupling -> `htec_ifn/` |
+| `program_ifn_type_split.py` | type I vs γ sets, between-sample regressions, Hagai bulk (4 species), Hagai fibroblast IFN-β and dsRNA, Shaw 2017 lookup, contamination controls -> `ifn_type_split/` |
+| `program_organoid_ifng.py` | mouse colon organoids + IFN-γ (GSE255366) -> `organoid_ifng/` |

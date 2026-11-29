@@ -43,7 +43,7 @@ plt.rcParams.update({
     "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.linewidth": 0.6,
     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "axes.spines.top": False,
     "axes.spines.right": False, "figure.facecolor": SURF, "axes.facecolor": SURF,
-    "savefig.facecolor": SURF, "legend.frameon": False, "font.family": "DejaVu Sans",
+    "savefig.facecolor": SURF, "legend.frameon": False, "font.family": "DejaVu Sans", "svg.fonttype": "none",
 })
 
 POP_SHORT = {
@@ -59,6 +59,14 @@ POP_SHORT = {
 }
 IFN_POPS = ["fibroblast_pooled", "Enterocyte_top_villus", "Enterocyte_progenitor_precursor_crypt_OLFM4lo",
             "Ileum_goblet_MUC2hi_BCAS1hi", "Enterocyte_stem_MKI67", "Enterocyte_stem_OLFM4lo_LGR5hi"]
+
+
+def save(fig, png, dpi=220, **kw):
+    """Write the figure as SVG (editable text; the master copy) and as PNG (for viewing)."""
+    from pathlib import Path as _P
+    png = _P(png)
+    fig.savefig(png.with_suffix(".svg"), **kw)
+    fig.savefig(png, dpi=dpi, **kw)
 
 
 LETTERS = []
@@ -163,7 +171,7 @@ def fig1():
     fig.suptitle("Figure 1 — ANTXR2 is broadly expressed and fits the known mechanism, but varies by cell state",
                  x=0.02, ha="left", fontsize=8.5, fontweight="bold")
     place_letters(fig)
-    fig.savefig(OUT / "fig1_draft.png", dpi=220, bbox_inches="tight")
+    save(fig, OUT / "fig1_draft.png", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -385,7 +393,7 @@ def fig2():
     fig.suptitle("Figure 2 — ANTXR2 joins programs by context: collagen a pertinent negative, interferon a "
                  "pertinent positive", x=0.02, ha="left", fontsize=8.5, fontweight="bold", y=0.985)
     place_letters(fig)
-    fig.savefig(OUT / "fig2_draft.png", dpi=220, bbox_inches="tight")
+    save(fig, OUT / "fig2_draft.png", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -552,7 +560,7 @@ def fig3():
     fig.suptitle("Figure 3 — ANTXR2 is a weak, human- and type I-specific interferon-stimulated gene", x=0.02,
                  ha="left", fontsize=8.5, fontweight="bold", y=0.995)
     place_letters(fig)
-    fig.savefig(OUT / "fig3_draft.png", dpi=220, bbox_inches="tight")
+    save(fig, OUT / "fig3_draft.png", bbox_inches="tight")
     plt.close(fig)
 
 

@@ -1,5 +1,5 @@
 """ANTXR2 co-expression landscape over IBDverse ileum populations x states
-(planning_summaries/program_coexpression.md, "Landscape design").
+(archive/docs/planning_summaries/program_coexpression.md, "Landscape design").
 
 The matrix: one cell per population x state (program_config.LANDSCAPE_POPS
 + pooled fibroblasts; LANDSCAPE_STATES). In every filled cell, ANTXR2's
@@ -75,17 +75,20 @@ def cell_id(pop, state):
     return f"{pop_slug(pop)}@{state}"
 
 
-def load_population(pop):
+def load_population(pop, normalised=True):
     """Counts, size factors, normalised counts and groups for one population;
-    obs.cell_type becomes the matrix cell (population@state)."""
+    obs.cell_type becomes the matrix cell (population@state). normalised=False
+    is the low-memory path for callers that only need counts and size factors:
+    no normalised copy Y (returned as None; a full float32 copy of the matrix)
+    and no defensive copy of X inside size_factors."""
     X, obs, genes = load_cells(LANDSCAPE_CELLS / f"cells_{pop_slug(pop)}.npz")
     state = obs.disease.map(STATE_OF)
     keep = np.where(state.notna().values)[0]
     X, obs = X[keep], obs.iloc[keep].reset_index(drop=True)
     obs["cell_type"] = [cell_id(pop, s) for s in state.iloc[keep]]
     obs["mat_bin"] = ""
-    sf = size_factors(X, genes)
-    Y = (sp.diags(1 / sf) @ X).tocsr().astype(np.float32)
+    sf = size_factors(X, genes, copy=normalised)
+    Y = (sp.diags(1 / sf) @ X).tocsr().astype(np.float32) if normalised else None
     floor = (LANDSCAPE_FIB_FLOOR if pop == LANDSCAPE_FIB or pop in LANDSCAPE_EXTRA_POPS
              else MIN_GROUP_CELLS)
     groups = make_groups(obs, "fine", {c: floor for c in obs.cell_type.unique()})
