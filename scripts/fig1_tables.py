@@ -155,8 +155,9 @@ def chem_of(assay):
 def factor_table(group, genes):
     """Measured log2 library-share shift from counting intronic reads (re-aligned
     GCA libraries, gca_realign_factors.py), median over the libraries of each
-    chemistry: rows 3' v2 / 3' v3 / 5', columns genes. 2026-11-29: 103 libraries
-    (fibroblasts: 55 3' v2, 3 3' v3, 21 5'), replacing the single gingiva library."""
+    chemistry: rows 3' v2 / 3' v3 / 5', columns genes. 2026-11-29: 106 libraries;
+    fibroblast ANTXR2 from 46 3' v2, 3 3' v3, 15 5' (a gene needs >= 20 exon UMIs in
+    the library's group, so counts differ by gene), replacing the single gingiva library."""
     f = pd.read_parquet(FACTORS)
     f = f[(f.group == group) & f.gene.isin(genes)]
     lib = pd.read_csv(LIBRARIES).set_index("sampleID").assay

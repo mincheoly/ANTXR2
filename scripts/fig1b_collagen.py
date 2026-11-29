@@ -14,11 +14,15 @@ datasets contribute to each organ (filled = intron-counted, hollow = exon-only,
 converted).
 
 Everything is on the intron-inclusive scale (Tabula Sapiens, IBDverse). GCA
-small-intestine fibroblasts use their own re-aligned, intron-inclusive counts
-(fig1_realigned_cells.py; 2026-11-29). The rest of GCA (organs that were not
-re-aligned) and the dermal atlas are converted donor by donor with the factors
-measured on the same reads, matched to the donor's chemistry (median over the
-re-aligned fibroblast libraries: 55 3' v2, 3 3' v3, 21 5'; fig1_tables.factor_table).
+small-intestine fibroblasts and the one re-aligned gingiva library (GSM5005046)
+use their own re-aligned, intron-inclusive counts (fig1_realigned_cells.py;
+2026-11-29). The rest of GCA (not re-aligned) and the dermal atlas are converted
+donor by donor with the factors measured on the same reads, matched to the
+donor's chemistry (median over the re-aligned fibroblast libraries; ANTXR2 from
+46 3' v2, 3 3' v3, 15 5'; fig1_tables.factor_table).
+
+    python fig1b_collagen.py            -> the panel
+    python fig1b_collagen.py --within   -> D4 within-atlas ranks, tables/1b_within_atlas.csv
 
     -> /data/antxr2/fig1/panels/fig1b_collagen.{svg,png}
 """
@@ -164,5 +168,30 @@ def main():
     print(f"-> {out}")
 
 
+def within_atlas():
+    """D4: does the gut's middling COL6/ANTXR2 hold inside a single dataset? Per atlas,
+    each organ's donor-equal geometric mean ratio (>= MIN_DONORS donors) on the same
+    intron-inclusive scale as the panel (GCA small intestine from its re-aligned reads,
+    the other GCA organs converted by chemistry-matched factors), as a fold of that
+    atlas's median organ, and its rank. -> tables/1b_within_atlas.csv"""
+    d = donor_values()
+    d = d.assign(organ=d.group.map(lambda g: ORGAN.get(g, g)))
+    rows = []
+    for atlas, q in d.groupby("atlas"):
+        for organ, g in q.groupby("organ"):
+            v = g.ratio[g.ratio > 0].dropna()
+            if len(v) >= MIN_DONORS:
+                rows.append(dict(atlas=atlas, organ=organ, n=len(v), converted_share=g.converted.mean(),
+                                 ratio=float(np.exp(np.log(v).mean()))))
+    t = pd.DataFrame(rows)
+    t["x_median"] = t.ratio / t.groupby("atlas").ratio.transform("median")
+    t["rank"] = t.groupby("atlas").ratio.rank(ascending=False).astype(int)
+    t["of"] = t.groupby("atlas").organ.transform("size")
+    t = t.sort_values(["atlas", "rank"])
+    t.to_csv(ROOT / "tables/1b_within_atlas.csv", index=False)
+    print(t.round(2).to_string(index=False))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    within_atlas() if "--within" in sys.argv else main()

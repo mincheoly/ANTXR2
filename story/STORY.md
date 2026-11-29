@@ -11,13 +11,34 @@ record their provenance.
 Status tags: **[have]** done and holds up · **[partial]** done but the claim
 needs narrowing or a check · **[to do]** not done.
 
-**Data rule (user, 2026-11-29).** Re-aligning the Gut Cell Atlas is a method,
-not a result. Every GCA analysis uses the re-aligned (intron-inclusive) reads
-where they exist. Released exon-only counts are used only where no re-aligned
-reads exist: Kong 2023 and two unpublished sets (no public reads), and the GCA
-organs outside the re-alignment (Figure 1b's gingiva, colon, stomach,
-oesophagus, salivary gland; D4). Validation of the re-alignment lives in
-`story/realign_results.md`, not in the story.
+**Data rule (user, 2026-11-29).** Re-aligning is a method, not a result.
+Every analysis uses intron-inclusive counts where they exist (IBDverse,
+Tabula Sapiens, re-aligned GCA). Exon-only counts are allowed where no raw
+reads are public, with a data-source note; where reads are public but not yet
+re-aligned, the use is owed (A12), except the Figure 3 ratios accepted in §4.
+Validation of the re-alignment lives in `story/realign_results.md`, not in the
+story.
+
+**What was re-aligned (audit 2026-11-29; full table in
+`story/counting_mode_audit.md`).** Only Gut Cell Atlas small intestine. The
+queue took every public library holding the landscape's epithelial or
+fibroblast cells, postnatal and fetal: 122 libraries from 7 studies (Elmentaite 79, Martin 20, Holloway 9,
+Dominguez 6, Yu 5, Wang 2, He 1). One gingiva library (GSM5005046, Williams
+2021, 3′ v3) was re-aligned before the queue as a test; it now replaces its
+released counts in 1b.
+- In scope but not re-aligned: Fitzpatrick 2023 (8 duodenal 5′ v1
+  libraries, 2.3k cells; no public reads found), two Holloway fetal libraries
+  (no reads found), HT-243 (the archive holds a different library), Martin's
+  two 3′ v1 libraries (one patient; chemistry not handled), Jaeger 2021 and
+  Li 2019 (43 cells). These cells are left out of re-aligned analyses, not
+  filled in from released counts.
+- Exon-only counts still in use:
+  - **no public reads** (allowed): Kong 2023 and the two unpublished sets;
+  - **public reads, not re-aligned** (owed, A12): the other GCA organs in 1b
+    and D4, Parikh 2019 in A1b, the dermal atlas (1b, 2b, §3.1) and HTEC
+    coupling (2f);
+  - **accepted as exon-only:** the Figure 3 stimulation ratios (see the
+    counting-mode note in §4).
 
 ---
 
@@ -88,13 +109,14 @@ Wording guardrails:
   biology. No composite vulnerability score.
 
 Data sources for 1b (methods, not results):
-- GCA small-intestine fibroblasts use their re-aligned intron-inclusive
-  counts (5 of 7 donors with ≥ 20 cells).
-- The other GCA organs and the dermal atlas have no re-aligned reads. They are
-  converted donor by donor with chemistry-matched factors measured on the
-  re-aligned libraries (fibroblast ANTXR2: 3′ v2 +0.61, 55 libraries; 3′ v3
-  +0.73, 3; 5′ +0.26, 21). The 3′ v3 factor rests on 3 libraries; gingiva is
-  half 3′ v3, so its value carries that uncertainty.
+- Re-aligned, intron-inclusive counts: GCA small-intestine fibroblasts (5 of
+  7 donors with ≥ 20 cells) and one gingiva donor (1 of 24; GSM5005046).
+- The other GCA donors and organs and the dermal atlas are not re-aligned
+  (their raw reads are mostly public; A12). They are converted donor by donor
+  with chemistry-matched factors measured on the re-aligned libraries
+  (fibroblast ANTXR2: 3′ v2 +0.61, 46 libraries; 3′ v3 +0.73, 3; 5′ +0.26,
+  15). The 3′ v3 factor rests on 3 libraries; gingiva is half 3′ v3, so its
+  value carries that uncertainty.
 
 ---
 
@@ -115,8 +137,8 @@ All GCA numbers in this section are from the re-aligned reads
   percentile in GCA. The whole profiles agree only modestly (Spearman 0.36
   over 113 non-TF programs), so IFN is the shared extreme of two otherwise
   loosely related profiles.
-- **Skin dermal atlas** [have] (PC § "Skin fibroblasts"; exon-only, no public
-  re-alignment). IFN-α and IFN-γ are positive and q < 0.05 in both skin and
+- **Skin dermal atlas** [have] (PC § "Skin fibroblasts"; exon-only, not
+  re-aligned: 21 source studies with mixed chemistries, A12). IFN-α and IFN-γ are positive and q < 0.05 in both skin and
   IBDverse, with skin effects 4–10× smaller (IFN-α 0.030 vs 0.173). In the
   single A3 subtype: 0.046, 5 of 8 IFN programs.
 - **Level in IBDverse fibroblasts, both registers** [have] (fig2_captions,
@@ -210,9 +232,11 @@ Bracq.
 **The flare step: paired biopsies (A1b; `scripts/a1b_paired.py` -> `/data/antxr2/a1b/`).**
 IBDverse ileum has one sample per donor (0 of 66 inflamed / 52 uninflamed CD
 donors contribute both), so the within-patient contrast (D1) uses the GCA
-paired biopsies: Martin 2019 (CD ileum, 11 donors; re-aligned reads), Kong
-2023 (CD ileum, 6 donors; colon, 4) and Parikh 2019 (UC colon, 3), the last
-two from released counts because they have no public reads. Mean expression,
+paired biopsies: Martin 2019 (CD ileum; re-aligned reads only: 10 of its 11
+paired patients were re-aligned, and 4 have ≥ 20 cells on both sides), Kong
+2023 (CD ileum, 6 donors; colon, 4; released counts, no public reads) and
+Parikh 2019 (UC colon, 3; released counts; raw reads are public, GSE116222,
+but not yet re-aligned, A12). Mean expression,
 within patient, inflamed vs neighbouring uninflamed biopsy; per patient ×
 population log2(inflamed / uninflamed) of pooled CP10k, ≥ 20 cells each side.
 - **Epithelium, one value per patient** (mean over its populations): ANTXR2
@@ -461,6 +485,28 @@ Scripts: `program_htec_ifn.py`, `program_ifn_type_split.py`,
 **Figure 3 is means only (user, 2026-11-29).** Every panel reports ANTXR2's
 mean expression under stimulus; within-cell coupling stays in Figure 2.
 
+**Counting mode (audit, 2026-11-29): Figure 3 stays on exon-only counts.**
+Every stimulation dataset is exon-only: Cell Ranger < 7 for Kang, HTEC,
+Bejjani and the organoids, transcript quantification for Hagai and Shaw, and
+arrays for keratinocytes. Raw reads are public for most (Kang 43 GB, HTEC
+640 GB, Bejjani 170 GB, Triana 238 GB, mouse organoids 32 GB). They are not
+re-aligned, for three reasons:
+- **Each number is a within-experiment, within-gene ratio** (stimulated /
+  control, same library type and counting mode on both sides). Counting
+  introns rescales a gene's counts by a factor set by its length and the
+  chemistry (ANTXR2 +0.26 to +0.73 log2), and that factor cancels in the
+  ratio.
+- **The tally compares ratios within an experiment;** across experiments only
+  directions are compared.
+- **What intron counting could change is second order.** It would raise
+  ANTXR2 UMIs about 1.2–1.7×, tightening the low-count cell types (airway
+  basal and suprabasal, HTEC club), but it cannot reverse a direction already
+  measured. Intronic reads also report nascent transcription, so the rise
+  might appear earlier or larger at 2 h. "Weak" is stated for mature mRNA (exon
+  counts) against MX1 measured the same way.
+Within-cell coupling in HTEC (2f) is different: it is not a ratio, so it is
+listed as owed (A12).
+
 **Cell-type tally, IFN stimulus datasets only, means** (2026-11-29). Type I
 IFN raises ANTXR2 in 4 cell types and not in 5; airway basal cells disagree
 between two experiments; 2 inconclusive:
@@ -644,6 +690,7 @@ not planned for submission (user, 2026-11-29).
 | A9 | Bracq-specific tests (one-sample, matched-gene, within-donor, robustness, fetal) | panel 2g | [done: no specific link; 2g dropped, §3.4] |
 | A10 | Second airway IFN-β experiment (Bejjani 2026): means by cell type, r9 accessibility | 3a, 3d, mechanism | [done, §4] |
 | A11 | Mechanism, last try: locus-wide element scan; non-STAT interferon factors | mechanism (Extended Data) | [done: both negative, §4; search closed, D10] |
+| A12 | Re-alignment beyond GCA small intestine (public reads, exon-only in use): other GCA organs for 1b / D4 (~121 libraries, ~5 TB raw, ~6–8 days on the same queue); Parikh 2019 for A1b (9 runs, ~61 GB, < 1 day); HTEC for 2f coupling (84 runs, ~640 GB, ~1–2 days); dermal atlas (21 studies, mixed chemistries incl. MARS-seq and Seq-Well; several TB plus per-chemistry setup) | 1b, D4, A1b, 2b, 2f | [owed: user decision before any download] |
 | — | *Optional:* Tabula Sapiens fibroblasts as a third fibroblast dataset | 2b | [to do] |
 | — | Figure panels: 2a schematic, 2c, 2d, 2e paired, 2f; Figure 3 assembly | figures | [to do] |
 
@@ -675,10 +722,12 @@ Decided 2026-11-28:
   figure, TF version in Extended Data.
 - **D4. Figure 1 → 2 hinge:** intended. Checked 2026-11-28: the gut's
   middling COL6/ANTXR2 holds within single datasets.
-  - Gut Cell Atlas: gingiva 3.2× the median organ; large intestine 1.03×
-    (2 of 6); small intestine 0.91× (last of 6). Exon-only throughout: a
-    within-atlas comparison needs one counting mode, and only small intestine
-    has re-aligned reads.
+  - Gut Cell Atlas: gingiva 2.6× the median organ (1 of 6); large intestine
+    1.00× (3 of 6); small intestine 1.00× (4 of 6); salivary gland last
+    (0.67×). Same scale as 1b: small intestine and one gingiva donor from
+    re-aligned reads, the rest converted (`fig1b_collagen.py --within` ->
+    `fig1/tables/1b_within_atlas.csv`; 2026-11-29 audit, replacing an
+    all-released version that put small intestine last at 0.91×).
   - Tabula Sapiens: skin 2.5×; small intestine 0.94× (11 of 17); large
     intestine 0.58× (last of 17).
   - Wording caveat: the ratio's link to HFS rests on two tissues (skin,
@@ -779,6 +828,19 @@ Decided 2026-11-29:
   Data, search closed (D10); the claim and abstract no longer lead with r9.
   Accessibility-only check of non-STAT-bound elements: nothing fits both
   lineages beyond ties; +14.6 kb fits airway only.
+- 2026-11-29, counting-mode audit:
+  - Re-alignment scope stated exactly: GCA small intestine only (122
+    libraries) plus one gingiva test library.
+  - D4 recomputed on the 1b scale; small intestine is now 4 of 6 at 1.00×,
+    not last.
+  - The gingiva test library now replaces its released counts in 1b (gingiva
+    60.2 → 60.9, still 3.7×).
+  - Released rows removed from outputs that sat beside re-aligned ones: the
+    within-cell rank table and the A1b Martin check. A1b numbers unchanged.
+  - Parikh 2019 corrected: its raw reads are public.
+  - Fibroblast factor library counts corrected to 46 / 3 / 15.
+  - Figure 3 exon-only ratios accepted, with reasons.
+  - Remaining re-alignment listed as A12.
 
 ## 9. Suggested abstract shape
 

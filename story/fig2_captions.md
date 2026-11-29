@@ -261,7 +261,7 @@ fibroblast datasets whose profiles otherwise disagree.
   fibroblasts, mean over the states where the program is active (>= 2 of 3).
   y = Gut Cell Atlas postnatal fibroblasts counted from the re-aligned reads
   (intron-inclusive, like IBDverse; 18 donors) (left), dermal fibroblast atlas
-  pooled within donor (exon-only; no public re-alignment) (right).
+  pooled within donor (exon-only; not re-aligned, A12) (right).
 - Highlighted: the 8 interferon programs pre-specified on 2026-11-18 (hallmark
   IFN-α / IFN-γ response, CytoSig IFN1 / IFNG, PROGENy JAK-STAT, CollecTRI IRF1
   / IRF2 / STAT1), not chosen from this plot. Grey labels: other programs >=

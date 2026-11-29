@@ -15,15 +15,17 @@ Interpreters: the Figure 1 rebuild and the re-alignment use
 | Script | Makes |
 |---|---|
 | `fig1_extract.py` | per-cell counts for a gene panel, streamed from each atlas h5ad -> `cells/` |
-| `fig1_realigned_cells.py` | the same per-cell table from the re-aligned GCA reads (intron-inclusive `gca_realigned`, exon-only `gca_realigned_exon`) |
+| `fig1_realigned_cells.py` | the same per-cell table from the re-aligned GCA reads (intron-inclusive `gca_realigned`, exon-only `gca_realigned_exon`); queue npz plus the pre-queue gingiva library GSM5005046 |
 | `fig1_aggregate.py` | donor × cell-type units -> `donor_units.parquet` |
 | `fig1_tables.py` | tables (platform test, 1a, 1b/c, gut MRC2) and the chemistry-matched intron-counting factors (`factor_table`); also a library |
 | `fig1_panels.py` | shared style, `save()` (SVG + PNG), panel letters. Its own `main()` is the superseded a–e layout |
 | `fig1a_dots.py` | 1a: body pictogram + tissue × cell-group dot plot |
-| `fig1b_collagen.py` | 1b: fibroblast ANTXR2 and COL6/ANTXR2 by organ |
+| `fig1b_collagen.py` | 1b: fibroblast ANTXR2 and COL6/ANTXR2 by organ; `--within` gives the D4 within-atlas ranks (`tables/1b_within_atlas.csv`) |
 | `fig1cd_row.py` | IBDverse UMAP + crypt-to-surface boxes (story: 2a and the mean-by-state readout) |
 | `fig1_s1_calibration.py` | S1: counting-mode calibration |
 | `fig1_assemble.py` | stacks panel SVGs into `panels/fig1.{svg,png}` |
+
+Which counts each analysis reads, and what is still exon-only: `story/counting_mode_audit.md`.
 
 Captions and method notes: `story/fig1_captions.md`; build history:
 `story/fig1_rebuild.md`.

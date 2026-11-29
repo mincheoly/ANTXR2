@@ -3,12 +3,16 @@
 Paired biopsies from one patient, inflamed vs neighbouring uninflamed (GCA
 Extended+ sample_category "Inflamed" vs "Neighbouring_inflamed"), compared
 within donor (D1). Three studies:
-  Martin 2019  Crohn's ileum resections, 11 patients; counts from the
-               re-aligned reads (GeneFull_Ex50pAS, intron-inclusive; 10 of 11
-               patients re-aligned) and, as a check, the released counts
+  Martin 2019  Crohn's ileum resections, 11 paired patients; counts from the
+               re-aligned reads only (GeneFull_Ex50pAS, intron-inclusive). 10 of
+               11 patients were re-aligned; the 11th's libraries are 10x 3' v1,
+               which the queue does not handle, so that patient is left out
+               (no released-count fallback, data rule 2026-11-29)
   Kong 2023    Crohn's ileum / colon biopsies, released counts (exon-only; no
                public reads), pairs within the same organ
-  Parikh 2019  UC colon biopsies, released counts, 3 patients
+  Parikh 2019  UC colon biopsies, released counts (exon-only), 3 patients. Raw
+               reads ARE public (GEO GSE116222, 9 runs, ~61 GB) but not yet
+               re-aligned (audit 2026-11-29: class c)
 Counting mode is the same on both sides of every pair, so within-patient
 ratios are comparable across studies.
 
@@ -19,7 +23,12 @@ log2(inflamed / uninflamed) per patient; Wilcoxon signed-rank (exact) per
 population, per study and over all patients. Populations: epithelial
 level_3_annot and level_2 Fibroblast (scope: epithelium and fibroblasts).
 
-    -> /data/antxr2/a1b/{martin_realigned_cells.parquet, paired_donors.csv, paired_tests.csv}
+Per patient (the STORY numbers): epithelium only, mean log2 ratio over the
+patient's populations; Wilcoxon over patients, ileum / colon / all; Spearman of
+the ANTXR2 vs ISG change across patient x population.
+
+    -> /data/antxr2/a1b/{martin_realigned_cells.parquet, paired_donors.csv, paired_tests.csv,
+                         paired_patients.csv}
 """
 from pathlib import Path
 
@@ -78,7 +87,7 @@ def martin_realigned():
 
 def released():
     d = pd.read_parquet(EXT_CELLS, columns=KEEP + ["total"] + GENES)
-    d = d[d.study.isin(["Martin2019", "Kong2023", "Parikh2019"]) & d.sample_category.isin(list(STATE))]
+    d = d[d.study.isin(["Kong2023", "Parikh2019"]) & d.sample_category.isin(list(STATE))]   # Martin: re-aligned only
     d = d.astype({c: str for c in KEEP})
     return d.assign(source="released")
 
@@ -115,16 +124,18 @@ def tests(w):
                              n_up=int((v > 0).sum()), p=wilcoxon(v).pvalue))
     for (src, study, organ, pop), x in w.groupby(["source", "study", "organ_unified", "pop"]):
         one(x, dict(source=src, study=study, organ=organ, pop=pop))
-    # combined: every patient once per population (released + Martin re-aligned for Martin)
-    comb = pd.concat([w[(w.source == "released") & (w.study != "Martin2019")], w[w.source == "realigned"]])
-    comb = comb.assign(site=np.where(comb.organ_unified == "ileum", "ileum", "colon"))
+    # combined: every patient once per population
+    comb = w.assign(site=np.where(w.organ_unified == "ileum", "ileum", "colon"))
     for (site, pop), x in comb.groupby(["site", "pop"]):
         one(x, dict(source="combined", study="all", organ=site, pop=pop))
     return pd.DataFrame(rows)
 
 
 def main():
-    d = pd.concat([released(), martin_realigned()], ignore_index=True)
+    m = martin_realigned()
+    # intron-inclusive only: the cached table also holds an exon-only re-count ("realigned_exon"),
+    # which is re-alignment validation (story/realign_results.md), not an A1b result
+    d = pd.concat([released(), m[m.source == "realigned"]], ignore_index=True)
     w = per_donor(d)
     w.to_csv(OUT / "paired_donors.csv", index=False)
     t = tests(w)
@@ -132,6 +143,22 @@ def main():
     pd.set_option("display.width", 220)
     pd.set_option("display.max_rows", 200)
     print(t.round(3).to_string(index=False))
+    patients(w)
+
+
+def patients(w):
+    from scipy.stats import spearmanr
+    e = w[w["pop"] != "Fibroblast"].assign(site=lambda x: np.where(x.organ_unified == "ileum", "ileum", "colon"))
+    d = e.groupby(["study", "site", "donorID_unified"])[["lfc_antxr2", "lfc_isg"]].mean().reset_index()
+    d.to_csv(OUT / "paired_patients.csv", index=False)
+    print(d.round(2).to_string(index=False))
+    for site, x in list(d.groupby("site")) + [("all", d)]:
+        v = x.lfc_antxr2.dropna()
+        print(f"{site}: epithelium, one value per patient: n {len(v)}, mean {v.mean():.2f}, up {(v > 0).sum()}, "
+              f"p {wilcoxon(v).pvalue:.4f} | ISG mean {x.lfc_isg.mean():.2f}, up {(x.lfc_isg > 0).sum()}")
+    x = e.dropna(subset=["lfc_antxr2", "lfc_isg"])
+    r = spearmanr(x.lfc_antxr2, x.lfc_isg)
+    print(f"across patient x population: Spearman(ANTXR2, ISG) {r.statistic:.2f}, p {r.pvalue:.2f}")
 
 
 if __name__ == "__main__":

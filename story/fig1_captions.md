@@ -32,15 +32,17 @@ consistent with HFS skin and gum pathology.
 - One slot per organ = mean over datasets of donor-equal dataset means
   (geometric for the ratio); 95% CI from resampling donors within each dataset
   (2,000 draws); capped bars. Fold labels on COL6/ANTXR2 = organ / median organ
-  (median organ 17; no median line is drawn).
+  (median organ 16.3; no median line is drawn).
 - COL6/ANTXR2 = (COL6A1+COL6A2+COL6A3) / ANTXR2, per-donor pooled UMI ratio.
 - All values on the intron-inclusive scale. GCA small-intestine fibroblasts
-  use their own re-aligned intron-inclusive counts (STARsolo GeneFull_Ex50pAS;
-  5 of 7 donors; filled source dot). Datasets without re-aligned reads (the
-  other GCA organs, dermal atlas) are converted donor by donor with factors
-  measured on the same reads, matched to chemistry (median over re-aligned
-  fibroblast libraries; ANTXR2 +0.61 / +0.73 / +0.26 log2 for 3′ v2 / 3′ v3 /
-  5′; COL6A1–3 −0.04 to −0.50) and shown as hollow source dots.
+  (5 of 7 donors) and one gingiva donor (GSM5005046, 1 of 24) use their own
+  re-aligned intron-inclusive counts (STARsolo GeneFull_Ex50pAS). Data not
+  re-aligned (the other GCA donors and organs, dermal atlas; raw reads mostly
+  public) are converted donor by donor with factors measured on the
+  re-aligned reads, matched to chemistry (median over re-aligned fibroblast
+  libraries; ANTXR2 +0.61 / +0.73 / +0.26 log2 for 3′ v2 / 3′ v3 / 5′, from
+  46 / 3 / 15 libraries; COL6A1–3 −0.04 to −0.50) and shown as hollow source
+  dots (an organ's dot is hollow when most of its donors are converted).
 - Fold labels: gingiva 3.7×, skin 2.4× the median organ (median 16.3).
 - Red = HFS involvement fixed a priori (skin, gingiva / oral mucosa, small and
   large intestine). The ratio tracks the skin and gum involvement, not the

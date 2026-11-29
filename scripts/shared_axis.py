@@ -18,7 +18,7 @@ peer     Peer-relative state change (story A1): for the same three
          same bootstrap draws; as is and long-gene stratified.
 rank     Within-cell calibration from the landscape tables: each IFN
          program's percentile ranked among all active programs of that cell
-         (IBDverse, GCA released and re-aligned, skin).
+         (IBDverse, GCA re-aligned, skin).
 
     -> /data/antxr2/shared_axis/{strat.csv, peer.csv, rank.csv}
 Run from scripts/ with PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref.
@@ -161,8 +161,8 @@ def cmd_peer(args):
 
 def cmd_rank(args):
     rows = []
-    for run_, label in (("landscape_ref", "IBDverse"), ("landscape_gca_ref", "GCA released"),
-                        ("landscape_gca_re_ref", "GCA re-aligned"), ("landscape_skin_ref", "skin")):
+    for run_, label in (("landscape_ref", "IBDverse"), ("landscape_gca_re_ref", "GCA re-aligned"),
+                        ("landscape_skin_ref", "skin")):
         L = pd.read_csv(OUT_DIR / run_ / "coupling.csv")
         L = L[(L.scheme == "pc1") & (L.activity_sd >= 0.2) & ~L.unit.str.startswith("collectri:")]
         for c, x in L.groupby("cell"):
