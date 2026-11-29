@@ -748,6 +748,12 @@ Decided 2026-11-29:
 - **D8. Great-ape r9 site:** out unless great-ape data exist and support it.
 - **D9. Public data only for submission.** No wet-lab experiments; the
   Interferome lookup is dropped. Mechanism stays a candidate in the text.
+- **D11. Four figures, on trial (user, 2026-11-29: "try the 4 Figure idea for
+  now").** Figure 2 = fibroblasts (2a screen + UMAP, 2b cross-dataset scatter,
+  2c interferon in every state); Figure 3 = gut and airway epithelium (level
+  with inflammation, interferon coupling and the type I association, airway
+  HTEC); Figure 4 = stimulation (the §4 panels, renumbered). Panel scripts keep
+  their `fig2*` names for now; `scripts/fig_assemble.py` stacks each figure.
 - **D10. Mechanism goes to Extended Data, and the search is closed** (user,
   2026-11-29). r9 fails in ciliated cells, the locus scan finds no shared
   element, and no non-STAT interferon factor fits both lineages. A

@@ -84,7 +84,7 @@ def main():
             ax.set_xlabel("correlation with the program (ρ)", fontsize=6.3)
     h = [plt.Line2D([], [], marker="o", ls="", ms=4.5, mfc=ACCENT, mec=F.SURF),
          plt.Line2D([], [], color=NEUTRAL, lw=2.2)]
-    fig.legend(h, ["ANTXR2", "200 matched genes\n(mean ± SD)"], loc="upper left", bbox_to_anchor=(0.0, 0.99),
+    fig.legend(h, ["ANTXR2", "200 matched genes\n(mean ± SD)"], loc="upper left", bbox_to_anchor=(0.035, 0.99),
                ncol=1, fontsize=5.8, handlelength=1.4, labelspacing=0.5)
 
     rng = np.random.default_rng(3)
