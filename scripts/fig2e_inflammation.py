@@ -1,5 +1,5 @@
 """Superseded draft (forest-plot versions; user 2026-11-30: box + strip in
-fig2d_coupling_donors.py and fig3_means.py). Still writes 2e_ifn_coupling_IH.csv.
+fig2c_coupling_donors.py and fig3_means.py). Still writes 2e_ifn_coupling_IH.csv.
 
 Was Figure 2e: with inflammation, ANTXR2's interferon coupling rises in progenitor,
 proliferating-stem and villus enterocytes, and its level rises within the same
@@ -139,7 +139,7 @@ def main():
     fig.savefig(png, dpi=300)
     print(f"wrote {png}\n{stat}")
     # the single panels are superseded by box + strip versions (user 2026-11-30):
-    # fig2d_coupling_donors.py (Figure 2d) and fig3_means.py (fig3_paired)
+    # fig2c_coupling_donors.py (Figure 2c) and fig3_means.py (fig3_paired)
     for name, w, box, fn, arg in ():
         f1 = plt.figure(figsize=(w, 2.5))
         fn(f1.add_axes(box), arg)
