@@ -252,7 +252,7 @@ User 2026-11-24: the distinguishing version got too complicated; keep two ideas.
 
 ## 2b (draft 2026-11-28; redrawn 2026-11-29): fibroblast cross-dataset scatter — `scripts/fig2_fib_scatter.py` -> `/data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png}`
 
-Since 2026-11-30 this is Figure 2c, the GCA comparison alone
+Since 2026-11-30 this is Figure 2d, the GCA comparison alone
 (`fig2_fib_scatter_gca`); the dermal atlas comparison (`fig2_fib_scatter_skin`)
 goes to Extended Data, and the gene-gene heatmap is 2b (below).
 
@@ -304,8 +304,7 @@ real 200 values; mean −0.01): 91st percentile, excess +0.21. Right: this is
 repeated for every program (118 non-TF) × cell type × state; donors are pooled
 within an estimate and resampled (bootstrap) for every test; BH over all
 program × cell type tests. The three uses: above its matched genes (excess > 0;
-2c), the same in another dataset (2c), changed with inflammation (Δρ
-inflamed − healthy; Figure 3). The ANTXR2 value is recomputed here and checked against the
+2c, 2d), the same in another dataset (2d), changed with inflammation (2c). The ANTXR2 value is recomputed here and checked against the
 landscape table.
 
 ### 2b (current, 2026-11-30) — `scripts/fig2b_heatmap.py` -> `panels/fig2b_heatmap.{svg,png}`, `tables/2b_heatmap_pooled.{csv,json}`
@@ -314,7 +313,7 @@ landscape table.
 programs, interferon and coagulation, and not with collagens.
 
 **Caption notes.** Illustration, not a test (user 2026-11-30). Sits left of the
-IBDverse × GCA scatter (2c), in place of the skin scatter. IBDverse ileum, pooled fibroblasts, the three states together (2,538
+per-donor coupling panel (2c); the IBDverse × GCA scatter is 2d (user 2026-11-30: c and d swapped, global before specific). IBDverse ileum, pooled fibroblasts, the three states together (2,538
 cells, 56 donors; donors are disjoint across states and correlations are pooled
 within donor x subtype). Noise-corrected correlation between two genes across
 cells (memento, the landscape's estimator; raw register, not the matched-gene
@@ -358,7 +357,7 @@ percentile for every active non-TF program (activity SD ≥ 0.2), IFN programs
 violet; their median rank among 113–114 programs is 6.5, 6.5 and 3 (by ρ: 22,
 11, 24; best 4–6).
 
-### 2d (current, 2026-11-30) — `scripts/fig2d_coupling_donors.py` -> `panels/fig2d_coupling.{svg,png}`; values `scripts/donor_ifn_coupling.py` -> `tables/2d_donor_ifn{,_mean}.csv`
+### 2c (current, 2026-11-30; was 2d) — `scripts/fig2c_coupling_donors.py` -> `panels/fig2c_coupling.{svg,png}`; values `scripts/donor_ifn_coupling.py` -> `tables/2d_donor_ifn{,_mean}.csv`
 
 **Title (draft).** In gut epithelium, ANTXR2's interferon coupling rises with
 inflammation in proliferating-stem, progenitor and villus enterocytes.

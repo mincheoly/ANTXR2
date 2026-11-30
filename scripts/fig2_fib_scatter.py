@@ -23,7 +23,7 @@ ranking is fig2_modules.py.
 
     python scripts/fig2_fib_scatter.py
     -> /data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png} (both comparisons)
-       /data/antxr2/fig2/panels/fig2_fib_scatter_{gca,skin}.{svg,png} (one each, non-TF; gca = Figure 2c)
+       /data/antxr2/fig2/panels/fig2_fib_scatter_{gca,skin}.{svg,png} (one each, non-TF; gca = Figure 2d)
        /data/antxr2/fig2/tables/2_fib_scatter.csv
 """
 from pathlib import Path
@@ -146,10 +146,10 @@ def main():
             rows.append(dict(version=version, **draw(ax, run, pop, name, x_all, rel_x, keep_tf)))
         legend(axs[0])
         save(fig, f"fig2_fib_scatter_{version}")
-    # single panels (user 2026-11-30): GCA is Figure 2c, skin goes to Extended Data
+    # single panels (user 2026-11-30): GCA is Figure 2d, skin goes to Extended Data
     for tag, (run, pop, name) in zip(("gca", "skin"), PAIRS):
-        fig, ax = plt.subplots(figsize=(3.5, 3.55))
-        fig.subplots_adjust(left=0.18, right=0.98, bottom=0.16, top=0.97)
+        fig, ax = plt.subplots(figsize=(3.5, 3.2))
+        fig.subplots_adjust(left=0.18, right=0.98, bottom=0.17, top=0.97)
         draw(ax, run, pop, name, x_all, rel_x, False)
         legend(ax)
         save(fig, f"fig2_fib_scatter_{tag}")

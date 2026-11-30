@@ -156,7 +156,7 @@ All GCA numbers in this section are from the re-aligned reads
   Fibroblast IFN coupling is unchanged after removing cells with pan-immune
   reads or donors' top ambient-Ig quarter.
 
-**Panel 2c (was 2b): cross-dataset scatter** [have: draft redrawn 2026-11-29;
+**Panel 2d (was 2b, then 2c): cross-dataset scatter** [have: draft redrawn 2026-11-29;
 GCA comparison only in Figure 2 since 2026-11-30, skin in Extended Data].
 `scripts/fig2_fib_scatter.py` -> `fig2/panels/fig2_fib_scatter_{nontf,all}`.
 One point per program; x = IBDverse fibroblasts, y = GCA postnatal
@@ -482,7 +482,8 @@ weights (1 = same direction, 0 = unrelated).
 ### Figure 2 layout (proposal)
 
 Superseded by D11 (four figures; Figure 2 as of 2026-11-30 = 2a diagram, 2b
-gene-gene heatmap, 2c IBDverse × GCA scatter). Kept for the panel history.
+gene-gene heatmap, 2c gut epithelial coupling per donor, 2d IBDverse × GCA
+scatter, 2e airway HTEC; D12). Kept for the panel history.
 
 | Panel | Content | Status |
 |---|---|---|
@@ -785,10 +786,11 @@ Decided 2026-11-29:
   trial's epithelium figure was weak: it mixed level and coupling, and the
   level rise is not shown to be interferon-driven. Split by readout, which is
   the 11-29 rule (coupling in Figure 2, means in the stimulation figure):
-  - Figure 2, what ANTXR2 co-varies with (7.0 × 8.1 in): 2a screen diagram,
+  - Figure 2, what ANTXR2 co-varies with (7.0 × 8.8 in): 2a screen diagram,
     2b gene-gene heatmap (10 IFN-α / 7 collagen / 10 coagulation genes),
-    2c IBDverse × GCA scatter, 2d gut epithelial IFN coupling per donor by
-    state, 2e airway HTEC coupling by stimulus. Message: interferon coupling
+    2c gut epithelial IFN coupling per donor by state, 2d IBDverse × GCA
+    scatter, 2e airway HTEC coupling by stimulus (c and d swapped, user
+    2026-11-30: global before specific). Message: interferon coupling
     is present in fibroblasts in every state and appears in epithelium when
     interferon is present.
   - Figure 3, stimulation (means), opening in vivo: ANTXR2 per donor by state
@@ -950,6 +952,11 @@ Decided 2026-11-29:
 - 2026-11-30, Figure 2 order (user): the heatmap becomes 2b (10 IFN-α / 7
   collagen / 10 coagulation genes; collagens stop at 7 because the 8th-10th
   are sparse and dilute the block), the IBDverse × GCA scatter becomes 2c.
+- 2026-11-30, 2c and 2d swapped (user: "fits the global before specific
+  narrative better"): per-donor epithelial coupling is 2c (beside the
+  heatmap), the IBDverse × GCA scatter is 2d (beside HTEC). Rows 3.5 + 3.5 in;
+  Figure 2 is 7.0 × 8.8 in. Changelog entries above that say "2d" for the
+  coupling panel refer to it before the swap.
 
 ## 9. Suggested abstract shape
 

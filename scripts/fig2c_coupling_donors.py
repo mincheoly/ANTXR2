@@ -1,4 +1,4 @@
-"""Figure 2d (was 3c): in gut epithelium, ANTXR2's IFN coupling rises with
+"""Figure 2c (was 2d, 3c; user 2026-11-30: c and d swapped): in gut epithelium, ANTXR2's IFN coupling rises with
 inflammation in progenitor, proliferating-stem and villus enterocytes, not in
 LGR5hi stem or OLFM4hi progenitor cells (story 3.2, governing test D1).
 
@@ -23,8 +23,8 @@ Fibroblasts are not drawn: 7-10 donors per state clear 30 cells (about 45 cells
 each) and their per-donor values are noise (healthy estimates above 1). Their
 pooled excess is +0.21 to +0.31 in every state (caption).
 
-    PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2d_coupling_donors.py
-    -> /data/antxr2/fig2/panels/fig2d_coupling.{svg,png}
+    python scripts/fig2c_coupling_donors.py
+    -> /data/antxr2/fig2/panels/fig2c_coupling.{svg,png}
 """
 import warnings
 from pathlib import Path
@@ -104,10 +104,10 @@ def main():
     print(tst[["trend", "se_trend", "q_trend", "d_IH", "q_IH", "q_UH"]].round(4).to_string())
     print(m.groupby(["population", "state"]).agg(donors=("donor", "size"), median=("excess", "median")).round(3)
           .to_string())
-    fig = plt.figure(figsize=(4.3, 2.5))
-    ax = fig.add_axes([0.25, 0.17, 0.73, 0.62])
+    fig = plt.figure(figsize=(3.5, 3.55))
+    ax = fig.add_axes([0.2, 0.12, 0.78, 0.76])
     draw(ax, m, tst)
-    png = FIG / "panels/fig2d_coupling.png"
+    png = FIG / "panels/fig2c_coupling.png"
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)
     print(f"wrote {png}")

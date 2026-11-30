@@ -49,8 +49,8 @@ def main():
                                                                                  index=False)
     print(ifn.pivot_table(index="unit", columns="stim", values="excess_q").round(3).to_string())
 
-    fig, ax = plt.subplots(figsize=(2.7, 2.5))
-    fig.subplots_adjust(left=0.2, right=0.98, bottom=0.12, top=0.8)
+    fig, ax = plt.subplots(figsize=(3.5, 3.2))
+    fig.subplots_adjust(left=0.17, right=0.98, bottom=0.1, top=0.84)
     draw_box(ax, c)
     png = FIG / "panels/fig2e_htec.png"
     fig.savefig(png.with_suffix(".svg"))
