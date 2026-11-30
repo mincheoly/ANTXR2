@@ -328,7 +328,7 @@ rest of their own program in these cells (item-rest ρ), above the expression
 floor, in none of the other three programs, one per paralog family; ANTXR2 plays
 no part in the pick. Diagonal blank; colour clipped at ±0.4.
 Medians, ANTXR2 × block: IFN-α +0.14, collagens +0.01, IL-6/JAK/STAT3 +0.21,
-cholesterol −0.07. Within blocks: +0.40, +0.36, +0.26, +0.20.
+cholesterol −0.07. Within blocks: +0.38, +0.36, +0.26, +0.20.
 The second positive was chosen with ANTXR2's gene-level row in view: hallmark
 complement (90th–98th, in 2b's corner) reads weakly one gene at a time (+0.05),
 so IL-6/JAK/STAT3 was used (coagulation +0.12, LTA +0.15, TNF-α/NF-κB +0.01;
