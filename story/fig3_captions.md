@@ -1,7 +1,11 @@
 # Figure 3 captions (stimulation; three-figure plan, D12)
 
-Panel titles live here, not in the panels. Figure 3 is means only. It opens in
-vivo, then the stimulation panels of `story/STORY.md` §4 (to be drawn).
+Panel titles live here, not in the panels. Figure 3 is means only: what raises
+ANTXR2's level. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 7.5 in): a level
+by state | b same patient (in vivo); c weak | d type I; e cell-type-dependent | f
+human-only (`scripts/fig3_stim.py`; every plotted value in
+`/data/antxr2/fig2/tables/3_stim.csv`). Box + strip, one point per donor (or
+donor × time); "k/n" above a box = units with ANTXR2 up.
 
 ## In vivo opening — `scripts/fig3_means.py`
 
@@ -33,3 +37,63 @@ each side). ANTXR2 up in 12 of 15 (mean +0.55, Wilcoxon p = 0.002); ISG score
 (MX1, ISG15, IFIT1, IFIT3, IFI6, IFI44L, STAT1, IRF7) up in 14 of 15. Across
 patient × population the size of the ANTXR2 rise does not track the ISG rise
 (Spearman 0.17), so the panel shows co-occurrence, not dependence.
+
+## Stimulation — `scripts/fig3_stim.py`
+
+### c — Weak — `panels/fig3_weak.{svg,png}`
+
+**Title (draft).** Interferon-β raises ANTXR2 in every donor, an order of
+magnitude less than MX1.
+
+**Caption notes.** log2 fold change, IFN-β vs control in the same donor; ANTXR2
+violet, MX1 grey. Dermal fibroblasts: Hagai 2018 bulk RNA-seq, IFN-β 8 h, 6 donor
+pairs (pairs by expression similarity, median-of-ratios normalisation;
+`program_ifn_type_split.py bulk`), ANTXR2 +0.53 (+0.39 to +0.66) vs MX1 +8.9.
+CD14+ monocytes: Kang 2018 PBMC, IFN-β 6 h, 8 donors, pooled CP10k per donor;
+ANTXR2 +0.71 median, 8 of 8 (Wilcoxon p = 0.008) vs MX1 +5.8. Airway ciliated
+cells: Bejjani 2026, IFN-β 1 nM 6 h, 4 donors; ANTXR2 +1.1 median (2 h: +0.31,
+4 of 4) vs MX1 +4.3. Shaw 2017 (fibroblasts, one value): ANTXR2 +1.13 vs MX1
++9.89. Exon-only counts throughout (story §4: within-experiment ratios).
+
+### d — Type I — `panels/fig3_typeI.{svg,png}`
+
+**Title (draft).** Type I interferon raises ANTXR2; IFN-γ does not.
+
+**Caption notes.** ANTXR2 log2 ratio to control. Airway ciliated cells (HTEC,
+GSE274751): 2 donors × 5 time points (3, 6, 9, 24, 48 h), each against its
+donor's untreated sample; the 10 points per stimulus are not independent
+(2 donors), so no test is drawn. Medians: IFN-α +0.63 (10 of 10 up), IFN-β +0.49
+(10 of 10), IFN-γ +0.05 (6 of 10), IFN-λ +0.05 (7 of 10). The IFN-γ arm was
+active (all cells: IRF1 +4.1, GBP1 +3.4, CXCL10 +4.0 log2; IFN-λ milder, MX1
++2.3). ANTXR2 UMIs per sample 21–103. Skin keratinocytes (GSE36287, arrays,
+probe 225524_at, 3 donors): IFN-α +0.27 median (2 of 3; a mild arm, MX1 ×2.9),
+IFN-γ −0.21 (0 of 3; second probe −0.40 to −0.93). Not drawn: mouse colon
+organoids + IFN-γ (no rise) and ileal organoids + astrovirus (mostly type III;
+no bulk rise).
+
+### e — Cell-type-dependent — `panels/fig3_celltype.{svg,png}`
+
+**Title (draft).** The rise depends on the cell type, even within one stimulated
+sample.
+
+**Caption notes.** ANTXR2 log2 fold change, IFN-β 6 h vs control, same donor.
+Blood (Kang 2018 PBMC): donors with ANTXR2 counts on both sides; CD14+ monocytes
+8 of 8 up (1.57×, Wilcoxon p = 0.008), dendritic cells 5 of 5 (2.0×, t p =
+0.036), FCGR3A+ monocytes 4 of 7 (0.92×), B 1 of 5, CD4 T 2 of 8 (0.78×, p =
+0.055), CD8 T 1 of 5. Every cell type mounts a similar ISG response (MX1 +4.9 to
++5.9 log2), so the split is not stimulus strength. Airway (Bejjani 2026, 4
+donors, 6 h): ciliated 4 of 4 (+1.1), secretory 2 of 4 (0.0). Not drawn: airway
+basal cells (up in Bejjani, down in HTEC; not cited either way), suprabasal (8
+UMIs per control sample), deuterosomal and ionocytes (rare).
+
+### f — Human-only in fibroblasts — `panels/fig3_species.{svg,png}`
+
+**Title (draft).** In fibroblasts the induction is human-only.
+
+**Caption notes.** Left: Hagai 2018 dermal fibroblasts, IFN-β 8 h bulk, per donor
+pair: human +0.53 (6 of 6), rhesus −0.10 (0 of 6), mouse −0.25 (0 of 3), rat
++0.13 (2 of 3); every species mounts the ISG response (ISG score +7.2 to +8.2).
+Right: Shaw 2017, fibroblasts, type I IFN, one value per species (filled = FDR
+< 0.05): human +1.13 (FDR 5e-18), the only species up; cow −0.50 (FDR 0.034);
+others within ±0.33, n.s. ANTXR2 is expressed in all 10. The protein is conserved
+(dN/dS 0.18–0.26, 86–91% identity): conserved sequence, unconserved regulation.

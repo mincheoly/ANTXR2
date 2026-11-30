@@ -793,9 +793,11 @@ Decided 2026-11-29:
     HTEC coupling by stimulus. Message: interferon coupling
     is present in fibroblasts in every state and appears in epithelium when
     interferon is present.
-  - Figure 3, stimulation (means), opening in vivo: ANTXR2 per donor by state
-    (`fig3_mean_by_state`) and same-patient inflamed vs uninflamed
-    (`fig3_paired`), then the §4 panels.
+  - Figure 3, what raises ANTXR2's level (means; 7.0 × 7.5 in): 3a per donor
+    by state, 3b same patient (in vivo); 3c weak (ANTXR2 vs MX1, same donors),
+    3d type I (HTEC by stimulus; keratinocytes), 3e cell-type-dependent (Kang;
+    airway ciliated vs secretory), 3f human-only (Hagai per donor; Shaw per
+    species). `fig3_means.py`, `fig3_stim.py`; captions `story/fig3_captions.md`.
   - Extended Data: type I vs IFN-γ association (`figED_typeI`), fibroblast IFN
     in every state (`fig2c_fib_ifn`), skin scatter, matched-gene count.
   - Every panel that shows a change is box + strip, one point per donor or
@@ -923,6 +925,12 @@ Decided 2026-11-29:
   (+0.12). No second negative separates from collagens: every program where
   ANTXR2 sits low co-varies with the collagen genes (+0.09 to +0.28), one
   matrix axis in these fibroblasts.
+- 2026-11-30, Figure 3 drafted (D12 layout): the §4 panels drawn as box +
+  strip (`fig3_stim.py`). Old 3a (weak) and 3b (scale) are one panel, 3c:
+  ANTXR2 and MX1 log2 fold change in the same donors of three experiments
+  (fibroblasts +0.53 vs +8.9; CD14+ monocytes +0.71 vs +5.8; airway ciliated
+  +1.1 vs +4.3). HTEC timepoints are not independent (2 donors), so 3d draws
+  no test.
 - 2026-11-30, three main figures (D12): the epithelium figure is split by
   readout. Coupling (per-donor box + strip, 2d; HTEC box + strip, 2e) joins
   Figure 2; the level panels (box + strip) open the stimulation figure, now

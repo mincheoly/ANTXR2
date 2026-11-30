@@ -78,6 +78,7 @@ section "Running it".
 | `fig2d_coupling_donors.py` | Figure 2d: gut epithelial IFN coupling per donor by state, box + strip, trend-test brackets |
 | `fig2f_htec.py` | Figure 2e: airway HTEC ciliated cells, ANTXR2 percentile by stimulus, box + strip |
 | `fig3_means.py` | Figure 3 in vivo opening: ANTXR2 per donor by state; same-patient inflamed vs uninflamed (box + strip) |
+| `fig3_stim.py` | Figure 3c-f: weak (ANTXR2 vs MX1), type I (HTEC, keratinocytes), cell-type-dependent (Kang, Bejjani), human-only (Hagai, Shaw); box + strip -> `fig2/tables/3_stim.csv` |
 | `fig2d_epi_mean.py`, `fig2e_inflammation.py` | superseded forest-plot drafts; still write `figED_typeI` and `2e_ifn_coupling_IH.csv` |
 | `fig_assemble.py` | stacks panels with letters into `fig2` (and `fig3` when drawn) (SVG master, PNG preview) |
 | `mean_by_state.py` | 2d: ANTXR2 mean by state in IBDverse ileal epithelium, donor-level tests -> `fig2/tables/2d_mean_by_state.csv` |
