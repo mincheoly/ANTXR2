@@ -1,4 +1,7 @@
-"""Figure 2d: in gut epithelium, ANTXR2's level rises with inflammation and tracks
+"""Superseded draft (forest-plot versions; user 2026-11-30: change panels are box + strip,
+fig3_means.py). Still writes the Extended Data type I vs gamma panel (figED_typeI).
+
+Was Figure 2d: in gut epithelium, ANTXR2's level rises with inflammation and tracks
 type I interferon across samples (story 3.2, first two rows of the table).
 
   left   ANTXR2 mean, CD uninflamed and CD inflamed vs healthy, per ileal
@@ -114,9 +117,9 @@ def main():
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)
     print(f"wrote {png}")
-    # single panels for the Figure 3 layout (fig_assemble.py): level row and interferon row
-    for name, w, box, fn, arg in (("fig3_mean_by_state", 3.9, [0.36, 0.2, 0.6, 0.64], draw_mean, t),
-                                  ("fig3_typeI", 3.1, [0.43, 0.2, 0.53, 0.64], draw_typeI, fits)):
+    # single panel: type I vs gamma goes to Extended Data (user 2026-11-30); the level panel is
+    # redrawn as box + strip in fig3_means.py (fig3_mean_by_state), so it is not written here
+    for name, w, box, fn, arg in (("figED_typeI", 3.1, [0.43, 0.2, 0.53, 0.64], draw_typeI, fits),):
         f1 = plt.figure(figsize=(w, 2.3))
         fn(f1.add_axes(box), arg)
         out = FIG / f"panels/{name}.png"

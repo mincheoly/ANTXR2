@@ -394,6 +394,26 @@ def spread(y, gap, lo, hi):
     return y
 
 
+def box(ax, x, v, col, width=0.5, lw=0.8, wash=0.1, whis=1.5, zorder=3):
+    """Box for box + strip panels (user 2026-11-30; dataviz skill): hairline outline in
+    the series colour, a ~10% wash, a heavier median, whiskers, no outlier marks
+    (the strip draws every point)."""
+    bp = ax.boxplot([v], positions=[x], widths=width, whis=whis, showfliers=False, patch_artist=True,
+                    medianprops=dict(color=col, lw=lw * 1.8, solid_capstyle="butt"),
+                    boxprops=dict(edgecolor=col, lw=lw), whiskerprops=dict(color=col, lw=lw),
+                    capprops=dict(color=col, lw=lw), zorder=zorder, manage_ticks=False)
+    for b in bp["boxes"]:
+        b.set_facecolor(matplotlib.colors.to_rgba(col, wash))
+    return bp
+
+
+def strip(ax, x, v, col, half=0.15, s=5, alpha=0.8, rng=None, zorder=4):
+    """Jittered points with a surface ring, centred on x."""
+    rng = rng if rng is not None else np.random.default_rng(0)
+    ax.scatter(x + rng.uniform(-half, half, len(v)), v, s=s, color=col, edgecolor=SURF, lw=0.3, alpha=alpha,
+               zorder=zorder)
+
+
 def draw(M, Z, letter, stem, table, metric="pct"):
     """Draw M's columns with rows in Z's leaf order and Z's k-cluster brackets.
     The supplement passes its own columns with the main panel's Z; --metric

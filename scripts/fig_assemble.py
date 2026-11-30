@@ -1,11 +1,13 @@
 """Stack panel files into a figure, with panel letters (Figures 2-4; Figure 1 keeps
 fig1_assemble.py, whose panels draw their own letters).
 
-Four-figure layout (user 2026-11-29, "for now"):
-  fig2  fibroblasts:  a screen + UMAP, b gene-gene heatmap | c IBDverse x GCA scatter
-        (user 2026-11-30: the state panel and the skin scatter go to Extended Data)
-  fig3  epithelium:   a mean by state, b same patient | c coupling change, d type I vs gamma | e airway HTEC
-  fig4  stimulation:  added when its rows are drawn
+Three-figure plan (user 2026-11-30; the four-figure trial's epithelium figure is split):
+  fig2  what ANTXR2 co-varies with: a screen + UMAP, b gene-gene heatmap | c IBDverse x GCA
+        scatter, d gut epithelial IFN coupling per donor by state | e airway HTEC by stimulus
+  fig3  stimulation (means): opens with fig3_mean_by_state | fig3_paired (in vivo, inflamed
+        gut epithelium); added when its stimulation rows are drawn
+  Extended Data: fibroblast IFN in every state (fig2c_fib_ifn), skin scatter, type I vs gamma
+        (fig3_typeI), matched-gene count sensitivity
 
 Same method as fig1_assemble.py: the SVG master nests each panel's SVG at a y
 offset with ids prefixed (text stays editable) and adds the letters as SVG text;
@@ -22,11 +24,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 FIGS = {   # rows of panels; a row may hold several panels side by side (widths sum to 7.0 in)
     "fig2": (Path("/data/antxr2/fig2/panels"),
-             [[("a", "fig2a_screen")], [("b", "fig2b_heatmap"), ("c", "fig2_fib_scatter_gca")]]),
-    "fig3": (Path("/data/antxr2/fig2/panels"),
-             [[("a", "fig3_mean_by_state"), ("b", "fig3_paired")],
-              [("c", "fig3_coupling_change"), ("d", "fig3_typeI")],
-              [("e", "fig3_htec")]]),
+             [[("a", "fig2a_screen")], [("b", "fig2b_heatmap"), ("c", "fig2_fib_scatter_gca")],
+              [("d", "fig2d_coupling"), ("e", "fig2e_htec")]]),
 }
 SURF = (252, 252, 251)
 LETTER_PT = 10

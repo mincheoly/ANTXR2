@@ -358,6 +358,45 @@ percentile for every active non-TF program (activity SD ≥ 0.2), IFN programs
 violet; their median rank among 113–114 programs is 6.5, 6.5 and 3 (by ρ: 22,
 11, 24; best 4–6).
 
+### 2d (current, 2026-11-30) — `scripts/fig2d_coupling_donors.py` -> `panels/fig2d_coupling.{svg,png}`; values `scripts/donor_ifn_coupling.py` -> `tables/2d_donor_ifn{,_mean}.csv`
+
+**Title (draft).** In gut epithelium, ANTXR2's interferon coupling rises with
+inflammation in proliferating-stem, progenitor and villus enterocytes.
+
+**Caption notes.** IBDverse ileum. One point per donor (≥ 30 cells in the
+population): ANTXR2's noise-corrected ρ with each active non-TF IFN program
+minus the mean of its 200 matched genes' ρ (each estimated within that donor,
+cells pooled within subtype), averaged over the programs (4-5). Box + strip;
+states healthy / CD uninflamed / CD inflamed on a one-hue grey ramp. Donors per
+state: LGR5hi 46 / 23 / 15, stem MKI67 32 / 18 / 12, prog crypt OLFM4hi 93 / 31
+/ 23, prog/prec OLFM4lo 169 / 42 / 40, top villus 145 / 42 / 33. Medians
+healthy → inflamed: prog/prec OLFM4lo +0.05 → +0.14, stem MKI67 −0.01 → +0.15,
+top villus +0.04 → +0.14; LGR5hi −0.03 → −0.06; prog crypt OLFM4hi +0.04 →
++0.04. Printed above: IFN programs with inflamed vs healthy q < 0.10, matched-
+gene register (donor bootstrap of the pooled estimate, 2,000 draws, three-state
+run; one BH over every active non-TF program × population, 603 tests): 0 of 4,
+2 of 4, 0 of 4, 5 of 5, 4 of 5 (raw register: 0, 2, 0, 4, 3). Boxes describe
+donors; the test is on the pooled estimate. Fibroblasts are not drawn: 7–10
+donors per state have ≥ 30 cells (about 45 each), too few cells for a per-donor
+estimate; pooled, their IFN excess is +0.21 to +0.31 in every state (SE 0.10–0.15
+in inflamed tissue; no detectable change).
+
+### 2e (current, 2026-11-30) — `scripts/fig2f_htec.py` -> `panels/fig2e_htec.{svg,png}`, `tables/2f_htec.csv`
+
+**Title (draft).** In airway ciliated cells, type I and III interferon put
+ANTXR2's IFN coupling at the top of its matched genes; IFN-γ does not.
+
+**Caption notes.** GSE274751 (2 donors), HTEC ciliated cells, time points pooled
+within donor strata. ANTXR2's percentile among its 200 matched genes for every
+active non-TF program (grey) and the 5 non-TF IFN programs (violet box + points;
+filled = matched-gene excess q < 0.05, BH within condition). IFN programs:
+control 61st–84th (n.s.), IFN-α 91st–94th and IFN-β 95th–97th (all q < 0.03),
+IFN-γ 61st–86th (n.s.), IFN-λ 82nd–97th (n.s.). Their median rank among all the
+cell's programs: 33 (control), 11 (α), 11 (β), 38 (γ), 7 (λ) of 111–114.
+Exon-only by decision (within-HTEC comparisons against length-matched genes).
+
+### Superseded drafts (four-figure trial; forest plots)
+
 ### 2d — `scripts/fig2d_epi_mean.py` -> `panels/fig2d_epi_mean.{svg,png}`
 
 **Title (draft).** In gut epithelium ANTXR2's level rises with inflammation and
@@ -400,6 +439,14 @@ IFN-λ (λ sits high, 82nd–97th, but n.s.). Median rank of the IFN programs: 3
 (control), 11 (α), 11 (β), 38 (γ), 7 (λ) of 111–114. Exon-only by decision
 (within-HTEC comparisons against length-matched genes).
 
+
+## Extended Data: type I vs IFN-γ association — `scripts/fig2d_epi_mean.py` -> `panels/figED_typeI.{svg,png}`
+
+Was 3d (user 2026-11-30: Extended Data). Across samples (donor × state), log2
+ANTXR2 regressed on a type I-biased and an IFN-γ-biased gene-set score together,
+state as covariate, donor-clustered SE; coefficient per SD of score, 95% CI. The
+two scores correlate 0.6–0.9 across samples: a type I-leaning association, not a
+separation. Type I specificity is shown by stimulation (Figure 3).
 
 ## Extended Data: number of matched genes — `scripts/anchor_sensitivity.py` -> `panels/figED_anchor_sensitivity.{svg,png}`
 

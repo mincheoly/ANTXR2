@@ -1,4 +1,7 @@
-"""Figure 2e: with inflammation, ANTXR2's interferon coupling rises in progenitor,
+"""Superseded draft (forest-plot versions; user 2026-11-30: box + strip in
+fig2d_coupling_donors.py and fig3_means.py). Still writes 2e_ifn_coupling_IH.csv.
+
+Was Figure 2e: with inflammation, ANTXR2's interferon coupling rises in progenitor,
 proliferating-stem and villus enterocytes, and its level rises within the same
 patient (story 3.2: governing coupling test, D1; and A1b).
 
@@ -135,9 +138,9 @@ def main():
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)
     print(f"wrote {png}\n{stat}")
-    # single panels for the Figure 3 layout (fig_assemble.py)
-    for name, w, box, fn, arg in (("fig3_coupling_change", 3.9, [0.36, 0.19, 0.6, 0.6], draw_change, a),
-                                  ("fig3_paired", 3.1, [0.45, 0.19, 0.52, 0.6], draw_pairs, p)):
+    # the single panels are superseded by box + strip versions (user 2026-11-30):
+    # fig2d_coupling_donors.py (Figure 2d) and fig3_means.py (fig3_paired)
+    for name, w, box, fn, arg in ():
         f1 = plt.figure(figsize=(w, 2.5))
         fn(f1.add_axes(box), arg)
         out = FIG / f"panels/{name}.png"

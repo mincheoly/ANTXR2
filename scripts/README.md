@@ -74,8 +74,12 @@ section "Running it".
 | `fig2b_heatmap.py` | Figure 2b (illustration): gene-gene noise-corrected ρ, 10 IFN-α response / 7 collagen / 10 coagulation genes (default; `--set four` adds cholesterol, `--n` changes counts), item-rest pick, ANTXR2's row as a strip above; IBDverse fibroblasts, three states pooled |
 | `fig2b_heatmap_search.py` | which programs give separate heatmap blocks: between-block medians for every candidate set, program genes only |
 | `fig2c_fib_ifn.py` | fibroblast IFN coupling in every IBDverse state, ρ vs matched genes and rank among programs (Extended Data since 2026-11-30) |
-| `fig2d_epi_mean.py`, `fig2e_inflammation.py`, `fig2f_htec.py` | epithelial panels; their single-panel outputs `fig3_*` make Figure 3 |
-| `fig_assemble.py` | stacks panels with letters into `fig2` / `fig3` (SVG master, PNG preview) |
+| `donor_ifn_coupling.py` | per-donor IFN coupling (ρ and matched-gene excess, each donor its own memento condition), for display -> `fig2/tables/2d_donor_ifn{,_mean}.csv` |
+| `fig2d_coupling_donors.py` | Figure 2d: gut epithelial IFN coupling per donor by state, box + strip, test counts printed |
+| `fig2f_htec.py` | Figure 2e: airway HTEC ciliated cells, ANTXR2 percentile by stimulus, box + strip |
+| `fig3_means.py` | Figure 3 in vivo opening: ANTXR2 per donor by state; same-patient inflamed vs uninflamed (box + strip) |
+| `fig2d_epi_mean.py`, `fig2e_inflammation.py` | superseded forest-plot drafts; still write `figED_typeI` and `2e_ifn_coupling_IH.csv` |
+| `fig_assemble.py` | stacks panels with letters into `fig2` (and `fig3` when drawn) (SVG master, PNG preview) |
 | `mean_by_state.py` | 2d: ANTXR2 mean by state in IBDverse ileal epithelium, donor-level tests -> `fig2/tables/2d_mean_by_state.csv` |
 | `a1b_paired.py` | A1b: ANTXR2 and ISG mean, inflamed vs neighbouring uninflamed biopsy within patient (GCA Martin re-aligned, Kong, Parikh) -> `/data/antxr2/a1b/` |
 

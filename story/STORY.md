@@ -509,6 +509,18 @@ Scripts: `program_htec_ifn.py`, `program_ifn_type_split.py`,
 **Figure 3 is means only (user, 2026-11-29).** Every panel reports ANTXR2's
 mean expression under stimulus; within-cell coupling stays in Figure 2.
 
+**In vivo opening (D12, 2026-11-30).** Figure 3 starts with the level in
+inflamed gut epithelium, moved from the four-figure trial's epithelium figure:
+ANTXR2 per donor by state in IBDverse ileum (inflamed / healthy 1.2-1.6× in 5 of
+7 populations, q < 0.05) and same patient, inflamed vs uninflamed biopsy (up in
+12 of 15). Two caveats go with it: the size of a patient's ANTXR2 rise does not
+track the size of the ISG rise (Spearman 0.17), so the in vivo rise is not
+shown to be interferon-driven; and no type I stimulation of human gut
+epithelium exists in the data (mouse colon organoids got IFN-γ, ileal
+organoids astrovirus, mostly type III; neither raised ANTXR2). State it as
+"higher where interferon is high", then let the stimulation panels say what
+interferon does.
+
 **Counting mode (audit, 2026-11-29): Figure 3 stays on exon-only counts.**
 Every stimulation dataset is exon-only: Cell Ranger < 7 for Kang, HTEC,
 Bejjani and the organoids, transcript quantification for Hagai and Shaw, and
@@ -769,7 +781,25 @@ Decided 2026-11-29:
 - **D8. Great-ape r9 site:** out unless great-ape data exist and support it.
 - **D9. Public data only for submission.** No wet-lab experiments; the
   Interferome lookup is dropped. Mechanism stays a candidate in the text.
-- **D11. Four figures, on trial (user, 2026-11-29: "try the 4 Figure idea for
+- **D12. Three main figures (user, 2026-11-30; replaces D11).** The four-figure
+  trial's epithelium figure was weak: it mixed level and coupling, and the
+  level rise is not shown to be interferon-driven. Split by readout, which is
+  the 11-29 rule (coupling in Figure 2, means in the stimulation figure):
+  - Figure 2, what ANTXR2 co-varies with (7.0 × 8.1 in): 2a screen diagram,
+    2b gene-gene heatmap (10 IFN-α / 7 collagen / 10 coagulation genes),
+    2c IBDverse × GCA scatter, 2d gut epithelial IFN coupling per donor by
+    state, 2e airway HTEC coupling by stimulus. Message: interferon coupling
+    is present in fibroblasts in every state and appears in epithelium when
+    interferon is present.
+  - Figure 3, stimulation (means), opening in vivo: ANTXR2 per donor by state
+    (`fig3_mean_by_state`) and same-patient inflamed vs uninflamed
+    (`fig3_paired`), then the §4 panels.
+  - Extended Data: type I vs IFN-γ association (`figED_typeI`), fibroblast IFN
+    in every state (`fig2c_fib_ifn`), skin scatter, matched-gene count.
+  - Every panel that shows a change is box + strip, one point per donor or
+    patient (user 2026-11-30; dataviz skill; state ramp validated as an
+    ordinal palette).
+- **D11 (superseded by D12). Four figures, on trial (user, 2026-11-29: "try the 4 Figure idea for
   now").** Figure 2 = fibroblasts (2a screen + UMAP; 2b gene-gene heatmap,
   illustrative: ANTXR2's row above 10 IFN-α response, 7 collagen and 10
   coagulation genes; 2c IBDverse × GCA scatter. User 2026-11-30: the state
@@ -891,6 +921,17 @@ Decided 2026-11-29:
   (+0.12). No second negative separates from collagens: every program where
   ANTXR2 sits low co-varies with the collagen genes (+0.09 to +0.28), one
   matrix axis in these fibroblasts.
+- 2026-11-30, three main figures (D12): the epithelium figure is split by
+  readout. Coupling (per-donor box + strip, 2d; HTEC box + strip, 2e) joins
+  Figure 2; the level panels (box + strip) open the stimulation figure, now
+  Figure 3; type I vs γ to Extended Data. Per-donor coupling
+  (`donor_ifn_coupling.py`) reproduces the test's pattern: median excess
+  healthy → uninflamed → inflamed, prog/prec OLFM4lo +0.05 / +0.07 / +0.14,
+  stem MKI67 −0.01 / +0.07 / +0.15, top villus +0.04 / +0.12 / +0.14;
+  LGR5hi −0.03 / −0.03 / −0.06. Fibroblasts cannot be shown per donor (7-10
+  donors with ≥ 30 cells, about 45 cells each, healthy estimates above 1);
+  their pooled excess is +0.21 to +0.31 in every state, but the inflamed SE is
+  0.10-0.15, so say "no detectable change", not "constant".
 - 2026-11-30, Figure 2 order (user): the heatmap becomes 2b (10 IFN-α / 7
   collagen / 10 coagulation genes; collagens stop at 7 because the 8th-10th
   are sparse and dilute the block), the IBDverse × GCA scatter becomes 2c.
