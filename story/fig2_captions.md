@@ -383,8 +383,9 @@ in inflamed tissue; no detectable change).
 
 ### 2e (current, 2026-11-30) — `scripts/fig2f_htec.py` -> `panels/fig2e_htec.{svg,png}`, `tables/2f_htec.csv`
 
-**Title (draft).** In airway ciliated cells, type I and III interferon put
-ANTXR2's IFN coupling at the top of its matched genes; IFN-γ does not.
+**Title (draft).** In airway ciliated cells, type I interferon puts ANTXR2's
+IFN coupling at the top of its matched genes; IFN-γ does not (IFN-λ sits high
+but is not significant).
 
 **Caption notes.** GSE274751 (2 donors), HTEC ciliated cells, time points pooled
 within donor strata. ANTXR2's percentile among its 200 matched genes for every
