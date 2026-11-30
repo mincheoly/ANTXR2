@@ -339,6 +339,11 @@ collagens (EMT +0.28, TGF-β +0.28, ECM regulators +0.24, myogenesis +0.23, UPR
 matrix axis in these cells. Gene-level ρ is smaller than ρ with a program score
 (0.20–0.45 for IFN), because a score averages out each gene's counting noise.
 Healthy donors alone (867 cells) are too noisy at gene level.
+Ten genes per program tried (user 2026-11-30; `--n 10`, `--n 10,7,10`): IFN-α
+and coagulation stay tight (+0.32, +0.28), but collagens run out after one gene
+per type: COL7A1, COL14A1, COL23A1 are sparse or go with coagulation, and the
+collagen block drops to +0.14. With collagens at 7 it stays +0.36; ANTXR2 ×
+IFN-α is +0.11 with 10 genes (CXCL10, PSMB9, WARS1 added).
 
 ### Extended Data (was 2c) — `scripts/fig2c_fib_ifn.py` -> `panels/fig2c_fib_ifn.{svg,png}`, `tables/2c_fib_ifn.csv`
 

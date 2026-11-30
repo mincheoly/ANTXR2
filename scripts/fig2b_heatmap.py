@@ -114,7 +114,7 @@ def pick(cands, ir):
     for unit, lab in BLOCKS:
         k = 0
         for g in ir.reindex(cands[unit]).sort_values(ascending=False).index:
-            if k == N_PER:
+            if k == (N_PER[unit] if isinstance(N_PER, dict) else N_PER):
                 break
             if family(g) in seen:
                 continue
@@ -236,12 +236,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="pooled", choices=list(CELLS))
     ap.add_argument("--set", default="four", choices=list(SETS))
+    ap.add_argument("--n", default=None, help="genes per program, one number or one per program (10,7,10)")
     ap.add_argument("--recompute", action="store_true")
     args = ap.parse_args()
     BLOCKS, N_PER = SETS[args.set]
     tag = args.state + ("" if args.set == "four" else f"_{args.set}")
+    if args.n:
+        ns = [int(x) for x in args.n.split(",")]
+        N_PER = ns[0] if len(ns) == 1 else {u: k for (u, _), k in zip(BLOCKS, ns)}
+        tag += "_n" + "-".join(map(str, ns))
     path = FIG / f"tables/2b_heatmap_{tag}.json"
-    fresh = path.exists() and json.loads(path.read_text()).get("programs") == [u for u, _ in BLOCKS]
+    fresh = (path.exists() and json.loads(path.read_text()).get("programs") == [u for u, _ in BLOCKS]
+             and len(json.loads(path.read_text())["genes"])
+             == 1 + (sum(N_PER.values()) if isinstance(N_PER, dict) else N_PER * len(BLOCKS)))
     m, meta = compute(args.state, tag) if args.recompute or not fresh else load(tag)
     print(f"{tag}: {meta['n_cells']} cells, {meta['n_donors']} donors; max asymmetry {meta['max_asymmetry']:.4f}")
     print(summary(m, meta).round(2).to_string(index=False))
