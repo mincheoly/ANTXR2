@@ -69,9 +69,9 @@ section "Running it".
 | `fig2_state_changes.py` | uninflamed vs inflamed tests and panel; also `display_name()` and `bh()` |
 | `fig2_anova_summary.py` | power of omnibus / trend / pairwise state tests |
 | `fig2g_ifn_registers.py` | IFN coupling by state in raw and matched-gene registers |
-| `fig2_fib_scatter.py` | fibroblast cross-dataset scatter (IBDverse vs GCA re-aligned, skin), with and without TF regulons, reliability on each panel; single panels `_gca` (Figure 2b) and `_skin` (Extended Data) |
+| `fig2_fib_scatter.py` | fibroblast cross-dataset scatter (IBDverse vs GCA re-aligned, skin), with and without TF regulons, reliability on each panel; single panels `_gca` (Figure 2c) and `_skin` (Extended Data) |
 | `fig2a_screen.py` | Figure 2a: diagram of one program test drawn on a real case (recomputed and checked against the landscape) |
-| `fig2b_heatmap.py` | Figure 2c (illustration): gene-gene noise-corrected ρ, 7 genes each of IFN-α response, collagens, coagulation (`--set three`; `--set four` adds cholesterol), item-rest pick, ANTXR2's row as a strip above; IBDverse fibroblasts, three states pooled |
+| `fig2b_heatmap.py` | Figure 2b (illustration): gene-gene noise-corrected ρ, 10 IFN-α response / 7 collagen / 10 coagulation genes (default; `--set four` adds cholesterol, `--n` changes counts), item-rest pick, ANTXR2's row as a strip above; IBDverse fibroblasts, three states pooled |
 | `fig2b_heatmap_search.py` | which programs give separate heatmap blocks: between-block medians for every candidate set, program genes only |
 | `fig2c_fib_ifn.py` | fibroblast IFN coupling in every IBDverse state, ρ vs matched genes and rank among programs (Extended Data since 2026-11-30) |
 | `fig2d_epi_mean.py`, `fig2e_inflammation.py`, `fig2f_htec.py` | epithelial panels; their single-panel outputs `fig3_*` make Figure 3 |

@@ -1,4 +1,4 @@
-"""Figure 2c: the raw gene-gene correlations behind the screen (illustration).
+"""Figure 2b: the raw gene-gene correlations behind the screen (illustration).
 
 User 2026-11-30: "a square pairwise heatmap of raw correlations displaying the
 interferon coexpression", then: two positive and two negative programs,
@@ -22,7 +22,11 @@ The low side is one axis in these cells: every candidate negative co-varies
 with collagens (EMT +0.28, TGF-beta +0.28, ECM regulators +0.24, myogenesis
 +0.23, UPR +0.13); cholesterol is the most separate (+0.09) and its block the
 weakest (+0.20). Hence two sets: --set three (IFN-alpha, collagens,
-coagulation; recommended) and --set four (adds cholesterol). Earlier tries:
+coagulation; Figure 2b) and --set four (adds cholesterol). Genes per program in
+Figure 2b: 10 IFN-alpha, 7 collagens, 10 coagulation (user 2026-11-30, after
+trying 10 each: collagens run out after one gene per collagen type, the 8th-10th
+are sparse or go with coagulation and the collagen block drops from +0.36 to
++0.14). Earlier tries:
 complement and IL-6/JAK/STAT3 as the second positive both lean on the IFN genes
 (+0.11, +0.10).
 
@@ -48,9 +52,10 @@ Population: IBDverse ileum, pooled fibroblasts, --state pooled (default: the
 three states together; donors are disjoint across states and the groups stay
 within donor) or normal (healthy only; too noisy at gene level, 867 cells).
 
-    PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2b_heatmap.py [--set three|four] [--recompute] [--state normal]
-    -> /data/antxr2/fig2/panels/fig2b_heatmap{,_three}.{svg,png}
-       /data/antxr2/fig2/tables/2b_heatmap_pooled{,_three}.{csv,json} (matrix; genes, counts)
+    PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2b_heatmap.py [--set three|four] [--n 10,7,10] [--recompute] [--state normal]
+    -> /data/antxr2/fig2/panels/fig2b_heatmap.{svg,png} (default: three programs, 10 / 7 / 10 genes; Figure 2b)
+       /data/antxr2/fig2/tables/2b_heatmap_pooled.{csv,json} (matrix; genes, counts)
+       other sets / counts: suffixes _four, _n<k>
 """
 import argparse
 import json
@@ -72,9 +77,9 @@ warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
 IFN, COL = ("hallmark:INTERFERON_ALPHA_RESPONSE", "IFN-α\nresponse"), ("matrisome:NABA_COLLAGENS", "collagens")
 COAG, CHOL = ("hallmark:COAGULATION", "coagulation"), ("hallmark:CHOLESTEROL_HOMEOSTASIS", "cholesterol\nhomeostasis")
-SETS = {"four": ([IFN, COL, COAG, CHOL], 7),        # (programs in display order, genes per program)
-        "three": ([IFN, COL, COAG], 7)}
-BLOCKS, N_PER = SETS["four"]                     # set in main()
+SETS = {"three": ([IFN, COL, COAG], {IFN[0]: 10, COL[0]: 7, COAG[0]: 10}),   # Figure 2b (user 2026-11-30)
+        "four": ([IFN, COL, COAG, CHOL], 7)}      # (programs in display order, genes per program)
+BLOCKS, N_PER = SETS["three"]                    # set in main()
 CELLS = {"normal": ["fibroblast_pooled@normal"],
          "pooled": ["fibroblast_pooled@normal", "fibroblast_pooled@cd_uninflamed", "fibroblast_pooled@cd_inflamed"]}
 VMAX = 0.4
@@ -235,12 +240,12 @@ def main():
     global BLOCKS, N_PER
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="pooled", choices=list(CELLS))
-    ap.add_argument("--set", default="four", choices=list(SETS))
+    ap.add_argument("--set", default="three", choices=list(SETS))
     ap.add_argument("--n", default=None, help="genes per program, one number or one per program (10,7,10)")
     ap.add_argument("--recompute", action="store_true")
     args = ap.parse_args()
     BLOCKS, N_PER = SETS[args.set]
-    tag = args.state + ("" if args.set == "four" else f"_{args.set}")
+    tag = args.state + ("" if args.set == "three" else f"_{args.set}")
     if args.n:
         ns = [int(x) for x in args.n.split(",")]
         N_PER = ns[0] if len(ns) == 1 else {u: k for (u, _), k in zip(BLOCKS, ns)}

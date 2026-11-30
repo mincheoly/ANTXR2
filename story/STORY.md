@@ -156,7 +156,8 @@ All GCA numbers in this section are from the re-aligned reads
   Fibroblast IFN coupling is unchanged after removing cells with pan-immune
   reads or donors' top ambient-Ig quarter.
 
-**Panel 2b: cross-dataset scatter** [have: draft redrawn 2026-11-29].
+**Panel 2c (was 2b): cross-dataset scatter** [have: draft redrawn 2026-11-29;
+GCA comparison only in Figure 2 since 2026-11-30, skin in Extended Data].
 `scripts/fig2_fib_scatter.py` -> `fig2/panels/fig2_fib_scatter_{nontf,all}`.
 One point per program; x = IBDverse fibroblasts, y = GCA postnatal
 fibroblasts (left) or the dermal atlas, pooled (right); coordinate =
@@ -481,7 +482,7 @@ weights (1 = same direction, 0 = unrelated).
 ### Figure 2 layout (proposal)
 
 Superseded by D11 (four figures; Figure 2 as of 2026-11-30 = 2a diagram, 2b
-IBDverse × GCA scatter, 2c gene-gene heatmap). Kept for the panel history.
+gene-gene heatmap, 2c IBDverse × GCA scatter). Kept for the panel history.
 
 | Panel | Content | Status |
 |---|---|---|
@@ -769,11 +770,11 @@ Decided 2026-11-29:
 - **D9. Public data only for submission.** No wet-lab experiments; the
   Interferome lookup is dropped. Mechanism stays a candidate in the text.
 - **D11. Four figures, on trial (user, 2026-11-29: "try the 4 Figure idea for
-  now").** Figure 2 = fibroblasts (2a screen + UMAP, 2b IBDverse × GCA
-  scatter, 2c gene-gene heatmap, illustrative: ANTXR2's row above 7 genes each
-  of IFN-α response, collagens and coagulation;
-  user 2026-11-30: the state panel adds nothing beyond 2b and goes to Extended
-  Data with the skin scatter); Figure 3 = gut and airway epithelium (level
+  now").** Figure 2 = fibroblasts (2a screen + UMAP; 2b gene-gene heatmap,
+  illustrative: ANTXR2's row above 10 IFN-α response, 7 collagen and 10
+  coagulation genes; 2c IBDverse × GCA scatter. User 2026-11-30: the state
+  panel adds nothing beyond the scatter and goes to Extended Data with the
+  skin scatter); Figure 3 = gut and airway epithelium (level
   with inflammation, interferon coupling and the type I association, airway
   HTEC); Figure 4 = stimulation (the §4 panels, renumbered). Panel scripts keep
   their `fig2*` names for now; `scripts/fig_assemble.py` stacks each figure.
@@ -890,6 +891,9 @@ Decided 2026-11-29:
   (+0.12). No second negative separates from collagens: every program where
   ANTXR2 sits low co-varies with the collagen genes (+0.09 to +0.28), one
   matrix axis in these fibroblasts.
+- 2026-11-30, Figure 2 order (user): the heatmap becomes 2b (10 IFN-α / 7
+  collagen / 10 coagulation genes; collagens stop at 7 because the 8th-10th
+  are sparse and dilute the block), the IBDverse × GCA scatter becomes 2c.
 
 ## 9. Suggested abstract shape
 
