@@ -770,7 +770,8 @@ Decided 2026-11-29:
   Interferome lookup is dropped. Mechanism stays a candidate in the text.
 - **D11. Four figures, on trial (user, 2026-11-29: "try the 4 Figure idea for
   now").** Figure 2 = fibroblasts (2a screen + UMAP, 2b IBDverse × GCA
-  scatter, 2c gene-gene heatmap: ANTXR2 with 15 IFN-α and 15 collagen genes;
+  scatter, 2c gene-gene heatmap, illustrative: ANTXR2's row above 7 genes each
+  of IFN-α response, collagens, IL-6/JAK/STAT3 and cholesterol homeostasis;
   user 2026-11-30: the state panel adds nothing beyond 2b and goes to Extended
   Data with the skin scatter); Figure 3 = gut and airway epithelium (level
   with inflammation, interferon coupling and the type I association, airway
@@ -875,10 +876,13 @@ Decided 2026-11-29:
   - Remaining re-alignment listed as A12. Parikh 2019 (A1b) and HTEC (2f)
     marked as exon-only exceptions (user).
 - 2026-11-30, Figure 2: the state panel (old 2c) and the skin scatter go to
-  Extended Data (user: the state split adds nothing beyond 2b). New 2c: square
-  gene-gene heatmap in IBDverse fibroblasts, three states pooled. ANTXR2 ×
-  IFN-α genes median ρ +0.13, × collagens −0.04; the IFN and collagen genes
-  each form a block. Healthy alone is too noisy at gene level (867 cells).
+  Extended Data (user: the state split adds nothing beyond 2b). New 2c, an
+  illustration: gene-gene heatmap in IBDverse fibroblasts, three states
+  pooled, four alternating programs (IFN-α +, collagens −, IL-6/JAK/STAT3 +,
+  cholesterol −), 7 genes each by item-rest ρ, ANTXR2's row as a strip above.
+  ANTXR2 × block medians +0.14, +0.01, +0.21, −0.07. Complement was tried as
+  the second positive and reads weakly gene by gene (+0.05). Healthy alone is
+  too noisy at gene level (867 cells).
 
 ## 9. Suggested abstract shape
 

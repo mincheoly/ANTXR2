@@ -310,25 +310,31 @@ landscape table.
 
 ### 2c (current, 2026-11-30) — `scripts/fig2b_heatmap.py` -> `panels/fig2b_heatmap.{svg,png}`, `tables/2b_heatmap_pooled.{csv,json}`
 
-**Title (draft).** In fibroblasts ANTXR2 co-varies with interferon genes,
-not with collagens.
+**Title (draft).** One gene at a time: ANTXR2 co-varies with interferon and
+IL-6/STAT3 genes, not with collagen or sterol-synthesis genes.
 
-**Caption notes.** Replaces the skin scatter (user 2026-11-30). IBDverse
-ileum, pooled fibroblasts, the three states together (2,538 cells, 56
-donors; donors are disjoint across states and correlations are pooled
-within donor x subtype). Square matrix of noise-corrected correlation
-between two genes across cells (memento, the landscape's estimator; raw
-register, not the matched-gene excess). Genes: ANTXR2 (outlined), the 15
-highest-PC1-weight genes of hallmark IFN-α response and of NABA collagens
-that clear the expression floor, in PC1 order (fixed before looking).
-Diagonal blank; colour clipped at ±0.4. Medians: ANTXR2 × IFN genes +0.13
-(−0.10 to +0.28); ANTXR2 × collagens −0.04 (−0.16 to +0.17); IFN × IFN
-+0.24; collagen × collagen +0.29; IFN × collagen −0.04. Gene-level ρ is
-smaller than ANTXR2's ρ with the program score (0.20–0.45), because a score
-averages out each gene's counting noise. Healthy donors alone (867 cells)
-are too noisy at gene level (ANTXR2 × IFN median +0.02, single pairs out to
-±1; `--state normal`), so the panel pools the states, which the program
-test shows behave alike (Extended Data, the former 2c).
+**Caption notes.** Illustration, not a test (user 2026-11-30). Replaces the skin
+scatter. IBDverse ileum, pooled fibroblasts, the three states together (2,538
+cells, 56 donors; donors are disjoint across states and correlations are pooled
+within donor x subtype). Noise-corrected correlation between two genes across
+cells (memento, the landscape's estimator; raw register, not the matched-gene
+excess). Square: 7 genes from each of four programs, alternating positive and
+negative for ANTXR2 at program level (by state): hallmark IFN-α response (ρ
++0.20 to +0.27, 91st–99th percentile), NABA collagens (−0.15 to 0.00,
+13th–22nd), hallmark IL-6/JAK/STAT3 (+0.23 to +0.32, 83rd–93rd), hallmark
+cholesterol homeostasis (−0.14 to −0.10, 7th–17th). Strip above: ANTXR2's own ρ
+with each gene (bordered). Genes per program: the 7 most correlated with the
+rest of their own program in these cells (item-rest ρ), above the expression
+floor, in none of the other three programs, one per paralog family; ANTXR2 plays
+no part in the pick. Diagonal blank; colour clipped at ±0.4.
+Medians, ANTXR2 × block: IFN-α +0.14, collagens +0.01, IL-6/JAK/STAT3 +0.21,
+cholesterol −0.07. Within blocks: +0.40, +0.36, +0.26, +0.20.
+The second positive was chosen with ANTXR2's gene-level row in view: hallmark
+complement (90th–98th, in 2b's corner) reads weakly one gene at a time (+0.05),
+so IL-6/JAK/STAT3 was used (coagulation +0.12, LTA +0.15, TNF-α/NF-κB +0.01;
+`fig2b_heatmap.py` docstring). Gene-level ρ is smaller than ρ with a program
+score (0.20–0.45 for IFN), because a score averages out each gene's counting
+noise. Healthy donors alone (867 cells) are too noisy at gene level.
 
 ### Extended Data (was 2c) — `scripts/fig2c_fib_ifn.py` -> `panels/fig2c_fib_ifn.{svg,png}`, `tables/2c_fib_ifn.csv`
 
