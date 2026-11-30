@@ -480,6 +480,9 @@ weights (1 = same direction, 0 = unrelated).
 
 ### Figure 2 layout (proposal)
 
+Superseded by D11 (four figures; Figure 2 as of 2026-11-30 = 2a diagram, 2b
+IBDverse × GCA scatter, 2c gene-gene heatmap). Kept for the panel history.
+
 | Panel | Content | Status |
 |---|---|---|
 | 2a | Gut dataset (IBDverse UMAP; was 1c) + screen schematic: programs, 200 span-matched genes, two registers | [have] UMAP; schematic [to do] |
@@ -766,8 +769,10 @@ Decided 2026-11-29:
 - **D9. Public data only for submission.** No wet-lab experiments; the
   Interferome lookup is dropped. Mechanism stays a candidate in the text.
 - **D11. Four figures, on trial (user, 2026-11-29: "try the 4 Figure idea for
-  now").** Figure 2 = fibroblasts (2a screen + UMAP, 2b cross-dataset scatter,
-  2c interferon in every state); Figure 3 = gut and airway epithelium (level
+  now").** Figure 2 = fibroblasts (2a screen + UMAP, 2b IBDverse × GCA
+  scatter, 2c gene-gene heatmap: ANTXR2 with 15 IFN-α and 15 collagen genes;
+  user 2026-11-30: the state panel adds nothing beyond 2b and goes to Extended
+  Data with the skin scatter); Figure 3 = gut and airway epithelium (level
   with inflammation, interferon coupling and the type I association, airway
   HTEC); Figure 4 = stimulation (the §4 panels, renumbered). Panel scripts keep
   their `fig2*` names for now; `scripts/fig_assemble.py` stacks each figure.
@@ -869,6 +874,11 @@ Decided 2026-11-29:
   - Figure 3 exon-only ratios accepted, with reasons.
   - Remaining re-alignment listed as A12. Parikh 2019 (A1b) and HTEC (2f)
     marked as exon-only exceptions (user).
+- 2026-11-30, Figure 2: the state panel (old 2c) and the skin scatter go to
+  Extended Data (user: the state split adds nothing beyond 2b). New 2c: square
+  gene-gene heatmap in IBDverse fibroblasts, three states pooled. ANTXR2 ×
+  IFN-α genes median ρ +0.13, × collagens −0.04; the IFN and collagen genes
+  each form a block. Healthy alone is too noisy at gene level (867 cells).
 
 ## 9. Suggested abstract shape
 

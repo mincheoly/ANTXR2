@@ -2,7 +2,8 @@
 fig1_assemble.py, whose panels draw their own letters).
 
 Four-figure layout (user 2026-11-29, "for now"):
-  fig2  fibroblasts:  a screen + UMAP, b cross-dataset scatter, c IFN in every state
+  fig2  fibroblasts:  a screen + UMAP, b IBDverse x GCA scatter | c gene-gene heatmap
+        (user 2026-11-30: the state panel and the skin scatter go to Extended Data)
   fig3  epithelium:   a mean by state, b same patient | c coupling change, d type I vs gamma | e airway HTEC
   fig4  stimulation:  added when its rows are drawn
 
@@ -21,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 FIGS = {   # rows of panels; a row may hold several panels side by side (widths sum to 7.0 in)
     "fig2": (Path("/data/antxr2/fig2/panels"),
-             [[("a", "fig2a_screen")], [("b", "fig2_fib_scatter_nontf")], [("c", "fig2c_fib_ifn")]]),
+             [[("a", "fig2a_screen")], [("b", "fig2_fib_scatter_gca"), ("c", "fig2b_heatmap")]]),
     "fig3": (Path("/data/antxr2/fig2/panels"),
              [[("a", "fig3_mean_by_state"), ("b", "fig3_paired")],
               [("c", "fig3_coupling_change"), ("d", "fig3_typeI")],

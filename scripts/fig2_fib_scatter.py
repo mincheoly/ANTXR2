@@ -22,7 +22,8 @@ so counts in the corner are not independent; the selection-aware module
 ranking is fig2_modules.py.
 
     python scripts/fig2_fib_scatter.py
-    -> /data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png}
+    -> /data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png} (both comparisons)
+       /data/antxr2/fig2/panels/fig2_fib_scatter_{gca,skin}.{svg,png} (one each, non-TF; gca = Figure 2b)
        /data/antxr2/fig2/tables/2_fib_scatter.csv
 """
 from pathlib import Path
@@ -69,73 +70,93 @@ def load(run, pop, min_states=1):
     return g.loc[g["size"] >= min_states, "mean"]
 
 
+def draw(ax, run, pop, name, x_all, rel_x, keep_tf):
+    """One comparison on one axis; returns its table row."""
+    y = load(run, pop)
+    d = pd.concat([x_all.rename("x"), y.rename("y")], axis=1, join="inner")
+    if not keep_tf:
+        d = d[~d.index.str.startswith("collectri:")]
+    ifn = d.index.isin(IFN8)
+    corner = (d.x >= CUT) & (d.y >= CUT)
+    r = spearmanr(d.x, d.y).statistic
+    ax.add_patch(Rectangle((CUT, CUT), 100 - CUT + 2, 100 - CUT + 2, color="#f0efec", lw=0, zorder=0))
+    ax.scatter(d.x[~ifn], d.y[~ifn], s=5 if keep_tf else 9, color=NEUTRAL, alpha=0.55, lw=0, zorder=2,
+               rasterized=keep_tf)
+    ax.scatter(d.x[ifn], d.y[ifn], s=26, color=ACCENT, edgecolor=F.SURF, lw=0.6, zorder=4)
+    # labels in a column left of the cluster, spread apart, with leader lines
+    lab = d.index[ifn | corner]
+    ys = F.spread(d.y[lab].values, gap=4.3, lo=3, hi=101)
+    XT = 86.5
+    for u, yt in zip(lab, ys):
+        ax.plot([XT + 0.6, d.x[u]], [yt, d.y[u]], color=NEUTRAL, lw=0.4, zorder=3)
+        ax.text(XT, yt, label(u), fontsize=5.4, ha="right", va="center", zorder=5,
+                color=F.INK if u in IFN8 else F.INK2,
+                bbox=dict(boxstyle="square,pad=0.05", fc=F.SURF, ec="none", alpha=0.85))
+    both = d[["x", "y"]].min(axis=1).rank(ascending=False, method="min")   # 1 = high in both
+    ifn_ranks = sorted(int(v) for v in both[ifn])
+    ax.set_xlim(-2, 102)
+    ax.set_ylim(-2, 102)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("IBDverse fibroblasts (ileum)\nANTXR2 percentile among matched genes", fontsize=6.4)
+    ax.set_ylabel(f"{name}\nANTXR2 percentile among matched genes", fontsize=6.4)
+    ax.tick_params(labelsize=6)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.set_aspect("equal")
+    n_c, n_ci = int(corner.sum()), int((corner & ifn).sum())
+    rel_y = reliability(run, pop)
+    ax.text(2, 2, f"{len(d)} programs, Spearman {r:.2f}\n≥ {CUT}th in both: "
+                  + (f"{n_c}, of which {n_ci} in the IFN set" if n_c else "none")
+                  + f"\nIFN set, rank by the lower of the two: {', '.join(map(str, ifn_ranks))}"
+                  + f"\nreliability: IBDverse {rel_x.min():.2f}–{rel_x.max():.2f}, this dataset {rel_y[0]:.2f}",
+            fontsize=5.6, color=F.INK2, va="bottom", zorder=6,
+            bbox=dict(boxstyle="square,pad=0.15", fc=F.SURF, ec="none", alpha=0.85))
+    return dict(comparison=name, n_programs=len(d), spearman=r,
+                reliability_ibdverse=f"{rel_x.min():.2f}-{rel_x.max():.2f}", reliability_y=rel_y[0],
+                corner=n_c, corner_ifn=n_ci, ifn_shown=int(ifn.sum()),
+                ifn_rank_by_lower=", ".join(map(str, ifn_ranks)),
+                corner_programs="; ".join(label(u) for u in d.index[corner]),
+                ifn_xy="; ".join(f"{label(u)} ({d.x[u]:.0f}, {d.y[u]:.0f})" for u in d.index[ifn]))
+
+
+def legend(ax):
+    h = [plt.Line2D([], [], marker="o", ls="", ms=5, mfc=ACCENT, mec=F.SURF),
+         plt.Line2D([], [], marker="o", ls="", ms=3.5, mfc=NEUTRAL, mec="none")]
+    ax.legend(h, ["pre-specified IFN programs", "other programs"], loc="upper left", fontsize=5.8,
+              handletextpad=0.3, borderaxespad=0.1)
+
+
+def save(fig, name):
+    png = FIG / f"panels/{name}.png"
+    fig.savefig(png.with_suffix(".svg"))
+    fig.savefig(png, dpi=300)
+    plt.close(fig)
+    print(f"wrote {png}")
+
+
 def main():
     x_all = load("landscape_ref", "fibroblast (pooled)", min_states=2)   # IBDverse: >= 2 of 3 states active
+    rel_x = reliability("landscape_ref", "fibroblast (pooled)")
     rows = []
     for version, keep_tf in (("nontf", False), ("all", True)):
         fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.55))
         fig.subplots_adjust(left=0.09, right=0.99, bottom=0.16, top=0.97, wspace=0.32)
-        rel_x = reliability("landscape_ref", "fibroblast (pooled)")
         for ax, (run, pop, name) in zip(axs, PAIRS):
-            y = load(run, pop)
-            d = pd.concat([x_all.rename("x"), y.rename("y")], axis=1, join="inner")
-            if not keep_tf:
-                d = d[~d.index.str.startswith("collectri:")]
-            ifn = d.index.isin(IFN8)
-            corner = (d.x >= CUT) & (d.y >= CUT)
-            r = spearmanr(d.x, d.y).statistic
-            ax.add_patch(Rectangle((CUT, CUT), 100 - CUT + 2, 100 - CUT + 2, color="#f0efec", lw=0, zorder=0))
-            ax.scatter(d.x[~ifn], d.y[~ifn], s=5 if keep_tf else 9, color=NEUTRAL, alpha=0.55, lw=0, zorder=2,
-                       rasterized=keep_tf)
-            ax.scatter(d.x[ifn], d.y[ifn], s=26, color=ACCENT, edgecolor=F.SURF, lw=0.6, zorder=4)
-            # labels in a column left of the cluster, spread apart, with leader lines
-            lab = d.index[ifn | corner]
-            ys = F.spread(d.y[lab].values, gap=4.3, lo=3, hi=101)
-            XT = 86.5
-            for u, yt in zip(lab, ys):
-                ax.plot([XT + 0.6, d.x[u]], [yt, d.y[u]], color=NEUTRAL, lw=0.4, zorder=3)
-                ax.text(XT, yt, label(u), fontsize=5.4, ha="right", va="center", zorder=5,
-                        color=F.INK if u in IFN8 else F.INK2,
-                        bbox=dict(boxstyle="square,pad=0.05", fc=F.SURF, ec="none", alpha=0.85))
-            both = d[["x", "y"]].min(axis=1).rank(ascending=False, method="min")   # 1 = high in both
-            ifn_ranks = sorted(int(v) for v in both[ifn])
-            ax.set_xlim(-2, 102)
-            ax.set_ylim(-2, 102)
-            ax.set_xticks([0, 25, 50, 75, 100])
-            ax.set_yticks([0, 25, 50, 75, 100])
-            ax.set_xlabel("IBDverse fibroblasts (ileum)\nANTXR2 percentile among matched genes", fontsize=6.4)
-            ax.set_ylabel(f"{name}\nANTXR2 percentile among matched genes", fontsize=6.4)
-            ax.tick_params(labelsize=6)
-            for sp in ("top", "right"):
-                ax.spines[sp].set_visible(False)
-            ax.set_aspect("equal")
-            n_c, n_ci = int(corner.sum()), int((corner & ifn).sum())
-            rel_y = reliability(run, pop)
-            ax.text(2, 2, f"{len(d)} programs, Spearman {r:.2f}\n≥ {CUT}th in both: "
-                          + (f"{n_c}, of which {n_ci} in the IFN set" if n_c else "none")
-                          + f"\nIFN set, rank by the lower of the two: {', '.join(map(str, ifn_ranks))}"
-                          + f"\nreliability: IBDverse {rel_x.min():.2f}–{rel_x.max():.2f}, this dataset {rel_y[0]:.2f}",
-                    fontsize=5.6, color=F.INK2, va="bottom", zorder=6,
-                    bbox=dict(boxstyle="square,pad=0.15", fc=F.SURF, ec="none", alpha=0.85))
-            rows.append(dict(version=version, comparison=name, n_programs=len(d), spearman=r,
-                             reliability_ibdverse=f"{rel_x.min():.2f}-{rel_x.max():.2f}", reliability_y=rel_y[0],
-                             corner=n_c, corner_ifn=n_ci, ifn_shown=int(ifn.sum()),
-                             ifn_rank_by_lower=", ".join(map(str, ifn_ranks)),
-                             corner_programs="; ".join(label(u) for u in d.index[corner]),
-                             ifn_xy="; ".join(f"{label(u)} ({d.x[u]:.0f}, {d.y[u]:.0f})" for u in d.index[ifn])))
-        h = [plt.Line2D([], [], marker="o", ls="", ms=5, mfc=ACCENT, mec=F.SURF),
-             plt.Line2D([], [], marker="o", ls="", ms=3.5, mfc=NEUTRAL, mec="none")]
-        axs[0].legend(h, ["pre-specified IFN programs", "other programs"], loc="upper left", fontsize=5.8,
-                      handletextpad=0.3, borderaxespad=0.1)
-        png = FIG / f"panels/fig2_fib_scatter_{version}.png"
-        fig.savefig(png.with_suffix(".svg"))
-        fig.savefig(png, dpi=300)
-        plt.close(fig)
-        print(f"wrote {png}")
+            rows.append(dict(version=version, **draw(ax, run, pop, name, x_all, rel_x, keep_tf)))
+        legend(axs[0])
+        save(fig, f"fig2_fib_scatter_{version}")
+    # single panels (user 2026-11-30): GCA stays in Figure 2b, skin goes to Extended Data
+    for tag, (run, pop, name) in zip(("gca", "skin"), PAIRS):
+        fig, ax = plt.subplots(figsize=(3.5, 3.55))
+        fig.subplots_adjust(left=0.18, right=0.98, bottom=0.16, top=0.97)
+        draw(ax, run, pop, name, x_all, rel_x, False)
+        legend(ax)
+        save(fig, f"fig2_fib_scatter_{tag}")
     t = pd.DataFrame(rows)
     t.to_csv(FIG / "tables/2_fib_scatter.csv", index=False)
     pd.set_option("display.max_colwidth", 400)
-    print(t.round(2).to_string(index=False))
+    print(t.drop(columns=["corner_programs", "ifn_xy"]).round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

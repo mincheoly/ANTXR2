@@ -252,6 +252,10 @@ User 2026-11-24: the distinguishing version got too complicated; keep two ideas.
 
 ## 2b (draft 2026-11-28; redrawn 2026-11-29): fibroblast cross-dataset scatter — `scripts/fig2_fib_scatter.py` -> `/data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png}`
 
+Since 2026-11-30 Figure 2b is the GCA comparison alone (`fig2_fib_scatter_gca`);
+the dermal atlas comparison (`fig2_fib_scatter_skin`) goes to Extended Data and
+the gene-gene heatmap takes its place (2c below).
+
 **Title (draft).** Interferon programs are the extreme ANTXR2 shares across
 fibroblast datasets whose profiles otherwise disagree.
 
@@ -304,7 +308,29 @@ program × cell type tests. The three uses: above its matched genes (excess > 0;
 inflamed − healthy; Figure 3). The ANTXR2 value is recomputed here and checked against the
 landscape table.
 
-### 2c — `scripts/fig2c_fib_ifn.py` -> `panels/fig2c_fib_ifn.{svg,png}`, `tables/2c_fib_ifn.csv`
+### 2c (current, 2026-11-30) — `scripts/fig2b_heatmap.py` -> `panels/fig2b_heatmap.{svg,png}`, `tables/2b_heatmap_pooled.{csv,json}`
+
+**Title (draft).** In fibroblasts ANTXR2 co-varies with interferon genes,
+not with collagens.
+
+**Caption notes.** Replaces the skin scatter (user 2026-11-30). IBDverse
+ileum, pooled fibroblasts, the three states together (2,538 cells, 56
+donors; donors are disjoint across states and correlations are pooled
+within donor x subtype). Square matrix of noise-corrected correlation
+between two genes across cells (memento, the landscape's estimator; raw
+register, not the matched-gene excess). Genes: ANTXR2 (outlined), the 15
+highest-PC1-weight genes of hallmark IFN-α response and of NABA collagens
+that clear the expression floor, in PC1 order (fixed before looking).
+Diagonal blank; colour clipped at ±0.4. Medians: ANTXR2 × IFN genes +0.13
+(−0.10 to +0.28); ANTXR2 × collagens −0.04 (−0.16 to +0.17); IFN × IFN
++0.24; collagen × collagen +0.29; IFN × collagen −0.04. Gene-level ρ is
+smaller than ANTXR2's ρ with the program score (0.20–0.45), because a score
+averages out each gene's counting noise. Healthy donors alone (867 cells)
+are too noisy at gene level (ANTXR2 × IFN median +0.02, single pairs out to
+±1; `--state normal`), so the panel pools the states, which the program
+test shows behave alike (Extended Data, the former 2c).
+
+### Extended Data (was 2c) — `scripts/fig2c_fib_ifn.py` -> `panels/fig2c_fib_ifn.{svg,png}`, `tables/2c_fib_ifn.csv`
 
 **Title (draft).** In gut fibroblasts ANTXR2 couples to interferon in every
 state, in both registers.
