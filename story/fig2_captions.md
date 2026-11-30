@@ -372,15 +372,17 @@ state: LGR5hi 46 / 23 / 15, stem MKI67 32 / 18 / 12, prog crypt OLFM4hi 93 / 31
 / 23, prog/prec OLFM4lo 169 / 42 / 40, top villus 145 / 42 / 33. Medians
 healthy → inflamed: prog/prec OLFM4lo +0.05 → +0.14, stem MKI67 −0.01 → +0.15,
 top villus +0.04 → +0.14; LGR5hi −0.03 → −0.06; prog crypt OLFM4hi +0.04 →
-+0.04. Brackets mark significant contrasts only (* q < 0.05, ** q < 0.01,
-*** q < 0.001): the plotted quantity tested by donor bootstrap of the pooled
-estimate (all donors, cells pooled within donor × subtype, 2,000 draws, programs
-averaged within each draw; BH over 5 populations × 2 contrasts;
-`donor_ifn_coupling.py test` -> `tables/2d_ifn_mean_test.csv`). Inflamed vs
-healthy: stem MKI67 +0.25 (q 0.026), prog/prec OLFM4lo +0.15 (q 0.008), top
-villus +0.08 (q 0.026); LGR5hi −0.05 (q 0.28) and prog crypt OLFM4hi 0.00
-(q 0.93) n.s. Uninflamed vs healthy: none (q ≥ 0.26). Uninflamed vs inflamed is
-not tested (no IBDverse donor contributes both; D1 asks for it within patient).
++0.04. Brackets (spanning the three states, a tick at each) mark a significant
+trend across healthy → uninflamed → inflamed (scores 0, 1, 2; precision-weighted
+slope as in the three-state test): * q < 0.05, ** q < 0.01, *** q < 0.001. The
+tested quantity is the plotted one: the pooled estimate (all donors, cells
+pooled within donor × subtype) averaged over the IFN programs within each of
+2,000 donor-bootstrap draws (`donor_ifn_coupling.py test` ->
+`tables/2d_ifn_mean_test.csv`), BH over the 5 populations. Slope per step: stem
+MKI67 +0.11 (q 0.011), prog/prec OLFM4lo +0.065 (q 0.003), top villus +0.041
+(q 0.011); LGR5hi −0.02 (q 0.26), prog crypt OLFM4hi −0.01 (q 0.60). Inflamed vs
+healthy (D1) agrees: +0.25 (q 0.026), +0.15 (q 0.008), +0.08 (q 0.026); LGR5hi
+and OLFM4hi n.s.; uninflamed vs healthy n.s. everywhere (q ≥ 0.26; BH over 5 × 2).
 Per program (three-state run, one BH over 603 active non-TF program ×
 population tests), IFN programs at q < 0.10: 0 of 4, 2 of 4, 0 of 4, 5 of 5,
 4 of 5 (raw register 0, 2, 0, 4, 3). Boxes describe donors (≥ 30 cells); the

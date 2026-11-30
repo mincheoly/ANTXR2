@@ -938,6 +938,15 @@ Decided 2026-11-29:
   healthy: stem MKI67 +0.25 (q 0.026), prog/prec OLFM4lo +0.15 (q 0.008), top
   villus +0.08 (q 0.026); LGR5hi and prog crypt OLFM4hi n.s. Uninflamed vs
   healthy: none. Brackets drawn only where significant.
+- 2026-11-30, 2d test (user: "why not just do grouped test 0, 1, 2"): one
+  trend test per population (healthy 0, uninflamed 1, inflamed 2;
+  precision-weighted slope, as in the three-state run, which computed trend
+  alongside the pairwise contrasts from the start), on the plotted quantity.
+  Same three populations: stem MKI67 q 0.011, prog/prec OLFM4lo q 0.003, top
+  villus q 0.011; LGR5hi 0.26, OLFM4hi 0.60. 2d shows the trend; inflamed vs
+  healthy (D1) stays in the caption. Caveat for the text: the score treats
+  uninflamed CD mucosa as halfway, and IBDverse uninflamed and inflamed are
+  different patients.
 - 2026-11-30, Figure 2 order (user): the heatmap becomes 2b (10 IFN-α / 7
   collagen / 10 coagulation genes; collagens stop at 7 because the 8th-10th
   are sparse and dilute the block), the IBDverse × GCA scatter becomes 2c.

@@ -89,7 +89,10 @@ def main():
 
 
 def test(boot=2000):
-    """Donor-bootstrap test of what 2d plots: ANTXR2's excess over matched genes,
+    """Donor-bootstrap tests of what 2d plots. Drawn in 2d: the trend across
+    healthy -> uninflamed -> inflamed (scores 0, 1, 2; user 2026-11-30: "why not
+    just do grouped test 0, 1, 2"), one test per population, BH over the 5. The
+    pairwise contrasts are kept in the table. What is tested: ANTXR2's excess over matched genes,
     averaged over the active IFN programs, per state. Same run as the three-state
     test (program_landscape_ref_memento.py anova: one memento call over the three
     states, donors resampled, 2,000 draws, pooled within donor x subtype), with the
@@ -128,6 +131,17 @@ def test(boot=2000):
                                                       random_state=SEED, backend="cpu", return_draws=True)
         th = {s: np.nanmean(draws[(c, "excess")][:, :, 0], axis=1) for s, c in zip(STATES, cells)}   # (1+B,)
         row = dict(population=pop, programs=len(units), **{f"excess_{s}": th[s][0] for s in STATES})
+        # trend on ordered scores H = 0, U = 1, I = 2, precision-weighted as in the three-state test
+        x = np.array([0.0, 1.0, 2.0])
+        ob = np.array([th[s][0] for s in STATES])
+        bs = np.column_stack([th[s][1:] for s in STATES])                       # (B, 3)
+        w = 1 / np.nanvar(bs, axis=0, ddof=1)
+        xbar = (w * x).sum() / w.sum()
+        cw = w * (x - xbar)
+        den = (cw * (x - xbar)).sum()
+        slope, slope_bs = (cw * ob).sum() / den, (bs * cw).sum(1) / den
+        se_t = np.nanstd(slope_bs, ddof=1)
+        row.update(trend=slope, se_trend=se_t, p_trend=2 * norm.sf(abs(slope / se_t)))
         for tag, (i, j) in (("IH", ("cd_inflamed", "normal")), ("UH", ("cd_uninflamed", "normal"))):
             d = th[i] - th[j]
             se = np.nanstd(d[1:], ddof=1)
@@ -137,6 +151,7 @@ def test(boot=2000):
     t = pd.DataFrame(rows)
     q = bh(np.concatenate([t.p_IH.values, t.p_UH.values]))
     t["q_IH"], t["q_UH"] = q[:len(t)], q[len(t):]
+    t["q_trend"] = bh(t.p_trend.values)                    # one trend test per population (user 2026-11-30)
     t.to_csv(OUT / "2d_ifn_mean_test.csv", index=False)
     pd.set_option("display.width", 220)
     print(t.round(4).to_string(index=False))

@@ -9,14 +9,15 @@ with each active non-TF IFN program minus the mean of its 200 matched genes',
 averaged over the programs (donor_ifn_coupling.py -> 2d_donor_ifn_mean.csv;
 donors with >= 30 cells). Matched-gene register, as in 2a-2c; the raw-register
 change is the same size (median delta excess vs delta rho within 0.02 in every
-population). Boxes summarise donors. Significance (user 2026-11-30: "I need
-significance levels"): brackets only where a contrast is significant, * q < 0.05,
-** q < 0.01, *** q < 0.001, from the donor bootstrap of the plotted quantity
-(the pooled estimate averaged over the IFN programs within each draw;
-donor_ifn_coupling.py test -> 2d_ifn_mean_test.csv; BH over 5 populations x
-2 contrasts, inflamed vs healthy and uninflamed vs healthy). Uninflamed vs
-inflamed is not tested (no IBDverse donor has both; D1 asks for it within
-patient). The per-program tests (2_anova3_rho.csv) go in the caption.
+population). Boxes summarise donors. Significance (user 2026-11-30: "why not
+just do grouped test 0, 1, 2"): one trend test per population across healthy ->
+uninflamed -> inflamed (scores 0, 1, 2; precision-weighted slope as in the
+three-state test), on the plotted quantity: the pooled estimate averaged over
+the IFN programs within each donor-bootstrap draw (donor_ifn_coupling.py test
+-> 2d_ifn_mean_test.csv; BH over the 5 populations). A bracket spanning the
+three boxes (a tick at each), only where significant: * q < 0.05, ** q < 0.01, *** q < 0.001.
+Pairwise inflamed vs healthy (D1) agrees and is in the table and caption.
+The per-program tests (2_anova3_rho.csv) go in the caption.
 
 Fibroblasts are not drawn: 7-10 donors per state clear 30 cells (about 45 cells
 each) and their per-donor values are noise (healthy estimates above 1). Their
@@ -70,15 +71,14 @@ def draw(ax, m, tst):
             col = F.STATE_COL[st]
             F.strip(ax, i + off[st], v, col, half=0.07, s=4, alpha=0.75, rng=rng)
             F.box(ax, i + off[st], v, col, width=0.22, lw=0.7)
-        r = tst.loc[pop]
-        for tag, st in (("IH", "cd_inflamed"), ("UH", "cd_uninflamed")):      # brackets only where significant
-            stars = "***" if r[f"q_{tag}"] < 0.001 else "**" if r[f"q_{tag}"] < 0.01 else "*" if r[f"q_{tag}"] < 0.05 else ""
-            if not stars:
-                continue
-            y = 0.77 if tag == "IH" else 0.69
-            x0, x1 = i + off["normal"], i + off[st]
+        q = tst.loc[pop, "q_trend"]          # one grouped test per population (user 2026-11-30)
+        stars = "***" if q < 0.001 else "**" if q < 0.01 else "*" if q < 0.05 else ""
+        if stars:
+            x0, x1, y = i + off["normal"], i + off["cd_inflamed"], 0.77
             ax.plot([x0, x0, x1, x1], [y - 0.025, y, y, y - 0.025], color=F.INK, lw=0.6, solid_joinstyle="miter")
-            ax.text((x0 + x1) / 2, y - 0.005, stars, ha="center", va="bottom", fontsize=7, color=F.INK)
+            xm = i + off["cd_uninflamed"]                       # middle tick: one test over all three states
+            ax.plot([xm, xm], [y - 0.025, y], color=F.INK, lw=0.6)
+            ax.text((x0 + x1) / 2, y + 0.005, stars, ha="center", va="bottom", fontsize=7, color=F.INK)
     ax.axhline(0, color=F.GRID, lw=0.6, zorder=0)
     ax.set_xticks(range(len(POPS)))
     ax.set_xticklabels([p[2] for p in POPS], fontsize=5.8, linespacing=1.1)
@@ -101,7 +101,7 @@ def main():
     m = pd.read_csv(FIG / "tables/2d_donor_ifn_mean.csv")
     tst = pd.read_csv(FIG / "tables/2d_ifn_mean_test.csv").set_index("population")
     print(tests().to_string())          # per-program counts, for the caption
-    print(tst[["d_IH", "q_IH", "d_UH", "q_UH"]].round(4).to_string())
+    print(tst[["trend", "se_trend", "q_trend", "d_IH", "q_IH", "q_UH"]].round(4).to_string())
     print(m.groupby(["population", "state"]).agg(donors=("donor", "size"), median=("excess", "median")).round(3)
           .to_string())
     fig = plt.figure(figsize=(4.3, 2.5))
