@@ -9,10 +9,14 @@ with each active non-TF IFN program minus the mean of its 200 matched genes',
 averaged over the programs (donor_ifn_coupling.py -> 2d_donor_ifn_mean.csv;
 donors with >= 30 cells). Matched-gene register, as in 2a-2c; the raw-register
 change is the same size (median delta excess vs delta rho within 0.02 in every
-population). Boxes summarise donors; the test is the donor bootstrap of the
-pooled estimate (2_anova3_rho.csv): printed above each population, the IFN
-programs with inflamed vs healthy q < 0.10 (one BH over every active non-TF
-program x population, 603 tests).
+population). Boxes summarise donors. Significance (user 2026-11-30: "I need
+significance levels"): brackets only where a contrast is significant, * q < 0.05,
+** q < 0.01, *** q < 0.001, from the donor bootstrap of the plotted quantity
+(the pooled estimate averaged over the IFN programs within each draw;
+donor_ifn_coupling.py test -> 2d_ifn_mean_test.csv; BH over 5 populations x
+2 contrasts, inflamed vs healthy and uninflamed vs healthy). Uninflamed vs
+inflamed is not tested (no IBDverse donor has both; D1 asks for it within
+patient). The per-program tests (2_anova3_rho.csv) go in the caption.
 
 Fibroblasts are not drawn: 7-10 donors per state clear 30 cells (about 45 cells
 each) and their per-donor values are noise (healthy estimates above 1). Their
@@ -57,7 +61,7 @@ def tests():
                                        k_rho=("q_rho", lambda q: int((q < Q).sum())))
 
 
-def draw(ax, m, k):
+def draw(ax, m, tst):
     rng = np.random.default_rng(4)
     off = {st: o for (st, _), o in zip(STATES, (-0.27, 0, 0.27))}
     for i, (pop, pop_test, lab) in enumerate(POPS):
@@ -66,17 +70,21 @@ def draw(ax, m, k):
             col = F.STATE_COL[st]
             F.strip(ax, i + off[st], v, col, half=0.07, s=4, alpha=0.75, rng=rng)
             F.box(ax, i + off[st], v, col, width=0.22, lw=0.7)
-        r = k.loc[pop_test]
-        ax.text(i, 0.86, f"{r.k_ex} of {r.n}", ha="center", va="bottom", fontsize=5.6,
-                color=F.INK if r.k_ex else F.INK2, fontweight="bold" if r.k_ex else "normal")
-    ax.text(-0.62, 0.86, f"IFN programs,\ninflamed vs healthy\nq < {Q:.2f}:", ha="right", va="bottom", fontsize=5.2,
-            color=F.INK2, linespacing=1.15)
+        r = tst.loc[pop]
+        for tag, st in (("IH", "cd_inflamed"), ("UH", "cd_uninflamed")):      # brackets only where significant
+            stars = "***" if r[f"q_{tag}"] < 0.001 else "**" if r[f"q_{tag}"] < 0.01 else "*" if r[f"q_{tag}"] < 0.05 else ""
+            if not stars:
+                continue
+            y = 0.77 if tag == "IH" else 0.69
+            x0, x1 = i + off["normal"], i + off[st]
+            ax.plot([x0, x0, x1, x1], [y - 0.025, y, y, y - 0.025], color=F.INK, lw=0.6, solid_joinstyle="miter")
+            ax.text((x0 + x1) / 2, y - 0.005, stars, ha="center", va="bottom", fontsize=7, color=F.INK)
     ax.axhline(0, color=F.GRID, lw=0.6, zorder=0)
     ax.set_xticks(range(len(POPS)))
     ax.set_xticklabels([p[2] for p in POPS], fontsize=5.8, linespacing=1.1)
     ax.tick_params(axis="x", length=0, pad=2)
     ax.set_xlim(-0.55, len(POPS) - 0.45)
-    ax.set_ylim(-0.62, 0.84)
+    ax.set_ylim(-0.62, 0.86)
     ax.set_yticks([-0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8])
     ax.set_yticklabels(["−0.4", "−0.2", "0", "+0.2", "+0.4", "+0.6", "+0.8"])
     ax.tick_params(axis="y", labelsize=5.8)
@@ -91,13 +99,14 @@ def draw(ax, m, k):
 
 def main():
     m = pd.read_csv(FIG / "tables/2d_donor_ifn_mean.csv")
-    k = tests()
-    print(k.to_string())
+    tst = pd.read_csv(FIG / "tables/2d_ifn_mean_test.csv").set_index("population")
+    print(tests().to_string())          # per-program counts, for the caption
+    print(tst[["d_IH", "q_IH", "d_UH", "q_UH"]].round(4).to_string())
     print(m.groupby(["population", "state"]).agg(donors=("donor", "size"), median=("excess", "median")).round(3)
           .to_string())
     fig = plt.figure(figsize=(4.3, 2.5))
     ax = fig.add_axes([0.25, 0.17, 0.73, 0.62])
-    draw(ax, m, k)
+    draw(ax, m, tst)
     png = FIG / "panels/fig2d_coupling.png"
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)

@@ -372,11 +372,19 @@ state: LGR5hi 46 / 23 / 15, stem MKI67 32 / 18 / 12, prog crypt OLFM4hi 93 / 31
 / 23, prog/prec OLFM4lo 169 / 42 / 40, top villus 145 / 42 / 33. Medians
 healthy → inflamed: prog/prec OLFM4lo +0.05 → +0.14, stem MKI67 −0.01 → +0.15,
 top villus +0.04 → +0.14; LGR5hi −0.03 → −0.06; prog crypt OLFM4hi +0.04 →
-+0.04. Printed above: IFN programs with inflamed vs healthy q < 0.10, matched-
-gene register (donor bootstrap of the pooled estimate, 2,000 draws, three-state
-run; one BH over every active non-TF program × population, 603 tests): 0 of 4,
-2 of 4, 0 of 4, 5 of 5, 4 of 5 (raw register: 0, 2, 0, 4, 3). Boxes describe
-donors; the test is on the pooled estimate. Fibroblasts are not drawn: 7–10
++0.04. Brackets mark significant contrasts only (* q < 0.05, ** q < 0.01,
+*** q < 0.001): the plotted quantity tested by donor bootstrap of the pooled
+estimate (all donors, cells pooled within donor × subtype, 2,000 draws, programs
+averaged within each draw; BH over 5 populations × 2 contrasts;
+`donor_ifn_coupling.py test` -> `tables/2d_ifn_mean_test.csv`). Inflamed vs
+healthy: stem MKI67 +0.25 (q 0.026), prog/prec OLFM4lo +0.15 (q 0.008), top
+villus +0.08 (q 0.026); LGR5hi −0.05 (q 0.28) and prog crypt OLFM4hi 0.00
+(q 0.93) n.s. Uninflamed vs healthy: none (q ≥ 0.26). Uninflamed vs inflamed is
+not tested (no IBDverse donor contributes both; D1 asks for it within patient).
+Per program (three-state run, one BH over 603 active non-TF program ×
+population tests), IFN programs at q < 0.10: 0 of 4, 2 of 4, 0 of 4, 5 of 5,
+4 of 5 (raw register 0, 2, 0, 4, 3). Boxes describe donors (≥ 30 cells); the
+tests use the pooled estimate. Fibroblasts are not drawn: 7–10
 donors per state have ≥ 30 cells (about 45 each), too few cells for a per-donor
 estimate; pooled, their IFN excess is +0.21 to +0.31 in every state (SE 0.10–0.15
 in inflamed tissue; no detectable change).

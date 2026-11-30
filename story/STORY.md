@@ -932,6 +932,12 @@ Decided 2026-11-29:
   donors with ≥ 30 cells, about 45 cells each, healthy estimates above 1);
   their pooled excess is +0.21 to +0.31 in every state, but the inflamed SE is
   0.10-0.15, so say "no detectable change", not "constant".
+- 2026-11-30, 2d significance (user): the plotted quantity (excess averaged
+  over the IFN programs) tested by donor bootstrap of the pooled estimate,
+  draws kept from one three-state memento run per population. Inflamed vs
+  healthy: stem MKI67 +0.25 (q 0.026), prog/prec OLFM4lo +0.15 (q 0.008), top
+  villus +0.08 (q 0.026); LGR5hi and prog crypt OLFM4hi n.s. Uninflamed vs
+  healthy: none. Brackets drawn only where significant.
 - 2026-11-30, Figure 2 order (user): the heatmap becomes 2b (10 IFN-α / 7
   collagen / 10 coagulation genes; collagens stop at 7 because the 8th-10th
   are sparse and dilute the block), the IBDverse × GCA scatter becomes 2c.
