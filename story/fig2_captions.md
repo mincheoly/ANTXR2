@@ -308,33 +308,37 @@ program × cell type tests. The three uses: above its matched genes (excess > 0;
 inflamed − healthy; Figure 3). The ANTXR2 value is recomputed here and checked against the
 landscape table.
 
-### 2c (current, 2026-11-30) — `scripts/fig2b_heatmap.py` -> `panels/fig2b_heatmap.{svg,png}`, `tables/2b_heatmap_pooled.{csv,json}`
+### 2c (current, 2026-11-30) — `scripts/fig2b_heatmap.py --set three` -> `panels/fig2b_heatmap_three.{svg,png}`, `tables/2b_heatmap_pooled_three.{csv,json}`
 
-**Title (draft).** One gene at a time: ANTXR2 co-varies with interferon and
-IL-6/STAT3 genes, not with collagen or sterol-synthesis genes.
+**Title (draft).** One gene at a time: ANTXR2 co-varies with two independent
+programs, interferon and coagulation, and not with collagens.
 
 **Caption notes.** Illustration, not a test (user 2026-11-30). Replaces the skin
 scatter. IBDverse ileum, pooled fibroblasts, the three states together (2,538
 cells, 56 donors; donors are disjoint across states and correlations are pooled
 within donor x subtype). Noise-corrected correlation between two genes across
 cells (memento, the landscape's estimator; raw register, not the matched-gene
-excess). Square: 7 genes from each of four programs, alternating positive and
-negative for ANTXR2 at program level (by state): hallmark IFN-α response (ρ
-+0.20 to +0.27, 91st–99th percentile), NABA collagens (−0.15 to 0.00,
-13th–22nd), hallmark IL-6/JAK/STAT3 (+0.23 to +0.32, 83rd–93rd), hallmark
-cholesterol homeostasis (−0.14 to −0.10, 7th–17th). Strip above: ANTXR2's own ρ
-with each gene (bordered). Genes per program: the 7 most correlated with the
-rest of their own program in these cells (item-rest ρ), above the expression
-floor, in none of the other three programs, one per paralog family; ANTXR2 plays
-no part in the pick. Diagonal blank; colour clipped at ±0.4.
-Medians, ANTXR2 × block: IFN-α +0.14, collagens +0.01, IL-6/JAK/STAT3 +0.21,
-cholesterol −0.07. Within blocks: +0.38, +0.36, +0.26, +0.20.
-The second positive was chosen with ANTXR2's gene-level row in view: hallmark
-complement (90th–98th, in 2b's corner) reads weakly one gene at a time (+0.05),
-so IL-6/JAK/STAT3 was used (coagulation +0.12, LTA +0.15, TNF-α/NF-κB +0.01;
-`fig2b_heatmap.py` docstring). Gene-level ρ is smaller than ρ with a program
-score (0.20–0.45 for IFN), because a score averages out each gene's counting
-noise. Healthy donors alone (867 cells) are too noisy at gene level.
+excess). Square: 7 genes from each of three programs; ANTXR2's program-level
+standing by state: hallmark IFN-α response (ρ +0.20 to +0.27, 91st–99th
+percentile), NABA collagens (−0.15 to 0.00, 13th–22nd), hallmark coagulation
+(+0.22 to +0.24, ≥ 80th). Strip above: ANTXR2's own ρ with each gene
+(bordered). Genes per program: the 7 most correlated with the rest of their own
+program in these cells (item-rest ρ), above the expression floor, in neither
+other program, one per paralog family; ANTXR2 plays no part in the pick.
+Diagonal blank; colour clipped at ±0.4.
+Medians, ANTXR2 × block: IFN-α +0.14, collagens +0.01, coagulation +0.12.
+Within blocks: +0.38, +0.36, +0.37. Between: IFN × coagulation +0.02, IFN ×
+collagens −0.03, collagens × coagulation −0.12.
+Why these programs (`scripts/fig2b_heatmap_search.py`, program genes only):
+coagulation is the positive whose genes are independent of the IFN genes while
+forming as tight a block (complement +0.11 and IL-6/JAK/STAT3 +0.10 with the IFN
+genes, so they read as one program split in two). A second negative was tried
+(`--set four`, cholesterol homeostasis): every candidate negative co-varies with
+collagens (EMT +0.28, TGF-β +0.28, ECM regulators +0.24, myogenesis +0.23, UPR
++0.13, cholesterol +0.09), i.e. the programs where ANTXR2 sits low share one
+matrix axis in these cells. Gene-level ρ is smaller than ρ with a program score
+(0.20–0.45 for IFN), because a score averages out each gene's counting noise.
+Healthy donors alone (867 cells) are too noisy at gene level.
 
 ### Extended Data (was 2c) — `scripts/fig2c_fib_ifn.py` -> `panels/fig2c_fib_ifn.{svg,png}`, `tables/2c_fib_ifn.csv`
 

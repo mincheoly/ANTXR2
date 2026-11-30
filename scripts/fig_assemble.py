@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 FIGS = {   # rows of panels; a row may hold several panels side by side (widths sum to 7.0 in)
     "fig2": (Path("/data/antxr2/fig2/panels"),
-             [[("a", "fig2a_screen")], [("b", "fig2_fib_scatter_gca"), ("c", "fig2b_heatmap")]]),
+             [[("a", "fig2a_screen")], [("b", "fig2_fib_scatter_gca"), ("c", "fig2b_heatmap_three")]]),
     "fig3": (Path("/data/antxr2/fig2/panels"),
              [[("a", "fig3_mean_by_state"), ("b", "fig3_paired")],
               [("c", "fig3_coupling_change"), ("d", "fig3_typeI")],

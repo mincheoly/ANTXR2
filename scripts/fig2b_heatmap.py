@@ -3,28 +3,35 @@
 User 2026-11-30: "a square pairwise heatmap of raw correlations displaying the
 interferon coexpression", then: two positive and two negative programs,
 alternating; fewer genes per program (no near-duplicate genes); ANTXR2's row
-raised above the heatmap, with a border.
+raised above the heatmap, with a border. Then: the four blocks must not look
+like two programs split apart (IFN-alpha x IL-6/STAT3 +0.10 and collagens x
+cholesterol +0.09 made a checkerboard).
 
-Programs, in this order (positive, negative, positive, negative), with ANTXR2's
+Programs are chosen so the blocks are separate from each other, using the
+program genes only (fig2b_heatmap_search.py, 9 positive x 7 negative candidates:
+programs with ANTXR2 >= 80th percentile and rho > 0.15 in every state, or
+<= 40th and rho < 0, < 20% gene overlap with IFN-alpha / collagens). ANTXR2's
 program-level standing in IBDverse fibroblasts (landscape_ref, by state):
   hallmark IFN-alpha response   rho +0.20 to +0.27, 91st-99th percentile (the 2a example)
   NABA collagens                rho -0.15 to  0.00, 13th-22nd (the pathway HFS was attributed to)
-  hallmark IL-6/JAK/STAT3       rho +0.23 to +0.32, 83rd-93rd (in the IFN programs' inflammatory
-                                module, fig2_modules.py)
-  hallmark cholesterol homeo.   rho -0.14 to -0.10,  7th-17th
-Second positive: hallmark complement was tried first (90th-98th, in 2b's corner),
-but its genes barely track ANTXR2 one by one (median +0.05) and hold together
-weakly (+0.15); among the top non-IFN hits IL-6/JAK/STAT3 reads clearest
-(+0.21, block +0.26; complement +0.05, coagulation +0.12, LTA +0.15, TNF-alpha /
-NF-kB +0.01). So this one block was chosen with ANTXR2's gene-level row in view:
-the panel illustrates, it does not test.
+  hallmark coagulation          rho +0.22 to +0.24, >= 80th; its fibroblast genes (CFH, C1R,
+                                CFD, GSN, A2M) are independent of the IFN genes (+0.02)
+                                while forming as tight a block (+0.37 vs +0.38)
+  hallmark cholesterol homeo.   rho -0.14 to -0.10,  7th-17th (--set four only)
+The low side is one axis in these cells: every candidate negative co-varies
+with collagens (EMT +0.28, TGF-beta +0.28, ECM regulators +0.24, myogenesis
++0.23, UPR +0.13); cholesterol is the most separate (+0.09) and its block the
+weakest (+0.20). Hence two sets: --set three (IFN-alpha, collagens,
+coagulation; recommended) and --set four (adds cholesterol). Earlier tries:
+complement and IL-6/JAK/STAT3 as the second positive both lean on the IFN genes
+(+0.11, +0.10).
 
 Genes: per program, the N_PER genes most correlated with the rest of their own
 program in these cells (item-rest rho, same estimator; the library's PC1
 weights alone are not fibroblast-specific, e.g. complement's top weights are
 myeloid genes that barely vary here, and a variance-share pick favours the most
 highly expressed genes), among genes that clear the
-landscape's expression floor, belong to none of the other three programs, and
+landscape's expression floor, belong to none of the other programs shown, and
 are the first of their paralog family (family(): COL6A1/COL6A2 -> COL6,
 GBP2/GBP4 -> GBP, IFI44/IFI44L -> IFI; so the heatmap has no duplicate rows).
 Order within a block: item-rest rho. The pick uses only the program's genes,
@@ -41,9 +48,9 @@ Population: IBDverse ileum, pooled fibroblasts, --state pooled (default: the
 three states together; donors are disjoint across states and the groups stay
 within donor) or normal (healthy only; too noisy at gene level, 867 cells).
 
-    PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2b_heatmap.py [--recompute] [--state normal]
-    -> /data/antxr2/fig2/panels/fig2b_heatmap.{svg,png}
-       /data/antxr2/fig2/tables/2b_heatmap_<state>.csv (matrix), 2b_heatmap_<state>.json (genes, counts)
+    PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2b_heatmap.py [--set three|four] [--recompute] [--state normal]
+    -> /data/antxr2/fig2/panels/fig2b_heatmap{,_three}.{svg,png}
+       /data/antxr2/fig2/tables/2b_heatmap_pooled{,_three}.{csv,json} (matrix; genes, counts)
 """
 import argparse
 import json
@@ -63,11 +70,11 @@ from fig2_fib_scatter import ACCENT
 
 warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
-BLOCKS = [("hallmark:INTERFERON_ALPHA_RESPONSE", "IFN-α\nresponse"),
-          ("matrisome:NABA_COLLAGENS", "collagens"),
-          ("hallmark:IL6_JAK_STAT3_SIGNALING", "IL-6/JAK/\nSTAT3"),
-          ("hallmark:CHOLESTEROL_HOMEOSTASIS", "cholesterol\nhomeostasis")]
-N_PER = 7
+IFN, COL = ("hallmark:INTERFERON_ALPHA_RESPONSE", "IFN-α\nresponse"), ("matrisome:NABA_COLLAGENS", "collagens")
+COAG, CHOL = ("hallmark:COAGULATION", "coagulation"), ("hallmark:CHOLESTEROL_HOMEOSTASIS", "cholesterol\nhomeostasis")
+SETS = {"four": ([IFN, COL, COAG, CHOL], 7),        # (programs in display order, genes per program)
+        "three": ([IFN, COL, COAG], 7)}
+BLOCKS, N_PER = SETS["four"]                     # set in main()
 CELLS = {"normal": ["fibroblast_pooled@normal"],
          "pooled": ["fibroblast_pooled@normal", "fibroblast_pooled@cd_uninflamed", "fibroblast_pooled@cd_inflamed"]}
 VMAX = 0.4
@@ -118,7 +125,7 @@ def pick(cands, ir):
     return sel, block
 
 
-def compute(state):
+def compute(state, tag):
     import memento
     import scipy.sparse as sp
     import program_landscape_ref_memento as M
@@ -144,18 +151,18 @@ def compute(state):
     m = e.pivot(index="target", columns="program", values="coef").reindex(index=sel, columns=sel)
     asym = np.nanmax(np.abs(m.values - m.values.T))
     m = (m + m.T) / 2
-    m.to_csv(FIG / f"tables/2b_heatmap_{state}.csv")
+    m.to_csv(FIG / f"tables/2b_heatmap_{tag}.csv")
     meta = dict(state=state, cells=CELLS[state], n_cells=int(a.n_obs), n_donors=int(o.donor.nunique()),
                 programs=[u for u, _ in BLOCKS], genes=sel, block=block, max_asymmetry=float(asym),
                 raw_mean={g: float(raw[g]) for g in sel}, detection={g: float(det[g]) for g in sel},
                 item_rest={g: float(ir[g]) for g in sel[1:]})
-    (FIG / f"tables/2b_heatmap_{state}.json").write_text(json.dumps(meta, indent=1))
+    (FIG / f"tables/2b_heatmap_{tag}.json").write_text(json.dumps(meta, indent=1))
     return m, meta
 
 
-def load(state):
-    m = pd.read_csv(FIG / f"tables/2b_heatmap_{state}.csv", index_col=0)
-    return m, json.loads((FIG / f"tables/2b_heatmap_{state}.json").read_text())
+def load(tag):
+    m = pd.read_csv(FIG / f"tables/2b_heatmap_{tag}.csv", index_col=0)
+    return m, json.loads((FIG / f"tables/2b_heatmap_{tag}.json").read_text())
 
 
 def summary(m, meta):
@@ -225,18 +232,22 @@ def draw(m, meta, out):
 
 
 def main():
+    global BLOCKS, N_PER
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="pooled", choices=list(CELLS))
+    ap.add_argument("--set", default="four", choices=list(SETS))
     ap.add_argument("--recompute", action="store_true")
     args = ap.parse_args()
-    path = FIG / f"tables/2b_heatmap_{args.state}.json"
+    BLOCKS, N_PER = SETS[args.set]
+    tag = args.state + ("" if args.set == "four" else f"_{args.set}")
+    path = FIG / f"tables/2b_heatmap_{tag}.json"
     fresh = path.exists() and json.loads(path.read_text()).get("programs") == [u for u, _ in BLOCKS]
-    m, meta = compute(args.state) if args.recompute or not fresh else load(args.state)
-    print(f"{args.state}: {meta['n_cells']} cells, {meta['n_donors']} donors; max asymmetry "
-          f"{meta['max_asymmetry']:.4f}")
+    m, meta = compute(args.state, tag) if args.recompute or not fresh else load(tag)
+    print(f"{tag}: {meta['n_cells']} cells, {meta['n_donors']} donors; max asymmetry {meta['max_asymmetry']:.4f}")
     print(summary(m, meta).round(2).to_string(index=False))
     print(" ".join(f"{g}({b.split(chr(10))[0]}, {meta['raw_mean'][g]:.2f})" for g, b in zip(meta["genes"], meta["block"])))
-    draw(m, meta, FIG / f"panels/fig2b_heatmap{'' if args.state == 'pooled' else '_' + args.state}.png")
+    suffix = tag.replace("pooled", "").replace("__", "_").strip("_")
+    draw(m, meta, FIG / f"panels/fig2b_heatmap{'_' + suffix if suffix else ''}.png")
 
 
 if __name__ == "__main__":

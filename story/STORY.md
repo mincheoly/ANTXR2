@@ -771,7 +771,7 @@ Decided 2026-11-29:
 - **D11. Four figures, on trial (user, 2026-11-29: "try the 4 Figure idea for
   now").** Figure 2 = fibroblasts (2a screen + UMAP, 2b IBDverse × GCA
   scatter, 2c gene-gene heatmap, illustrative: ANTXR2's row above 7 genes each
-  of IFN-α response, collagens, IL-6/JAK/STAT3 and cholesterol homeostasis;
+  of IFN-α response, collagens and coagulation;
   user 2026-11-30: the state panel adds nothing beyond 2b and goes to Extended
   Data with the skin scatter); Figure 3 = gut and airway epithelium (level
   with inflammation, interferon coupling and the type I association, airway
@@ -883,6 +883,13 @@ Decided 2026-11-29:
   ANTXR2 × block medians +0.14, +0.01, +0.21, −0.07. Complement was tried as
   the second positive and reads weakly gene by gene (+0.05). Healthy alone is
   too noisy at gene level (867 cells).
+- 2026-11-30, 2c revised (user: the four blocks read as two programs split
+  apart). Programs now chosen for separate blocks, from program genes only
+  (`fig2b_heatmap_search.py`): IFN-α response, collagens, coagulation.
+  Coagulation genes are independent of the IFN genes (+0.02) and track ANTXR2
+  (+0.12). No second negative separates from collagens: every program where
+  ANTXR2 sits low co-varies with the collagen genes (+0.09 to +0.28), one
+  matrix axis in these fibroblasts.
 
 ## 9. Suggested abstract shape
 
