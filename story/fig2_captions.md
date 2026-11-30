@@ -252,9 +252,9 @@ User 2026-11-24: the distinguishing version got too complicated; keep two ideas.
 
 ## 2b (draft 2026-11-28; redrawn 2026-11-29): fibroblast cross-dataset scatter — `scripts/fig2_fib_scatter.py` -> `/data/antxr2/fig2/panels/fig2_fib_scatter_{nontf,all}.{svg,png}`
 
-Since 2026-11-30 this is Figure 2d, the GCA comparison alone
+Since 2026-11-30 this is Figure 2b, the GCA comparison alone
 (`fig2_fib_scatter_gca`); the dermal atlas comparison (`fig2_fib_scatter_skin`)
-goes to Extended Data, and the gene-gene heatmap is 2b (below).
+goes to Extended Data, and the gene-gene heatmap is 2c (below).
 
 **Title (draft).** Interferon programs are the extreme ANTXR2 shares across
 fibroblast datasets whose profiles otherwise disagree.
@@ -304,16 +304,16 @@ real 200 values; mean −0.01): 91st percentile, excess +0.21. Right: this is
 repeated for every program (118 non-TF) × cell type × state; donors are pooled
 within an estimate and resampled (bootstrap) for every test; BH over all
 program × cell type tests. The three uses: above its matched genes (excess > 0;
-2c, 2d), the same in another dataset (2d), changed with inflammation (2c). The ANTXR2 value is recomputed here and checked against the
+2b, 2d), the same in another dataset (2b), changed with inflammation (2d). The ANTXR2 value is recomputed here and checked against the
 landscape table.
 
-### 2b (current, 2026-11-30) — `scripts/fig2b_heatmap.py` -> `panels/fig2b_heatmap.{svg,png}`, `tables/2b_heatmap_pooled.{csv,json}`
+### 2c (current, 2026-11-30; was 2b) — `scripts/fig2c_heatmap.py` -> `panels/fig2c_heatmap.{svg,png}`, `tables/2c_heatmap_pooled.{csv,json}`
 
 **Title (draft).** One gene at a time: ANTXR2 co-varies with two independent
 programs, interferon and coagulation, and not with collagens.
 
-**Caption notes.** Illustration, not a test (user 2026-11-30). Sits left of the
-per-donor coupling panel (2c); the IBDverse × GCA scatter is 2d (user 2026-11-30: c and d swapped, global before specific). IBDverse ileum, pooled fibroblasts, the three states together (2,538
+**Caption notes.** Illustration, not a test (user 2026-11-30). Sits right of the
+IBDverse × GCA scatter (2b; user 2026-11-30: b and c swapped, global before specific). IBDverse ileum, pooled fibroblasts, the three states together (2,538
 cells, 56 donors; donors are disjoint across states and correlations are pooled
 within donor x subtype). Noise-corrected correlation between two genes across
 cells (memento, the landscape's estimator; raw register, not the matched-gene
@@ -328,7 +328,7 @@ Diagonal blank; colour clipped at ±0.4.
 Medians, ANTXR2 × block: IFN-α +0.11, collagens +0.01, coagulation +0.12.
 Within blocks: +0.32, +0.36, +0.28. Between: IFN × coagulation +0.02, IFN ×
 collagens −0.02, collagens × coagulation −0.11.
-Why these programs (`scripts/fig2b_heatmap_search.py`, program genes only):
+Why these programs (`scripts/fig2c_heatmap_search.py`, program genes only):
 coagulation is the positive whose genes are independent of the IFN genes while
 forming as tight a block (complement +0.11 and IL-6/JAK/STAT3 +0.10 with the IFN
 genes, so they read as one program split in two). A second negative was tried
@@ -357,7 +357,7 @@ percentile for every active non-TF program (activity SD ≥ 0.2), IFN programs
 violet; their median rank among 113–114 programs is 6.5, 6.5 and 3 (by ρ: 22,
 11, 24; best 4–6).
 
-### 2c (current, 2026-11-30; was 2d) — `scripts/fig2c_coupling_donors.py` -> `panels/fig2c_coupling.{svg,png}`; values `scripts/donor_ifn_coupling.py` -> `tables/2d_donor_ifn{,_mean}.csv`
+### 2d (current, 2026-11-30) — `scripts/fig2d_coupling_donors.py` -> `panels/fig2d_coupling.{svg,png}`; values `scripts/donor_ifn_coupling.py` -> `tables/2d_donor_ifn{,_mean}.csv`
 
 **Title (draft).** In gut epithelium, ANTXR2's interferon coupling rises with
 inflammation in proliferating-stem, progenitor and villus enterocytes.

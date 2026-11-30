@@ -1,4 +1,5 @@
-"""Figure 2b: the raw gene-gene correlations behind the screen (illustration).
+"""Figure 2c (was 2b; user 2026-11-30: b and c swapped, global before specific): the raw
+gene-gene correlations behind the screen (illustration).
 
 User 2026-11-30: "a square pairwise heatmap of raw correlations displaying the
 interferon coexpression", then: two positive and two negative programs,
@@ -8,7 +9,7 @@ like two programs split apart (IFN-alpha x IL-6/STAT3 +0.10 and collagens x
 cholesterol +0.09 made a checkerboard).
 
 Programs are chosen so the blocks are separate from each other, using the
-program genes only (fig2b_heatmap_search.py, 9 positive x 7 negative candidates:
+program genes only (fig2c_heatmap_search.py, 9 positive x 7 negative candidates:
 programs with ANTXR2 >= 80th percentile and rho > 0.15 in every state, or
 <= 40th and rho < 0, < 20% gene overlap with IFN-alpha / collagens). ANTXR2's
 program-level standing in IBDverse fibroblasts (landscape_ref, by state):
@@ -22,8 +23,8 @@ The low side is one axis in these cells: every candidate negative co-varies
 with collagens (EMT +0.28, TGF-beta +0.28, ECM regulators +0.24, myogenesis
 +0.23, UPR +0.13); cholesterol is the most separate (+0.09) and its block the
 weakest (+0.20). Hence two sets: --set three (IFN-alpha, collagens,
-coagulation; Figure 2b) and --set four (adds cholesterol). Genes per program in
-Figure 2b: 10 IFN-alpha, 7 collagens, 10 coagulation (user 2026-11-30, after
+coagulation; Figure 2c) and --set four (adds cholesterol). Genes per program in
+Figure 2c: 10 IFN-alpha, 7 collagens, 10 coagulation (user 2026-11-30, after
 trying 10 each: collagens run out after one gene per collagen type, the 8th-10th
 are sparse or go with coagulation and the collagen block drops from +0.36 to
 +0.14). Earlier tries:
@@ -52,9 +53,9 @@ Population: IBDverse ileum, pooled fibroblasts, --state pooled (default: the
 three states together; donors are disjoint across states and the groups stay
 within donor) or normal (healthy only; too noisy at gene level, 867 cells).
 
-    PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2b_heatmap.py [--set three|four] [--n 10,7,10] [--recompute] [--state normal]
-    -> /data/antxr2/fig2/panels/fig2b_heatmap.{svg,png} (default: three programs, 10 / 7 / 10 genes; Figure 2b)
-       /data/antxr2/fig2/tables/2b_heatmap_pooled.{csv,json} (matrix; genes, counts)
+    PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2c_heatmap.py [--set three|four] [--n 10,7,10] [--recompute] [--state normal]
+    -> /data/antxr2/fig2/panels/fig2c_heatmap.{svg,png} (default: three programs, 10 / 7 / 10 genes; Figure 2c)
+       /data/antxr2/fig2/tables/2c_heatmap_pooled.{csv,json} (matrix; genes, counts)
        other sets / counts: suffixes _four, _n<k>
 """
 import argparse
@@ -77,7 +78,7 @@ warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
 IFN, COL = ("hallmark:INTERFERON_ALPHA_RESPONSE", "IFN-α\nresponse"), ("matrisome:NABA_COLLAGENS", "collagens")
 COAG, CHOL = ("hallmark:COAGULATION", "coagulation"), ("hallmark:CHOLESTEROL_HOMEOSTASIS", "cholesterol\nhomeostasis")
-SETS = {"three": ([IFN, COL, COAG], {IFN[0]: 10, COL[0]: 7, COAG[0]: 10}),   # Figure 2b (user 2026-11-30)
+SETS = {"three": ([IFN, COL, COAG], {IFN[0]: 10, COL[0]: 7, COAG[0]: 10}),   # Figure 2c (user 2026-11-30)
         "four": ([IFN, COL, COAG, CHOL], 7)}      # (programs in display order, genes per program)
 BLOCKS, N_PER = SETS["three"]                    # set in main()
 CELLS = {"normal": ["fibroblast_pooled@normal"],
@@ -156,18 +157,18 @@ def compute(state, tag):
     m = e.pivot(index="target", columns="program", values="coef").reindex(index=sel, columns=sel)
     asym = np.nanmax(np.abs(m.values - m.values.T))
     m = (m + m.T) / 2
-    m.to_csv(FIG / f"tables/2b_heatmap_{tag}.csv")
+    m.to_csv(FIG / f"tables/2c_heatmap_{tag}.csv")
     meta = dict(state=state, cells=CELLS[state], n_cells=int(a.n_obs), n_donors=int(o.donor.nunique()),
                 programs=[u for u, _ in BLOCKS], genes=sel, block=block, max_asymmetry=float(asym),
                 raw_mean={g: float(raw[g]) for g in sel}, detection={g: float(det[g]) for g in sel},
                 item_rest={g: float(ir[g]) for g in sel[1:]})
-    (FIG / f"tables/2b_heatmap_{tag}.json").write_text(json.dumps(meta, indent=1))
+    (FIG / f"tables/2c_heatmap_{tag}.json").write_text(json.dumps(meta, indent=1))
     return m, meta
 
 
 def load(tag):
-    m = pd.read_csv(FIG / f"tables/2b_heatmap_{tag}.csv", index_col=0)
-    return m, json.loads((FIG / f"tables/2b_heatmap_{tag}.json").read_text())
+    m = pd.read_csv(FIG / f"tables/2c_heatmap_{tag}.csv", index_col=0)
+    return m, json.loads((FIG / f"tables/2c_heatmap_{tag}.json").read_text())
 
 
 def summary(m, meta):
@@ -250,7 +251,7 @@ def main():
         ns = [int(x) for x in args.n.split(",")]
         N_PER = ns[0] if len(ns) == 1 else {u: k for (u, _), k in zip(BLOCKS, ns)}
         tag += "_n" + "-".join(map(str, ns))
-    path = FIG / f"tables/2b_heatmap_{tag}.json"
+    path = FIG / f"tables/2c_heatmap_{tag}.json"
     fresh = (path.exists() and json.loads(path.read_text()).get("programs") == [u for u, _ in BLOCKS]
              and len(json.loads(path.read_text())["genes"])
              == 1 + (sum(N_PER.values()) if isinstance(N_PER, dict) else N_PER * len(BLOCKS)))
@@ -259,7 +260,7 @@ def main():
     print(summary(m, meta).round(2).to_string(index=False))
     print(" ".join(f"{g}({b.split(chr(10))[0]}, {meta['raw_mean'][g]:.2f})" for g, b in zip(meta["genes"], meta["block"])))
     suffix = tag.replace("pooled", "").replace("__", "_").strip("_")
-    draw(m, meta, FIG / f"panels/fig2b_heatmap{'_' + suffix if suffix else ''}.png")
+    draw(m, meta, FIG / f"panels/fig2c_heatmap{'_' + suffix if suffix else ''}.png")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
 """Figure 2c program search (user 2026-11-30): which second positive and second negative
 keep the heatmap blocks separate. Every candidate program gets its 7 item-rest genes (as in
-fig2b_heatmap.py); one gene-gene matrix over all of them; between-block medians for every
+fig2c_heatmap.py); one gene-gene matrix over all of them; between-block medians for every
 set. ANTXR2 is in the matrix but not used to choose.
 
-    PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2b_heatmap_search.py
-    -> /data/antxr2/fig2/tables/2b_heatmap_search_matrix.csv; tables printed
+    PYTHONPATH=<memento worktree> ANTXR2_LANDSCAPE_RUN=ref python scripts/fig2c_heatmap_search.py
+    -> /data/antxr2/fig2/tables/2c_heatmap_search_matrix.csv; tables printed
 """
 import itertools, sys, warnings
 sys.path.insert(0, "/home/ubuntu/Github/ANTXR2/scripts")
@@ -12,7 +12,7 @@ warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, scipy.sparse as sp, memento
 import program_landscape_ref_memento as M
 from program_config import FILTER_MEAN_THRESH, SEED, TARGET
-import fig2b_heatmap as H
+import fig2c_heatmap as H
 progs, _, _ = M.setup()
 parts = [M.load_cell(c, lean=True) for c in H.CELLS["pooled"]]
 genes = parts[0][2]
@@ -58,7 +58,7 @@ Wg = pd.DataFrame(np.eye(len(allg)), index=allg, columns=allg)
 r = memento.ht_program_correlation(a, Wg, allg, "condition", None, scale=None, num_boot=2, resample_cells=True, random_state=SEED)
 m = r[(r.kind == "estimate") & (r.statistic == "coef")].pivot(index="target", columns="program", values="coef").reindex(index=allg, columns=allg)
 m = (m + m.T) / 2
-m.to_csv("/data/antxr2/fig2/tables/2b_heatmap_search_matrix.csv")
+m.to_csv("/data/antxr2/fig2/tables/2c_heatmap_search_matrix.csv")
 def med(A, B):
     v = m.loc[A, B].values
     v = v[np.triu_indices_from(v, 1)] if A == B else v.ravel()

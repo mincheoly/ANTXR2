@@ -2,9 +2,9 @@
 fig1_assemble.py, whose panels draw their own letters).
 
 Three-figure plan (user 2026-11-30; the four-figure trial's epithelium figure is split):
-  fig2  what ANTXR2 co-varies with: a screen + UMAP, b gene-gene heatmap | c gut epithelial IFN
-        coupling per donor by state, d IBDverse x GCA scatter | e airway HTEC by stimulus
-        (c and d swapped, user 2026-11-30: global before specific)
+  fig2  what ANTXR2 co-varies with: a screen + UMAP, b IBDverse x GCA scatter | c gene-gene
+        heatmap (b and c swapped, user 2026-11-30: global before specific), d gut epithelial
+        IFN coupling per donor by state | e airway HTEC by stimulus
   fig3  stimulation (means): opens with fig3_mean_by_state | fig3_paired (in vivo, inflamed
         gut epithelium); added when its stimulation rows are drawn
   Extended Data: fibroblast IFN in every state (fig2c_fib_ifn), skin scatter, type I vs gamma
@@ -25,8 +25,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 FIGS = {   # rows of panels; a row may hold several panels side by side (widths sum to 7.0 in)
     "fig2": (Path("/data/antxr2/fig2/panels"),
-             [[("a", "fig2a_screen")], [("b", "fig2b_heatmap"), ("c", "fig2c_coupling")],
-              [("d", "fig2_fib_scatter_gca"), ("e", "fig2e_htec")]]),
+             [[("a", "fig2a_screen")], [("b", "fig2_fib_scatter_gca"), ("c", "fig2c_heatmap")],
+              [("d", "fig2d_coupling"), ("e", "fig2e_htec")]]),
 }
 SURF = (252, 252, 251)
 LETTER_PT = 10
