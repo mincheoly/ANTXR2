@@ -394,6 +394,27 @@ def spread(y, gap, lo, hi):
     return y
 
 
+# Pastel theme (user 2026-12-01: "let's try a pastel theme overall"). Mid-tone marks,
+# pastel tints for fills; validated with validate_palette.py (stimulus hues all pairs
+# pass; grey vs coral protan dE 7.4 is in the 6-8 band, legal with the text labels every
+# box carries; mustard and grey contrast < 3:1, also labelled; states pass the ordinal
+# checks).
+P_REF = "#928e87"            # control / reference
+P_T1 = "#e76f51"             # type I interferon (and interferon response: ISG score)
+P_T2 = "#3d7cc9"             # IFN-gamma (type II)
+P_T3 = "#d6ae2b"             # IFN-lambda (type III)
+P_ACCENT = "#7464d8"         # ANTXR2; emphasis (human)
+P_STATE = {"normal": "#82b8ad", "cd_uninflamed": "#4f9a8f", "cd_inflamed": "#1f665d"}
+P_WASH = 0.32                # box fill alpha: a pastel tint of the mark colour
+
+
+def tint(col, f=0.75):
+    """Mix a colour toward the surface by f (0 = colour, 1 = surface)."""
+    c = np.array(matplotlib.colors.to_rgb(col))
+    s_ = np.array(matplotlib.colors.to_rgb(SURF))
+    return tuple((1 - f) * c + f * s_)
+
+
 def box(ax, x, v, col, width=0.5, lw=0.8, wash=0.1, whis=1.5, zorder=3):
     """Box for box + strip panels (user 2026-11-30; dataviz skill): hairline outline in
     the series colour, a ~10% wash, a heavier median, whiskers, no outlier marks

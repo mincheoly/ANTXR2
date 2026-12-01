@@ -16,11 +16,12 @@ lightning bolt for the stimulus.
 
   top     physiologic state (in vivo): healthy donor and Crohn's patient ->
           ileal biopsies: healthy, CD uninflamed, CD inflamed (villi blunted,
-          immune cells, interferon-high marks in violet) -> single cells
+          immune cells, interferon-high marks in coral) -> single cells
   bottom  exogenous interferon (in vitro): cells of one donor (fibroblast,
           ciliated cell, monocyte, lymphocyte icons; several species for
           fibroblasts) -> control dish and IFN dish under a violet bolt
-          (IFN-alpha / beta, gamma, lambda)
+          (IFN-alpha / beta, gamma, lambda); pastel palette (fig2b_landscape P_*): states teal,
+          interferon coral
   end     each lane ends in the panels that show its data (b, c; d-f). The
           shared read-out sketch was dropped (user 2026-12-01: "stating the
           obvious while not obviously communicating it")
@@ -44,8 +45,8 @@ from fig2_fib_scatter import ACCENT, NEUTRAL
 warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
 W, H = 7.0, 2.15
-TISSUE, TISSUE_EDGE = "#ece7e1", "#8f8a83"
-SOFT = "#f4f3f0"
+TISSUE, TISSUE_EDGE = "#f6e1da", "#c79a8c"      # pastel mucosa
+SOFT = "#eef3f7"                                    # pastel cell / dish fill
 
 
 def txt(ax, x, y, s, size=5.6, color=None, **kw):
@@ -86,7 +87,7 @@ def villi(ax, x0, y0, w, h, n, frac, inflamed=False, rng=None):
         ax.scatter(x0 + 0.05 * w + 0.9 * w * rng.random(k), y0 + 0.02 + 0.6 * base * rng.random(k) + 0.03,
                    s=2.2, color=F.INK2, lw=0, zorder=4)
         ax.scatter(x0 + 0.05 * w + 0.9 * w * rng.random(9), y0 + 0.04 + (base + 0.25 * (h - base)) * rng.random(9),
-                   s=5, color=ACCENT, lw=0, zorder=4)
+                   s=5, color=F.P_T1, lw=0, zorder=4)
 
 
 def dish(ax, x, y, r, rng, ink=None):
@@ -139,8 +140,8 @@ def main():
 
     # ---------------- top lane: physiologic state, in vivo
     txt(ax, 0.3, H - 0.06, "Physiologic state · in vivo", size=6.3, color=F.INK, fontweight="bold", va="top")
-    person(ax, 0.55, ytop + 0.05, 0.46, F.STATE_COL["normal"])
-    person(ax, 1.1, ytop + 0.05, 0.46, F.STATE_COL["cd_inflamed"])
+    person(ax, 0.55, ytop + 0.05, 0.46, F.P_STATE["normal"])
+    person(ax, 1.1, ytop + 0.05, 0.46, F.P_STATE["cd_inflamed"])
     txt(ax, 0.55, ytop - 0.03, "healthy\ndonor", size=5.2, ha="center", va="top")
     txt(ax, 1.1, ytop - 0.03, "Crohn's\npatient", size=5.2, ha="center", va="top")
     arrow(ax, (1.42, ytop + 0.27), (1.75, ytop + 0.27), "biopsy")
@@ -152,7 +153,7 @@ def main():
         villi(ax, x0, ytop + 0.07, sw, sh, 8, frac, inflamed=infl, rng=rng)
         txt(ax, x0 + sw / 2, ytop - 0.03, lab, size=5.3, color=F.INK, ha="center", va="top")
     xi = x00 + 2 * (sw + gap)                 # key for the inflamed strip's marks
-    ax.scatter([xi + 0.36], [ytop - 0.19], s=5, color=ACCENT, lw=0)
+    ax.scatter([xi + 0.36], [ytop - 0.19], s=5, color=F.P_T1, lw=0)
     txt(ax, xi + 0.41, ytop - 0.19, "interferon-high cells", size=4.9, va="center")
     xa, xb = x00 + (sw + gap), x00 + 2 * (sw + gap) + sw
     yb = ytop + 0.07 + sh + 0.08
@@ -169,10 +170,10 @@ def main():
     txt(ax, 0.3, ybot + 0.02, "fibroblasts, airway epithelium, blood cells,\nkeratinocytes; fibroblasts from 10 species",
         size=5.0, va="top")
     arrow(ax, (2.05, ybot + 0.3), (2.4, ybot + 0.3), "culture")
-    dish(ax, 2.95, ybot + 0.26, 0.36, rng)
+    dish(ax, 2.95, ybot + 0.26, 0.36, rng, ink=F.P_REF)
     txt(ax, 2.95, ybot + 0.04, "control", size=5.3, color=F.INK, ha="center", va="top")
-    dish(ax, 4.05, ybot + 0.26, 0.36, rng, ink=matplotlib.colors.to_rgba(ACCENT, 0.75))
-    bolt(ax, 4.05, ybot + 0.6, 0.2, ACCENT)
+    dish(ax, 4.05, ybot + 0.26, 0.36, rng, ink=F.P_T1)
+    bolt(ax, 4.05, ybot + 0.6, 0.2, F.P_T1)
     txt(ax, 4.05, ybot + 0.04, "+ interferon", size=5.3, color=F.INK, ha="center", va="top")
     txt(ax, 4.36, ybot + 0.68, "IFN-α, β (type I)\nIFN-γ (type II)\nIFN-λ (type III)", size=5.0, va="center")
     txt(ax, 3.5, ybot + 0.26, "same\ndonor", size=4.9, ha="center", va="center", style="italic")

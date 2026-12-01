@@ -932,6 +932,13 @@ Decided 2026-11-29:
   (+0.12). No second negative separates from collagens: every program where
   ANTXR2 sits low co-varies with the collagen genes (+0.09 to +0.28), one
   matrix axis in these fibroblasts.
+- 2026-12-01, pastel palette for Figure 3 (user: "let's try a pastel theme
+  overall"): mid-tone marks with pastel fills, colour by meaning (states teal
+  ramp; control grey; type I coral; IFN-γ blue; IFN-λ mustard; ANTXR2 violet),
+  defined once in `fig2b_landscape.py` (P_*), checked with
+  `scripts/validate_palette.py` (a Python port of the dataviz validator).
+  Figures 1-2 not yet switched. 3d now shows levels per donor (control and
+  interferon, own unit per experiment), not fold changes (user).
 - 2026-12-01, Figure 3: weak and type I panels merged into 3d, by cell type
   then interferon, MX1 comparison removed (user); 3a's read-out sketch
   dropped, lanes end in the panels they feed (b, c; d-f). CD14+ monocytes and

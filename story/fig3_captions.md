@@ -1,7 +1,10 @@
 # Figure 3 captions (stimulation; three-figure plan, D12)
 
 Panel titles live here, not in the panels. Figure 3 is means only: what raises
-ANTXR2's level. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 9.05 in): a study-design
+ANTXR2's level. Pastel palette (user 2026-12-01; `fig2b_landscape.py` P_*, checked
+with `scripts/validate_palette.py`): states teal (light → dark), control grey,
+type I interferon and the ISG score coral, IFN-γ blue, IFN-λ mustard, ANTXR2 and
+human violet. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 9.05 in): a study-design
 illustration; b level by state | c same patient (in vivo); d by cell type, then
 interferon; e cell-type-dependent | f human-only (`scripts/fig3_stim.py`; every plotted value in
 `/data/antxr2/fig2/tables/3_stim.csv`). Box + strip, one point per donor (or
@@ -61,28 +64,31 @@ patient × population the size of the ANTXR2 rise does not track the ISG rise
 
 ## Stimulation — `scripts/fig3_stim.py`
 
-### d — By cell type, then interferon — `panels/fig3_byifn.{svg,png}`
+### d — By cell type, then interferon — `panels/fig3_byifn.{svg,png}`; values `tables/3d_levels.csv`
 
 **Title (draft).** Type I interferon raises ANTXR2 modestly in fibroblasts,
 monocytes and airway ciliated cells; IFN-γ does not.
 
-**Caption notes.** Old 3c (weak) and 3d (type I) merged, grouped by cell type and
-then interferon; the MX1 comparison removed (user 2026-12-01). ANTXR2 log2 fold
-change, interferon vs control, same donor; type I boxes ink, IFN-γ and -λ grey;
-"k/n" = units up. Dermal fibroblasts: Hagai 2018 bulk RNA-seq, IFN-β 8 h, 6 donor
-pairs, +0.53 (6 of 6). CD14+ monocytes: Kang 2018 PBMC, IFN-β 6 h, 8 donors, +0.71
-median (8 of 8; Wilcoxon p = 0.008). Airway ciliated cells: HTEC (GSE274751),
-2 donors × 5 time points (3–48 h), each against its donor's untreated sample;
-the 10 points per stimulus are not independent, so no test is drawn; IFN-α +0.63
-(10 of 10), IFN-β +0.49 (10 of 10), IFN-γ +0.05 (6 of 10), IFN-λ +0.05 (7 of 10);
-the IFN-γ arm was active (all cells: IRF1 +4.1, GBP1 +3.4, CXCL10 +4.0 log2);
-ANTXR2 UMIs per sample 21–103. Bejjani 2026, IFN-β 1 nM 6 h, 4 donors: +1.1
-(4 of 4; 2 h +0.31, 4 of 4). Skin keratinocytes (Swindell 2012, GSE36287, arrays,
-probe 225524_at, 3 donors): IFN-α +0.27 (2 of 3; mild arm, MX1 ×2.9), IFN-γ −0.21
-(0 of 3; second probe −0.40 to −0.93). For scale (not drawn): MX1 rises +4.3 to
-+8.9 log2 in the same donors. Not drawn: mouse colon organoids + IFN-γ and ileal
-organoids + astrovirus (mostly type III); neither raised ANTXR2. CD14+ monocytes
-and Bejjani ciliated cells reappear in 3e; human fibroblasts in 3f.
+**Caption notes.** Levels, not fold changes (user 2026-12-01: "show control
+separately"): ANTXR2 per donor under control and interferon, each experiment on
+its own axis in its own unit; grey lines join a donor's control to its
+stimulated value; boxes where n ≥ 4, a median tick otherwise; "k/n" = units
+above their own donor's control. Colours: control grey, type I coral, IFN-γ
+blue, IFN-λ mustard. Dermal fibroblasts: Hagai 2018 bulk RNA-seq, IFN-β 8 h, 6
+donor pairs, CPM: control 118 → 159 median (6 of 6 up; +0.53 log2). CD14+
+monocytes: Kang 2018 PBMC, IFN-β 6 h, 8 donors, pooled CP10k 0.23 → 0.31 (8 of
+8; Wilcoxon p = 0.008). Airway ciliated cells, HTEC (GSE274751): 2 donors (circle,
+square) × 5 time points (3–48 h) per interferon against each donor's untreated
+sample (CP10k 0.089 median); IFN-α 0.137 (10 of 10), IFN-β 0.122 (10 of 10),
+IFN-γ 0.091 (6 of 10), IFN-λ 0.094 (7 of 10); not independent replicates, so no
+test is drawn; the IFN-γ arm was active (all cells: IRF1 +4.1, GBP1 +3.4, CXCL10
++4.0 log2). Bejjani 2026, IFN-β 1 nM 6 h, 4 donors: CP10k 0.093 → 0.177 (4 of 4).
+Skin keratinocytes (Swindell 2012, GSE36287, RMA log2, probe 225524_at, 3
+donors): IFN-α 2 of 3 up (mild arm, MX1 ×2.9), IFN-γ 0 of 3. For scale (not
+drawn): MX1 rises +4.3 to +8.9 log2 in the same donors. Not drawn: mouse colon
+organoids + IFN-γ and ileal organoids + astrovirus (mostly type III); neither
+raised ANTXR2. CD14+ monocytes and Bejjani ciliated cells reappear in 3e (as
+fold changes); human fibroblasts in 3f.
 
 ### e — Cell-type-dependent — `panels/fig3_celltype.{svg,png}`
 
