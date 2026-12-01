@@ -1,30 +1,30 @@
 # Figure 3 captions (stimulation; three-figure plan, D12)
 
 Panel titles live here, not in the panels. Figure 3 is means only: what raises
-ANTXR2's level. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 8.85 in): a set-up
-diagram; b level by state | c same patient (in vivo); d weak | e type I; f
+ANTXR2's level. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 9.05 in): a study-design
+illustration; b level by state | c same patient (in vivo); d weak | e type I; f
 cell-type-dependent | g human-only (`scripts/fig3_stim.py`; every plotted value in
 `/data/antxr2/fig2/tables/3_stim.csv`). Box + strip, one point per donor (or
 donor × time); "k/n" above a box = units with ANTXR2 up.
 
-## a — Set-up — `scripts/fig3a_setup.py` -> `panels/fig3a_setup.{svg,png}`
+## a — Study design — `scripts/fig3a_setup.py` -> `panels/fig3a_setup.{svg,png}`
 
-**Title (draft).** Figure 3 asks whether ANTXR2's level changes between
-conditions, not whether it co-varies within one.
+**Title (draft).** Two ways to change interferon tone: disease state in vivo and
+interferon added in vitro, read out the same way.
 
-**Caption notes.** Diagram (user 2026-12-01: the move from Figure 2's
-within-condition co-variation to between-condition differences was not
-obvious). (1) Two kinds of contrast: physiologic state in vivo (healthy, CD
-uninflamed, CD inflamed gut) and exogenous interferon in vitro (control vs
-IFN-α, -β, -γ or -λ, cultured cells of the same donor). (2) For each donor (or
-sample) and cell type, the cells are pooled into one value, ANTXR2 counts per
-10k (bulk: normalised counts); MX1 is measured the same way, as the
-interferon-response yardstick. (3) Two designs: between donors where each state
-is a different set of people (IBDverse; groups compared, donor bootstrap of the
-ratio of means), and within donor where the same patient or donor is measured
-in both conditions (paired biopsies, stimulation; a log2 fold change per donor).
-The step-3 marks are schematic, not data. (4) Which panel asks what. Right: the
-contrast with Figure 2 (ρ across cells within one condition).
+**Caption notes.** Illustration (user 2026-12-01: more graphics for disease and
+stimulation, no explanatory half; style after published study-design panels:
+Martin et al. 2019 Fig. 1A, IBDverse Fig. 1a, Kang et al. 2018, Hagai et al.
+2018 Fig. 1a). Top, physiologic state in vivo: ileal biopsies from healthy
+donors and Crohn's patients, uninflamed and inflamed (in the paired cohorts both
+from the same patient; IBDverse biopsies are unpaired); the inflamed mucosa is
+drawn with blunted villi, immune infiltrate and interferon-high cells (violet).
+Bottom, exogenous interferon in vitro: cultured cells of one donor (fibroblasts,
+airway epithelium, blood cells, keratinocytes; fibroblasts from 10 species),
+control vs interferon (bolt: IFN-α or -β, type I; IFN-γ, type II; IFN-λ, type
+III). Right: both arms give the same read-out, ANTXR2 per donor and cell type
+(cells pooled; MX1 measured alongside), condition vs reference (healthy, the
+uninflamed biopsy, or the control dish). Marks are schematic, not data.
 
 ## In vivo opening — `scripts/fig3_means.py`
 

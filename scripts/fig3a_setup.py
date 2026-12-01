@@ -1,23 +1,30 @@
-"""Figure 3a: what Figure 3 compares (analysis set-up diagram).
+"""Figure 3a: study design, drawn (two arms: physiologic state, exogenous interferon).
 
-User 2026-12-01: "the fact that we are talking about differences across
-state/stim is not obvious when we transition to Figure 3. 3a needs to be a
-diagram of our analysis setup" (diagramming skill). Figure 2 measured
-co-variation across cells within one condition; Figure 3 measures a change in
-ANTXR2's level between conditions. The drawing shows that mechanism, in the same
-four-step layout as 2a:
-  1 conditions   physiologic state in vivo (healthy, CD uninflamed, CD inflamed)
-                 and exogenous interferon in vitro (control vs IFN-alpha, -beta,
-                 -gamma, -lambda)
-  2 one value per donor   the cells of one type from one donor pooled: ANTXR2
-                 counts per 10k (MX1 the same way, as the interferon yardstick)
-  3 compare      the two designs, drawn as what they are: between donors (IBDverse
-                 has one sample per donor, so states are different people: groups
-                 compared) and within donor (paired biopsies, stimulated vs control
-                 cells of the same donor: a fold change per donor)
-  4 questions    which panel asks what (b-g)
-Right: the contrast with Figure 2. Explanations live in the caption
-(story/fig3_captions.md). Toy marks in step 3 are schematic, not data.
+User 2026-12-01: the move from Figure 2 (co-variation within a condition) to
+differences across state / stimulation was not obvious; first diagram was "not
+the kind of diagram I had in mind": more graphics for stimulation ("thunder"
+clip-art style) and disease; drop the right half (design comparison, questions,
+note). Inspiration (study-design panels in the literature; text descriptions
+found by web search, 2026-12-01): Martin et al. 2019 Cell Fig. 1A (resected
+ileum, paired inflamed / uninflamed tissue), IBDverse Fig. 1a (healthy donors
+and CD patients -> biopsies -> single cells), Kang et al. 2018 (donor PBMCs
+cultured with or without IFN-beta), Hagai et al. 2018 Nature Fig. 1a (fibroblasts
+from several species, stimulated or control), the Immune Dictionary Fig. 1
+(cytokine stimulation workflow). Shared vocabulary: person silhouettes for
+donors, a tissue strip for disease state, dishes with a stimulus symbol, a
+lightning bolt for the stimulus.
+
+  top     physiologic state (in vivo): healthy donor and Crohn's patient ->
+          ileal biopsies: healthy, CD uninflamed, CD inflamed (villi blunted,
+          immune cells, interferon-high marks in violet) -> single cells
+  bottom  exogenous interferon (in vitro): cells of one donor (fibroblast,
+          ciliated cell, monocyte, lymphocyte icons; several species for
+          fibroblasts) -> control dish and IFN dish under a violet bolt
+          (IFN-alpha / beta, gamma, lambda)
+  right   both arms end in the same read-out: ANTXR2 per donor, condition vs
+          reference (schematic box + strip; MX1 alongside)
+Everything is drawn in inch coordinates (aspect equal), so shapes are true.
+Explanations live in the caption (story/fig3_captions.md); marks are schematic.
 
     python scripts/fig3a_setup.py -> /data/antxr2/fig2/panels/fig3a_setup.{svg,png}
 """
@@ -28,109 +35,169 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import Circle, Ellipse, FancyArrowPatch, FancyBboxPatch, Polygon
 
 import fig2b_landscape as F      # house style
 from fig2_fib_scatter import ACCENT, NEUTRAL
-from fig2a_screen import arrow, note, step
 
 warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
-SX = 0.86
-H = 1.95
+W, H = 7.0, 2.15
+TISSUE, TISSUE_EDGE = "#ece7e1", "#8f8a83"
+SOFT = "#f4f3f0"
 
 
-def chip(L, x, y, w, h, text, fc, ec, tc, fs=5.3, lw=0.7):
-    L.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.003,rounding_size=0.012", transform=L.transData,
-                               fc=fc, ec=ec, lw=lw))
-    L.text(x + w / 2, y + h / 2, text, transform=L.transData, fontsize=fs, color=tc, ha="center", va="center",
-           linespacing=1.05)
+def txt(ax, x, y, s, size=5.6, color=None, **kw):
+    ax.text(x, y, s, fontsize=size, color=color or F.INK2, linespacing=1.15, **kw)
+
+
+def arrow(ax, a, b, label=None, dy=0.05, color=None):
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=7, lw=0.8, color=color or F.INK2,
+                                 shrinkA=0, shrinkB=0, zorder=2))
+    if label:
+        txt(ax, (a[0] + b[0]) / 2, max(a[1], b[1]) + dy, label, size=5.2, ha="center", va="bottom", style="italic")
+
+
+def person(ax, x, y, s, col):
+    """Silhouette: head + shoulders; (x, y) = feet centre, s = height."""
+    ax.add_patch(Circle((x, y + 0.78 * s), 0.17 * s, fc=col, ec="none", zorder=3))
+    ax.add_patch(FancyBboxPatch((x - 0.27 * s, y), 0.54 * s, 0.52 * s, boxstyle=f"round,pad=0,rounding_size={0.2 * s}",
+                                fc=col, ec="none", zorder=3))
+
+
+def villi(ax, x0, y0, w, h, n, frac, inflamed=False, rng=None):
+    """Mucosa strip: a base band and n villi (rounded fingers) of height frac * h."""
+    base = 0.22 * h
+    pts = [(x0, y0), (x0 + w, y0), (x0 + w, y0 + base)]
+    fw = w / n * 0.62
+    for i in range(n)[::-1]:
+        cx = x0 + (i + 0.5) * w / n
+        fh = frac * (h - base) * (0.85 + 0.3 * rng.random()) if inflamed else frac * (h - base)
+        r = fw / 2
+        pts += [(cx + r, y0 + base), (cx + r, y0 + base + max(fh - r, 0))]
+        ang = np.linspace(0, np.pi, 9)
+        pts += [(cx + r * np.cos(a), y0 + base + max(fh - r, 0) + r * np.sin(a)) for a in ang]
+        pts += [(cx - r, y0 + base)]
+    pts += [(x0, y0 + base)]
+    ax.add_patch(Polygon(pts, closed=True, fc=TISSUE, ec=TISSUE_EDGE, lw=0.6, zorder=3, joinstyle="round"))
+    if inflamed:   # immune infiltrate (ink) and interferon-high cells (violet) in the base
+        k = 16
+        ax.scatter(x0 + 0.05 * w + 0.9 * w * rng.random(k), y0 + 0.02 + 0.6 * base * rng.random(k) + 0.03,
+                   s=2.2, color=F.INK2, lw=0, zorder=4)
+        ax.scatter(x0 + 0.05 * w + 0.9 * w * rng.random(9), y0 + 0.04 + (base + 0.25 * (h - base)) * rng.random(9),
+                   s=5, color=ACCENT, lw=0, zorder=4)
+
+
+def dish(ax, x, y, r, rng, ink=None):
+    ax.add_patch(Ellipse((x, y), 2 * r, 0.72 * r, fc=SOFT, ec=F.INK2, lw=0.7, zorder=3))
+    ax.add_patch(Ellipse((x, y + 0.02 * r), 1.75 * r, 0.56 * r, fc="none", ec=NEUTRAL, lw=0.4, zorder=3))
+    for _ in range(11):
+        a, d = rng.uniform(0, 2 * np.pi), rng.uniform(0, 0.75) ** 0.5
+        ax.add_patch(Ellipse((x + 0.72 * r * d * np.cos(a), y + 0.22 * r * d * np.sin(a)), 0.16 * r, 0.07 * r,
+                             angle=rng.uniform(-30, 30), fc=ink or NEUTRAL, ec="none", zorder=4))
+
+
+def bolt(ax, x, y, s, col):
+    p = np.array([(0.10, 1.0), (-0.32, 0.02), (-0.02, 0.06), (-0.22, -1.0), (0.38, 0.22), (0.06, 0.16), (0.36, 1.0)])
+    ax.add_patch(Polygon(p * s + (x, y), closed=True, fc=col, ec=F.SURF, lw=0.6, zorder=5, joinstyle="miter"))
+
+
+def cell_icons(ax, x, y, s):
+    """fibroblast (spindle), ciliated cell, monocyte, lymphocyte; returns their x positions."""
+    xs = [x + k * 0.36 * s * 2.2 for k in range(4)]
+    ax.add_patch(Polygon([(xs[0] - 0.42 * s, y), (xs[0], y + 0.13 * s), (xs[0] + 0.42 * s, y), (xs[0], y - 0.13 * s)],
+                         closed=True, fc=SOFT, ec=F.INK2, lw=0.6, zorder=3, joinstyle="round"))
+    ax.add_patch(Ellipse((xs[0], y), 0.16 * s, 0.09 * s, fc=F.INK2, ec="none", zorder=4))
+    ax.add_patch(FancyBboxPatch((xs[1] - 0.13 * s, y - 0.2 * s), 0.26 * s, 0.34 * s,
+                                boxstyle=f"round,pad=0,rounding_size={0.05 * s}", fc=SOFT, ec=F.INK2, lw=0.6, zorder=3))
+    ax.add_patch(Circle((xs[1], y - 0.08 * s), 0.06 * s, fc=F.INK2, ec="none", zorder=4))
+    for dx in np.linspace(-0.1, 0.1, 5) * s:
+        ax.plot([xs[1] + dx, xs[1] + dx + 0.02 * s], [y + 0.14 * s, y + 0.24 * s], color=F.INK2, lw=0.5, zorder=4)
+    ax.add_patch(Circle((xs[2], y), 0.18 * s, fc=SOFT, ec=F.INK2, lw=0.6, zorder=3))
+    ax.add_patch(Ellipse((xs[2] + 0.03 * s, y), 0.2 * s, 0.12 * s, angle=35, fc=F.INK2, ec="none", zorder=4))
+    ax.add_patch(Circle((xs[3], y), 0.13 * s, fc=SOFT, ec=F.INK2, lw=0.6, zorder=3))
+    ax.add_patch(Circle((xs[3], y), 0.095 * s, fc=F.INK2, ec="none", zorder=4))
+    return xs
+
+
+def readout(fig, ax_main, x, y, w, h):
+    """Schematic box + strip: reference vs condition, ANTXR2 per donor."""
+    b = ax_main.transData.transform([(x, y), (x + w, y + h)])
+    inv = fig.transFigure.inverted().transform(b)
+    a = fig.add_axes([inv[0, 0], inv[0, 1], inv[1, 0] - inv[0, 0], inv[1, 1] - inv[0, 1]])
+    rng = np.random.default_rng(5)
+    for xx, col, mu in ((0, NEUTRAL, 0.0), (1, ACCENT, 0.6)):
+        v = mu + rng.normal(0, 0.2, 8)
+        F.box(a, xx, v, col, width=0.5, lw=0.8)
+        F.strip(a, xx, v, col, half=0.1, s=5, rng=rng)
+    a.set_xlim(-0.6, 1.6)
+    a.set_ylim(-0.7, 1.3)
+    a.set_xticks([0, 1])
+    a.set_xticklabels(["reference", "condition"], fontsize=5.0)
+    a.tick_params(axis="x", length=0, pad=1)
+    a.set_yticks([])
+    for s_ in ("top", "right"):
+        a.spines[s_].set_visible(False)
+    a.set_ylabel("ANTXR2\nper donor", fontsize=5.2, labelpad=2)
+    return a
 
 
 def main():
-    fig = plt.figure(figsize=(7.0, H))
-    L = fig.add_axes([0, 0, SX, 1])
-    L.axis("off")
-    L.set_xlim(0, 1)
-    L.set_ylim(0, 1)
+    rng = np.random.default_rng(11)
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ytop, ybot = 1.3, 0.22                # lane baselines
 
-    def A(r):
-        return fig.add_axes([r[0] * SX, r[1], r[2] * SX, r[3]])
-    top = 0.96
+    # ---------------- top lane: physiologic state, in vivo
+    txt(ax, 0.3, H - 0.06, "Physiologic state · in vivo", size=6.3, color=F.INK, fontweight="bold", va="top")
+    person(ax, 0.5, ytop + 0.05, 0.42, F.STATE_COL["normal"])
+    person(ax, 0.95, ytop + 0.05, 0.42, F.STATE_COL["cd_inflamed"])
+    txt(ax, 0.5, ytop - 0.03, "healthy\ndonor", size=5.2, ha="center", va="top")
+    txt(ax, 0.95, ytop - 0.03, "Crohn's\npatient", size=5.2, ha="center", va="top")
+    arrow(ax, (1.25, ytop + 0.26), (1.5, ytop + 0.26), "biopsy")
+    sw, sh, gap = 0.66, 0.42, 0.14
+    strips = [("healthy", 1.0, False), ("CD uninflamed", 0.95, False), ("CD inflamed", 0.42, True)]
+    for k, (lab, frac, infl) in enumerate(strips):
+        x0 = 1.62 + k * (sw + gap)
+        villi(ax, x0, ytop + 0.07, sw, sh, 6, frac, inflamed=infl, rng=rng)
+        txt(ax, x0 + sw / 2, ytop - 0.03, lab, size=5.3, color=F.INK, ha="center", va="top")
+    xi = 1.62 + 2 * (sw + gap)                # key for the inflamed strip's marks
+    ax.scatter([xi + 0.05], [ytop - 0.2], s=5, color=ACCENT, lw=0)
+    txt(ax, xi + 0.1, ytop - 0.2, "interferon-high cells", size=4.9, va="center")
+    xa, xb = 1.62 + (sw + gap), 1.62 + 2 * (sw + gap) + sw
+    yb = ytop + 0.07 + sh + 0.08
+    ax.plot([xa, xa, xb, xb], [yb - 0.03, yb, yb, yb - 0.03], color=F.INK2, lw=0.6)
+    txt(ax, (xa + xb) / 2, yb + 0.02, "same patient (paired cohorts)", size=5.0, ha="center", va="bottom")
+    arrow(ax, (4.05, ytop + 0.26), (4.4, ytop + 0.26), "single cells")
 
-    # 1 conditions: two lanes
-    step(L, 0.035, top, 1, "Contrast conditions")
-    note(L, 0.035, 0.79, "physiologic state · in vivo", va="center", style="italic", fontsize=5.2)
-    cw, ch = 0.072, 0.15
-    for k, (lab, key, tc) in enumerate((("healthy", "normal", F.INK), ("CD\nuninflamed", "cd_uninflamed", F.SURF),
-                                        ("CD\ninflamed", "cd_inflamed", F.SURF))):
-        chip(L, 0.035 + k * (cw + 0.008), 0.57, cw, ch, lab, F.STATE_COL[key], F.STATE_COL[key], tc)
-    note(L, 0.035, 0.5, "gut biopsies", va="center", fontsize=5.0)
-    note(L, 0.035, 0.37, "exogenous interferon · in vitro", va="center", style="italic", fontsize=5.2)
-    chip(L, 0.035, 0.15, 0.092, ch, "control", F.SURF, NEUTRAL, F.INK)
-    chip(L, 0.135, 0.15, 0.132, ch, "IFN-α, β,\nγ or λ", matplotlib.colors.to_rgba(F.INK, 0.08), F.INK, F.INK)
-    note(L, 0.035, 0.08, "cultured cells, same donor", va="center", fontsize=5.0)
-    arrow(L, (0.278, 0.45), (0.318, 0.45), "cells")
+    # ---------------- bottom lane: exogenous interferon, in vitro
+    txt(ax, 0.3, ybot + 0.84, "Exogenous interferon · in vitro", size=6.3, color=F.INK, fontweight="bold",
+        va="top")
+    cell_icons(ax, 0.42, ybot + 0.32, 0.42)
+    txt(ax, 0.3, ybot + 0.02, "fibroblasts, airway epithelium, blood cells,\nkeratinocytes; fibroblasts from 10 species",
+        size=5.0, va="top")
+    arrow(ax, (1.9, ybot + 0.3), (2.15, ybot + 0.3), "culture")
+    dish(ax, 2.6, ybot + 0.26, 0.3, rng)
+    txt(ax, 2.6, ybot + 0.06, "control", size=5.3, color=F.INK, ha="center", va="top")
+    dish(ax, 3.5, ybot + 0.26, 0.3, rng, ink=matplotlib.colors.to_rgba(ACCENT, 0.75))
+    bolt(ax, 3.5, ybot + 0.6, 0.2, ACCENT)
+    txt(ax, 3.5, ybot + 0.06, "+ interferon", size=5.3, color=F.INK, ha="center", va="top")
+    txt(ax, 3.75, ybot + 0.64, "IFN-α, β (type I)\nIFN-γ (type II)\nIFN-λ (type III)", size=5.0, va="center")
+    txt(ax, 3.05, ybot + 0.26, "same\ndonor", size=4.9, ha="center", va="center", style="italic")
 
-    # 2 one value per donor
-    step(L, 0.32, top, 2, "Pool per donor")
-    L.add_patch(FancyBboxPatch((0.33, 0.36), 0.075, 0.3, boxstyle="round,pad=0.004,rounding_size=0.015",
-                               transform=L.transData, fc="#f4f3f0", ec=NEUTRAL, lw=0.6))
-    rng = np.random.default_rng(2)
-    L.scatter(0.3675 + rng.uniform(-0.028, 0.028, 22), 0.51 + rng.uniform(-0.12, 0.12, 22), s=3.5, color=NEUTRAL,
-              lw=0, transform=L.transData, zorder=3)
-    note(L, 0.3675, 0.3, "one donor,\none cell type", ha="center", va="top", fontsize=5.0)
-    arrow(L, (0.41, 0.51), (0.455, 0.51), "pool")
-    L.scatter([0.475], [0.51], s=40, color=ACCENT, edgecolor=F.SURF, lw=0.6, transform=L.transData, zorder=4)
-    note(L, 0.475, 0.62, "ANTXR2 per\n10k counts", ha="center", va="bottom", color=F.INK, fontsize=5.3)
-    note(L, 0.475, 0.4, "MX1 the\nsame way", ha="center", va="top", fontsize=5.0)
-    arrow(L, (0.505, 0.45), (0.545, 0.45), "compare")
-
-    # 3 compare: the two designs, schematic
-    step(L, 0.55, top, 3, "Compare levels")
-    a1 = A([0.552, 0.33, 0.108, 0.45])
-    for x, col, mu in ((0, F.STATE_COL["normal"], 0.0), (1, F.STATE_COL["cd_inflamed"], 0.55)):
-        y = mu + rng.normal(0, 0.22, 9)
-        a1.scatter(x + rng.uniform(-0.18, 0.18, len(y)), y, s=5, color=col, edgecolor=F.SURF, lw=0.3, zorder=3)
-        a1.plot([x - 0.25, x + 0.25], [np.median(y)] * 2, color=col, lw=1.2, zorder=4)
-    a2 = A([0.69, 0.33, 0.095, 0.45])
-    for k in range(6):
-        y0 = rng.normal(0, 0.25)
-        y1 = y0 + 0.45 + rng.normal(0, 0.12)
-        a2.plot([0, 1], [y0, y1], color=NEUTRAL, lw=0.6, zorder=2)
-        a2.scatter([0, 1], [y0, y1], s=5, color=[NEUTRAL, F.INK], edgecolor=F.SURF, lw=0.3, zorder=3)
-    for a_, labs in ((a1, ("healthy", "inflamed")), (a2, ("ctrl", "IFN"))):
-        a_.set_xlim(-0.45, 1.45)
-        a_.set_ylim(-0.8, 1.25)
-        a_.set_xticks([0, 1])
-        a_.set_xticklabels(labs, fontsize=4.6)
-        a_.tick_params(axis="x", length=0, pad=1)
-        a_.set_yticks([])
-        for s_ in ("top", "right"):
-            a_.spines[s_].set_visible(False)
-        a_.spines["left"].set_color(F.INK2)
-        a_.spines["bottom"].set_color(F.INK2)
-    note(L, 0.606, 0.83, "between donors", ha="center", va="center", color=F.INK, fontsize=5.4)
-    note(L, 0.7375, 0.83, "within donor", ha="center", va="center", color=F.INK, fontsize=5.4)
-    note(L, 0.606, 0.2, "states are different\npeople: groups\n(IBDverse)", ha="center", va="top", fontsize=4.9)
-    note(L, 0.7375, 0.2, "fold change per\ndonor (paired biopsies,\nstimulation)", ha="center", va="top", fontsize=4.9)
-    arrow(L, (0.79, 0.45), (0.83, 0.45), None)
-
-    # 4 what each panel asks
-    step(L, 0.835, top, 4, "Questions")
-    qs = [("b", "with inflammation?"), ("c", "same patient?"), ("d", "how large, vs MX1?"), ("e", "which interferon?"),
-          ("f", "which cell types?"), ("g", "which species?")]
-    for k, (letter, q) in enumerate(qs):
-        y = 0.77 - k * 0.115
-        L.text(0.84, y, letter, transform=L.transData, fontsize=5.8, fontweight="bold", color=F.INK, va="center")
-        note(L, 0.862, y, q, va="center", color=F.INK, fontsize=5.4)
-
-    # right: the contrast with Figure 2
-    fig.add_artist(plt.Line2D([SX + 0.012, SX + 0.012], [0.08, 0.93], color=F.GRID, lw=0.8))
-    fig.text(SX + 0.028, 0.86, "Level, not\nco-variation", fontsize=6.0, fontweight="bold", color=F.INK, va="top",
-             linespacing=1.35)
-    fig.text(SX + 0.028, 0.56, "Figure 2: ρ across\ncells within one\ncondition.\nHere: the change\nbetween conditions.",
-             fontsize=5.2, color=F.INK2, va="top", linespacing=1.35)
+    # ---------------- shared read-out
+    ax.add_patch(FancyArrowPatch((4.45, ytop + 0.26), (5.1, 1.12), connectionstyle="arc3,rad=-0.2",
+                                 arrowstyle="-|>", mutation_scale=7, lw=0.8, color=F.INK2, zorder=2))
+    ax.add_patch(FancyArrowPatch((3.9, ybot + 0.2), (5.1, 0.68), connectionstyle="arc3,rad=0.25",
+                                 arrowstyle="-|>", mutation_scale=7, lw=0.8, color=F.INK2, zorder=2))
+    readout(fig, ax, 5.55, 0.55, 1.2, 0.92)
+    txt(ax, 6.15, 1.58, "same read-out", size=6.0, color=F.INK, fontweight="bold", ha="center", va="bottom")
+    txt(ax, 6.15, 0.3, "pooled per donor and cell type;\nMX1 measured alongside", size=5.0, ha="center",
+        va="top")
     png = FIG / "panels/fig3a_setup.png"
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)

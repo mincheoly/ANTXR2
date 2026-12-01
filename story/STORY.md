@@ -793,9 +793,9 @@ Decided 2026-11-29:
     HTEC coupling by stimulus. Message: interferon coupling
     is present in fibroblasts in every state and appears in epithelium when
     interferon is present.
-  - Figure 3, what raises ANTXR2's level (means; 7.0 × 8.85 in): 3a set-up
-    diagram (level between conditions, not co-variation; between-donor vs
-    within-donor designs; user 2026-12-01), 3b per donor by state, 3c same
+  - Figure 3, what raises ANTXR2's level (means; 7.0 × 9.05 in): 3a study-design
+    illustration (disease state in vivo, interferon added in vitro, same
+    read-out; user 2026-12-01), 3b per donor by state, 3c same
     patient (in vivo); 3d weak (ANTXR2 vs MX1, same donors), 3e type I (HTEC by
     stimulus; keratinocytes), 3f cell-type-dependent (Kang; airway ciliated vs
     secretory), 3g human-only (Hagai per donor; Shaw per species).
@@ -931,6 +931,13 @@ Decided 2026-11-29:
   (+0.12). No second negative separates from collagens: every program where
   ANTXR2 sits low co-varies with the collagen genes (+0.09 to +0.28), one
   matrix axis in these fibroblasts.
+- 2026-12-01, 3a redrawn as an illustration (user: "not really the kind of
+  diagram I had in mind"; more graphics for stimulation and disease, drop the
+  right half): donors -> ileal biopsies (healthy, uninflamed, inflamed with
+  blunted villi and interferon-high cells) and cultured cells -> control dish
+  vs dish under a lightning bolt (IFN types), both into the same read-out
+  (ANTXR2 per donor, condition vs reference). Style after published
+  study-design panels (Martin 2019, IBDverse, Kang 2018, Hagai 2018).
 - 2026-12-01, Figure 3a is a set-up diagram (user: the shift from Figure 2's
   within-condition co-variation to differences across state / stimulus was
   not obvious): conditions, one value per donor, between- vs within-donor
