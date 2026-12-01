@@ -796,10 +796,10 @@ Decided 2026-11-29:
   - Figure 3, what raises ANTXR2's level (means; 7.0 × 9.05 in): 3a study-design
     illustration (disease state in vivo, interferon added in vitro; lanes
     end in their panels; user 2026-12-01), 3b per donor by state, 3c same
-    patient (in vivo); 3d by cell type then interferon (fibroblasts,
-    monocytes, airway ciliated, keratinocytes; old weak + type I merged, MX1
-    removed), 3e cell-type-dependent (Kang; airway ciliated vs secretory), 3f
-    human-only (Hagai per donor; Shaw per species).
+    patient (in vivo); 3d by cell type then interferon, levels per donor, two
+    rows: cultured cells (fibroblasts; airway ciliated by interferon; airway
+    ciliated vs secretory; keratinocytes) and blood cells of one pool (Kang, six
+    cell types); 3e human-only (Hagai per donor; Shaw per species).
     `fig3a_setup.py`, `fig3_means.py`, `fig3_stim.py`; captions
     `story/fig3_captions.md`. Order: physiologic state before exogenous
     interferon (observation, then the test of sufficiency; continuous with
@@ -932,6 +932,12 @@ Decided 2026-11-29:
   (+0.12). No second negative separates from collagens: every program where
   ANTXR2 sits low co-varies with the collagen genes (+0.09 to +0.28), one
   matrix axis in these fibroblasts.
+- 2026-12-01, old 3e (cell types, fold change) folded into 3d as a second row
+  (user: "fit it into 3d in a reasonable way... a 2 row panel"): Kang's six
+  blood cell types as control vs IFN-β levels (donors with ≥ 20 cells both
+  sides: CD14+ 8/8, DC 5/5, FCGR3A+ 5/8, B 1/8, CD4 T 2/8, CD8 T 2/7), airway
+  secretory beside ciliated in row 1. MX1 not drawn (user: that immune cells
+  respond to interferon is obvious; caption only). Species becomes 3e.
 - 2026-12-01, pastel palette for Figure 3 (user: "let's try a pastel theme
   overall"): mid-tone marks with pastel fills, colour by meaning (states teal
   ramp; control grey; type I coral; IFN-γ blue; IFN-λ mustard; ANTXR2 violet),

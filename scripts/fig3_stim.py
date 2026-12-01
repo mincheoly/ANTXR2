@@ -18,15 +18,16 @@ ANTXR2 in the accent (violet) or ink, context in grey, labels selective.
                     donor's control to its stimulated value -> tables/3d_levels.csv.
                     Pastel palette (fig2b_landscape P_*): control grey, type I coral,
                     IFN-gamma blue, IFN-lambda mustard.
-  fig3_celltype  e  cell-type-dependent: Kang PBMC per cell type (donors with ANTXR2
-                    counts on both sides) and Bejjani airway ciliated vs secretory
-                    (6 h). Basal cells are left out (HTEC and Bejjani disagree; story
-                    §4: not cited either way), as are rare types.
-  fig3_species   f  human-only in fibroblasts: Hagai bulk per donor pair (human,
+  fig3_blood     d  second row of 3d (user 2026-12-01: old 3e folded in): blood cells of
+                    one pool, Kang 2018 PBMC, IFN-beta 6 h, six cell types, control vs
+                    IFN-beta levels per donor (>= 20 cells both sides). Airway secretory
+                    cells (Bejjani, same cultures as ciliated) sit in row 1. Basal cells
+                    left out (HTEC and Bejjani disagree; story §4), as are rare types.
+  fig3_species   e  human-only in fibroblasts: Hagai bulk per donor pair (human,
                     rhesus, mouse, rat) and Shaw 2017 per species (10 species,
                     type I IFN; filled = FDR < 0.05).
 
-    python scripts/fig3_stim.py -> /data/antxr2/fig2/panels/fig3_{byifn,celltype,species}.{svg,png}
+    python scripts/fig3_stim.py -> /data/antxr2/fig2/panels/fig3_{byifn,blood,species}.{svg,png}
                                    /data/antxr2/fig2/tables/3_stim.csv (every plotted value)
 """
 import warnings
@@ -58,11 +59,6 @@ INK = F.INK
 def spines(ax):
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-
-
-def up_label(ax, x, v, y, size=5.2):
-    v = np.asarray(v)
-    ax.text(x, y, f"{int((v > 0).sum())}/{len(v)}", ha="center", va="bottom", fontsize=size, color=F.INK2)
 
 
 # ---------------------------------------------------------------- data
@@ -132,125 +128,127 @@ COND_COL = {"control": F.P_REF, "alpha": F.P_T1, "beta": F.P_T1, "gamma": F.P_T2
 COND_LAB = {"control": "control", "alpha": "IFN-α", "beta": "IFN-β", "gamma": "IFN-γ", "lambda": "IFN-λ"}
 
 
+KANG = [("CD14+ Monocytes", "CD14+\nmono"), ("Dendritic cells", "DC"), ("FCGR3A+ Monocytes", "FCGR3A+\nmono"),
+        ("B cells", "B"), ("CD4 T cells", "CD4 T"), ("CD8 T cells", "CD8 T")]
+MIN_CELLS = 20
+
+
 def levels():
     """ANTXR2 level per donor (or donor x time) and condition, in each experiment's own
-    unit: control shown, not divided out (user 2026-12-01)."""
+    unit: control shown, not divided out (user 2026-12-01). ct = cell type where an
+    experiment has several (Kang, Bejjani)."""
     import keratinocyte_ifn as K
     rows = []
     b = pd.read_csv(BULK)
     for _, r in b[b.species == "human"].iterrows():
-        rows += [dict(sys="fib", donor=r.treated, cond="control", value=r.antxr2_unst),
-                 dict(sys="fib", donor=r.treated, cond="beta", value=r.antxr2_ifnb)]
+        rows += [dict(sys="fib", ct="fibroblast", donor=r.treated, cond="control", value=r.antxr2_unst),
+                 dict(sys="fib", ct="fibroblast", donor=r.treated, cond="beta", value=r.antxr2_ifnb)]
     k = pd.read_csv(D / "kang/donor.csv")
-    for _, r in k[k.cell == "CD14+ Monocytes"].iterrows():
-        rows += [dict(sys="mono", donor=str(r.ind), cond="control", value=r.ANTXR2_per10k_ctrl),
-                 dict(sys="mono", donor=str(r.ind), cond="beta", value=r.ANTXR2_per10k_stim)]
+    k = k[k.cell.isin([c for c, _ in KANG]) & (k.n_ctrl >= MIN_CELLS) & (k.n_stim >= MIN_CELLS)]
+    for _, r in k.iterrows():
+        rows += [dict(sys="kang", ct=r.cell, donor=str(r.ind), cond="control", value=r.ANTXR2_per10k_ctrl),
+                 dict(sys="kang", ct=r.cell, donor=str(r.ind), cond="beta", value=r.ANTXR2_per10k_stim)]
     h = pd.read_csv(D / "program_coexpr/output/htec_ifn/mean.csv")
     for _, r in h[h.ct == "ciliated"].iterrows():
-        rows.append(dict(sys="htec", donor=r.donor, cond=r.stim, value=r.per10k, time=r.time))
+        rows.append(dict(sys="htec", ct="ciliated", donor=r.donor, cond=r.stim, value=r.per10k, time=r.time))
     m = pd.read_csv(D / "hae_ifn/rna_means.csv")
-    for _, r in m[(m.cell_type == "Ciliated") & m.time.isin([0, 6])].iterrows():
-        rows.append(dict(sys="bej", donor=r.donor, cond="control" if r.time == 0 else "beta", value=r.ANTXR2_cp10k))
+    for _, r in m[m.cell_type.isin(["Ciliated", "Secretory"]) & m.time.isin([0, 6])].iterrows():
+        rows.append(dict(sys="bej", ct=r.cell_type, donor=r.donor, cond="control" if r.time == 0 else "beta",
+                         value=r.ANTXR2_cp10k))
     a = K.load()
     for i in (1, 2, 3):
         for cond, tag in (("control", "untreated"), ("alpha", "IFNa"), ("gamma", "IFNg")):
-            rows.append(dict(sys="kera", donor=f"subject{i}", cond=cond,
+            rows.append(dict(sys="kera", ct="keratinocyte", donor=f"subject{i}", cond=cond,
                              value=a.loc["225524_at", f"Keratinocytes_{tag}_subject{i}"]))
     return pd.DataFrame(rows)
 
 
-def by_ifn(fig, L):
-    """Five experiments side by side, each on its own axis (units differ): one point per
-    donor (HTEC: donor x time, marker = donor), control and interferon; lines join a
-    donor's control to its stimulated value; boxes where n >= 4, a median tick otherwise.
-    "k/n": units above their own donor's control."""
-    sets = [("fib", "dermal fibroblasts", "Hagai 2018", "CPM", ["control", "beta"]),
-            ("mono", "CD14+ monocytes", "Kang 2018", "CP10k", ["control", "beta"]),
-            ("htec", "airway ciliated cells", "HTEC", "CP10k", ["control", "alpha", "beta", "gamma", "lambda"]),
-            ("bej", "airway ciliated cells", "Bejjani 2026", "CP10k", ["control", "beta"]),
-            ("kera", "skin keratinocytes", "Swindell 2012", "log2", ["control", "alpha", "gamma"])]
-    gs = fig.add_gridspec(1, len(sets), left=0.075, right=0.995, bottom=0.2, top=0.74,
-                          width_ratios=[len(c) + 0.6 for *_, c in sets], wspace=0.55)
-    rng = np.random.default_rng(12)
-    for k, (key, cell, src, unit, conds) in enumerate(sets):
-        ax = fig.add_subplot(gs[k])
-        x = L[L.sys == key]
-        donors = sorted(x.donor.unique())
-        off = dict(zip(donors, np.linspace(-0.14, 0.14, len(donors)))) if len(donors) > 1 else {donors[0]: 0}
-        ctrl = x[x.cond == "control"].set_index("donor").value
+def facet(ax, x, clusters, unit, head, rng, lines=True):
+    """One experiment on its own axis. clusters: [(cell-type key or None, label, conds)].
+    One point per donor (HTEC: donor x time, marker = donor); grey lines join a donor's
+    control to its stimulated value within a cluster; box where n >= 4, a median tick
+    otherwise; "k/n" above each stimulated box = units above their own donor's control.
+    Clusters with a label are named under the axis (conditions by colour); otherwise
+    each box is named by its condition."""
+    donors = sorted(x.donor.unique())
+    off = dict(zip(donors, np.linspace(-0.13, 0.13, len(donors)))) if len(donors) > 1 else {donors[0]: 0}
+    x0, ticks, tlabs, groups = 0.0, [], [], []
+    for ct, lab, conds in clusters:
+        xc = x if ct is None else x[x.ct == ct]
+        ctrl = xc[xc.cond == "control"].set_index("donor").value
+        xs = []
         for j, c in enumerate(conds):
-            v = x[x.cond == c]
+            v = xc[xc.cond == c]
             col = COND_COL[c]
-            if c != "control" and key != "htec":   # pairing lines (HTEC: 2 controls; marker = donor instead)
+            if c != "control" and lines:
                 for _, r in v.iterrows():
-                    ax.plot([0 + off[r.donor], j + off[r.donor] + (rng.uniform(-0.05, 0.05) if key == "htec" else 0)],
-                            [ctrl[r.donor], r.value], color=F.GRID, lw=0.5, zorder=1)
+                    ax.plot([x0 - j + off[r.donor], x0 + off[r.donor]], [ctrl[r.donor], r.value], color=F.GRID,
+                            lw=0.5, zorder=1)
             if len(v) >= 4:
-                F.box(ax, j, v.value.values, col, width=0.55, lw=0.8, wash=F.P_WASH)
+                F.box(ax, x0, v.value.values, col, width=0.55, lw=0.8, wash=F.P_WASH)
             else:
                 med = np.median(v.value)
-                ax.plot([j - 0.25, j + 0.25], [med, med], color=col, lw=1.4, zorder=3, solid_capstyle="butt")
+                ax.plot([x0 - 0.25, x0 + 0.25], [med, med], color=col, lw=1.4, zorder=3, solid_capstyle="butt")
             for _, r in v.iterrows():
-                mk = "s" if (key == "htec" and r.donor == donors[-1]) else "o"
-                ax.scatter(j + off[r.donor], r.value, s=9, marker=mk, color=col, edgecolor=F.SURF, lw=0.4, zorder=4)
+                mk = "s" if (len(donors) == 2 and r.donor == donors[-1]) else "o"
+                ax.scatter(x0 + off[r.donor], r.value, s=8, marker=mk, color=col, edgecolor=F.SURF, lw=0.4, zorder=4)
             if c != "control":
                 up = int(sum(r.value > ctrl[r.donor] for _, r in v.iterrows()))
-                ax.text(j, 1.02, f"{up}/{len(v)}", transform=ax.get_xaxis_transform(), ha="center", va="bottom",
-                        fontsize=5.0, color=F.INK2)
-        ax.set_xticks(range(len(conds)))
-        ax.set_xticklabels([COND_LAB[c] for c in conds], fontsize=5.4, rotation=45, ha="right",
-                           rotation_mode="anchor")
-        ax.tick_params(axis="x", length=0, pad=1)
-        ax.set_xlim(-0.6, len(conds) - 0.4)
-        lo, hi = x.value.min(), x.value.max()
-        if unit == "log2":
-            ax.set_ylim(lo - 0.15, hi + 0.15)
-        else:
-            ax.set_ylim(0, hi * 1.08)
-        ax.tick_params(axis="y", labelsize=5.2, length=2, pad=1)
-        ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(4))
-        for s_ in ("top", "right"):
-            ax.spines[s_].set_visible(False)
-        ax.text(0, 1.15, f"{cell}\n{src} · {unit}", transform=ax.transAxes, ha="left", va="bottom", fontsize=5.4,
-                color=F.INK, linespacing=1.15)
-    fig.text(0.012, 0.47, "ANTXR2 per donor", rotation=90, ha="left", va="center", fontsize=6.2, color=F.INK)
+                ax.text(x0, 1.02, f"{up}/{len(v)}", transform=ax.get_xaxis_transform(), ha="center", va="bottom",
+                        fontsize=4.9, color=F.INK2)
+            ticks.append(x0); tlabs.append(COND_LAB[c]); xs.append(x0)
+            x0 += 1
+        groups.append((np.mean(xs), lab))
+        x0 += 0.5
+    if all(lab is None for _, lab in groups):
+        ax.set_xticks(ticks)
+        ax.set_xticklabels(tlabs, fontsize=5.3, rotation=45, ha="right", rotation_mode="anchor")
+    else:
+        ax.set_xticks([g for g, _ in groups])
+        ax.set_xticklabels([lab for _, lab in groups], fontsize=5.4, linespacing=1.05)
+    ax.tick_params(axis="x", length=0, pad=2)
+    ax.set_xlim(-0.6, x0 - 0.9)
+    lo, hi = x.value.min(), x.value.max()
+    ax.set_ylim((lo - 0.15, hi + 0.15) if unit == "log2" else (0, hi * 1.08))
+    ax.tick_params(axis="y", labelsize=5.2, length=2, pad=1)
+    ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(4))
+    for s_ in ("top", "right"):
+        ax.spines[s_].set_visible(False)
+    ax.text(0, 1.13, f"{head} · {unit}", transform=ax.transAxes, ha="left", va="bottom", fontsize=5.4, color=F.INK,
+            linespacing=1.15)
+
+
+def legend(fig, x, y):
     h = [plt.Line2D([], [], marker="s", ls="", ms=4.5, mfc=matplotlib.colors.to_rgba(c, F.P_WASH), mec=c, mew=0.8)
          for c in (F.P_REF, F.P_T1, F.P_T2, F.P_T3)]
     fig.legend(h, ["control", "type I interferon (α, β)", "IFN-γ", "IFN-λ"], loc="lower center",
-               bbox_to_anchor=(0.55, 0.0), ncol=4, fontsize=5.4, handletextpad=0.3, columnspacing=1.2, frameon=False)
+               bbox_to_anchor=(x, y), ncol=4, fontsize=5.4, handletextpad=0.3, columnspacing=1.2, frameon=False)
 
 
-def celltype(ax, d):
-    rng = np.random.default_rng(9)
-    sets = [("Kang 2018, IFN-β 6 h", [("CD14+ Monocytes", "CD14+\nmono"), ("Dendritic cells", "DC"),
-                                       ("FCGR3A+ Monocytes", "FCGR3A+\nmono"), ("B cells", "B"),
-                                       ("CD4 T cells", "CD4 T"), ("CD8 T cells", "CD8 T")], "blood (PBMC)"),
-            ("Bejjani 2026, IFN-β 6 h", [("Ciliated", "ciliated"), ("Secretory", "secretory")], "airway epithelium")]
-    x0, ticks, labels = 0.0, [], []
-    for system, groups, head in sets:
-        xs = []
-        for g, lab in groups:
-            v = d[(d.system == system) & (d.group == g)].antxr2.values
-            F.box(ax, x0, v, F.P_T1, width=0.5, lw=0.8, wash=F.P_WASH)
-            F.strip(ax, x0, v, F.P_T1, half=0.12, s=7, alpha=0.9, rng=rng)
-            up_label(ax, x0, v, 2.02)
-            ticks.append(x0); labels.append(lab); xs.append(x0)
-            x0 += 1
-        ax.text(np.mean(xs), 2.35, f"{head}\n{system.split(',')[0]}", ha="center", va="bottom", fontsize=5.6,
-                color=F.INK, linespacing=1.1)
-        x0 += 0.6
-    ax.axhline(0, color=F.INK2, lw=0.6, zorder=0)
-    ax.axvline(5.8, color=F.GRID, lw=0.6, zorder=0)
-    ax.set_xticks(ticks)
-    ax.set_xticklabels(labels, fontsize=5.6, linespacing=1.05)
-    ax.tick_params(axis="x", length=0)
-    ax.set_xlim(-0.6, x0 - 0.9)
-    ax.set_ylim(-2.2, 2.3)
-    ax.set_yticks([-2, -1, 0, 1, 2])
-    ax.set_yticklabels(["−2", "−1", "0", "+1", "+2"])
-    ax.tick_params(axis="y", labelsize=5.8)
-    ax.set_ylabel("ANTXR2, IFN-β vs control,\nsame donor (log2 fold change)", fontsize=6.2)
-    spines(ax)
+def by_ifn(fig, L):
+    """3d, first row: cultured cells, by cell type then interferon."""
+    rng = np.random.default_rng(12)
+    sets = [("fib", [(None, None, ["control", "beta"])], "CPM", "dermal fibroblasts\nHagai 2018", True),
+            ("htec", [(None, None, ["control", "alpha", "beta", "gamma", "lambda"])], "CP10k",
+             "airway ciliated cells\nHTEC, 2 donors × 5 times", False),
+            ("bej", [("Ciliated", "ciliated", ["control", "beta"]), ("Secretory", "secretory", ["control", "beta"])],
+             "CP10k", "airway epithelium\nBejjani 2026, IFN-β 6 h", True),
+            ("kera", [(None, None, ["control", "alpha", "gamma"])], "log2", "skin keratinocytes\nSwindell 2012", True)]
+    widths = [sum(len(c) for *_, c in cl) + 0.5 * (len(cl) - 1) + 0.8 for _, cl, *_ in sets]
+    gs = fig.add_gridspec(1, len(sets), left=0.07, right=0.995, bottom=0.27, top=0.72, width_ratios=widths, wspace=0.42)
+    for k, (key, cl, unit, head, lines) in enumerate(sets):
+        facet(fig.add_subplot(gs[k]), L[L.sys == key], cl, unit, head, rng, lines)
+    fig.text(0.01, 0.5, "ANTXR2 per donor", rotation=90, ha="left", va="center", fontsize=6.2, color=F.INK)
+    legend(fig, 0.55, 0.0)
+
+
+def blood(fig, L):
+    """3d, second row: blood cells of the same donors and pool (Kang 2018), control vs IFN-beta."""
+    rng = np.random.default_rng(13)
+    ax = fig.add_axes([0.13, 0.2, 0.86, 0.56])
+    facet(ax, L[L.sys == "kang"], [(c, lab, ["control", "beta"]) for c, lab in KANG], "CP10k",
+          "blood cells, same donors and pool\nKang 2018, IFN-β 6 h", rng)
+    ax.set_ylabel("ANTXR2 per donor", fontsize=6.2, labelpad=2)
 
 
 def species(ax, d):
@@ -314,15 +312,16 @@ def main():
           .round(2).to_string())
     L = levels()
     L.to_csv(FIG / "tables/3d_levels.csv", index=False)
-    print(L.groupby(["sys", "cond"]).value.agg(["size", "median"]).round(3).to_string())
-    fig = plt.figure(figsize=(7.0, 2.4))
+    print(L.groupby(["sys", "ct", "cond"]).value.agg(["size", "median"]).round(3).to_string())
+    fig = plt.figure(figsize=(7.0, 2.25))
     by_ifn(fig, L)
     save(fig, "fig3_byifn")
-    for name, w, box, fn in (("fig3_celltype", 4.0, [0.16, 0.17, 0.82, 0.6], celltype),
-                             ("fig3_species", 3.0, [0.2, 0.33, 0.77, 0.5], species)):
-        fig = plt.figure(figsize=(w, 2.3))
-        fn(fig.add_axes(box), d)
-        save(fig, name)
+    fig = plt.figure(figsize=(4.0, 2.3))
+    blood(fig, L)
+    save(fig, "fig3_blood")
+    fig = plt.figure(figsize=(3.0, 2.3))
+    species(fig.add_axes([0.2, 0.33, 0.77, 0.5]), d)
+    save(fig, "fig3_species")
 
 
 if __name__ == "__main__":

@@ -6,8 +6,9 @@ Three-figure plan (user 2026-11-30; the four-figure trial's epithelium figure is
         heatmap (b and c swapped, user 2026-11-30: global before specific), d gut epithelial
         IFN coupling per donor by state | e airway HTEC by stimulus
   fig3  what raises its level (means): a study design (fig3a_setup.py; user 2026-12-01), b per
-        donor by state | c same patient (in vivo), d by cell type then interferon (old weak +
-        type I merged, user 2026-12-01), e cell-type-dependent | f human-only (fig3_stim.py)
+        donor by state | c same patient (in vivo), d by cell type then interferon, two rows:
+        cultured cells (full width) and blood cells (fig3_blood, no letter; user 2026-12-01)
+        | e human-only (fig3_stim.py)
   Extended Data: fibroblast IFN in every state (fig2c_fib_ifn), skin scatter, type I vs gamma
         (fig3_typeI), matched-gene count sensitivity
 
@@ -32,7 +33,7 @@ FIGS = {   # rows of panels; a row may hold several panels side by side (widths 
              [[("a", "fig3a_setup")],
               [("b", "fig3_mean_by_state"), ("c", "fig3_paired")],
               [("d", "fig3_byifn")],
-              [("e", "fig3_celltype"), ("f", "fig3_species")]]),
+              [("", "fig3_blood"), ("e", "fig3_species")]]),
 }
 SURF = (252, 252, 251)
 LETTER_PT = 10
@@ -76,8 +77,9 @@ def svg_master(pan, rows, out):
     for letter, s, x0, y0 in placed:
         tag = head.search(s).group(0)
         o.append(s.replace(tag, tag[:-1] + f' x="{x0:.2f}" y="{y0:.2f}">', 1))
-        o.append(f'<text x="{x0 + 3:.2f}" y="{y0 + LETTER_PT + 1:.2f}" font-family="DejaVu Sans" '
-                 f'font-weight="bold" font-size="{LETTER_PT}" fill="#0b0b0b">{letter}</text>')
+        if letter:    # a panel's continuation row carries no letter
+            o.append(f'<text x="{x0 + 3:.2f}" y="{y0 + LETTER_PT + 1:.2f}" font-family="DejaVu Sans" '
+                     f'font-weight="bold" font-size="{LETTER_PT}" fill="#0b0b0b">{letter}</text>')
     o.append("</svg>")
     out.with_suffix(".svg").write_text("\n".join(o))
     return width, y

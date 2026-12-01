@@ -6,7 +6,8 @@ with `scripts/validate_palette.py`): states teal (light → dark), control grey,
 type I interferon and the ISG score coral, IFN-γ blue, IFN-λ mustard, ANTXR2 and
 human violet. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 9.05 in): a study-design
 illustration; b level by state | c same patient (in vivo); d by cell type, then
-interferon; e cell-type-dependent | f human-only (`scripts/fig3_stim.py`; every plotted value in
+interferon (two rows: cultured cells; blood cells); e human-only
+(`scripts/fig3_stim.py`; every plotted value in
 `/data/antxr2/fig2/tables/3_stim.csv`). Box + strip, one point per donor (or
 donor × time); "k/n" above a box = units with ANTXR2 up.
 
@@ -25,7 +26,7 @@ drawn with blunted villi, immune infiltrate and interferon-high cells (violet).
 Bottom, exogenous interferon in vitro: cultured cells of one donor (fibroblasts,
 airway epithelium, blood cells, keratinocytes; fibroblasts from 10 species),
 control vs interferon (bolt: IFN-α or -β, type I; IFN-γ, type II; IFN-λ, type
-III). Each lane ends in the panels that show its data (b, c; d–f); the
+III). Each lane ends in the panels that show its data (b, c; d, e); the
 read-out in every panel is ANTXR2 per donor and cell type (cells pooled),
 condition vs reference (healthy, the uninflamed biopsy, or the control dish).
 Marks are schematic, not data. (A shared read-out sketch on the right was
@@ -64,48 +65,40 @@ patient × population the size of the ANTXR2 rise does not track the ISG rise
 
 ## Stimulation — `scripts/fig3_stim.py`
 
-### d — By cell type, then interferon — `panels/fig3_byifn.{svg,png}`; values `tables/3d_levels.csv`
+### d — By cell type, then interferon — `panels/fig3_byifn.{svg,png}` (row 1), `panels/fig3_blood.{svg,png}` (row 2); values `tables/3d_levels.csv`
 
-**Title (draft).** Type I interferon raises ANTXR2 modestly in fibroblasts,
-monocytes and airway ciliated cells; IFN-γ does not.
+**Title (draft).** Type I interferon raises ANTXR2 modestly, in some cell types
+and not others; IFN-γ does not.
 
-**Caption notes.** Levels, not fold changes (user 2026-12-01: "show control
-separately"): ANTXR2 per donor under control and interferon, each experiment on
-its own axis in its own unit; grey lines join a donor's control to its
-stimulated value; boxes where n ≥ 4, a median tick otherwise; "k/n" = units
-above their own donor's control. Colours: control grey, type I coral, IFN-γ
-blue, IFN-λ mustard. Dermal fibroblasts: Hagai 2018 bulk RNA-seq, IFN-β 8 h, 6
-donor pairs, CPM: control 118 → 159 median (6 of 6 up; +0.53 log2). CD14+
-monocytes: Kang 2018 PBMC, IFN-β 6 h, 8 donors, pooled CP10k 0.23 → 0.31 (8 of
-8; Wilcoxon p = 0.008). Airway ciliated cells, HTEC (GSE274751): 2 donors (circle,
-square) × 5 time points (3–48 h) per interferon against each donor's untreated
-sample (CP10k 0.089 median); IFN-α 0.137 (10 of 10), IFN-β 0.122 (10 of 10),
-IFN-γ 0.091 (6 of 10), IFN-λ 0.094 (7 of 10); not independent replicates, so no
-test is drawn; the IFN-γ arm was active (all cells: IRF1 +4.1, GBP1 +3.4, CXCL10
-+4.0 log2). Bejjani 2026, IFN-β 1 nM 6 h, 4 donors: CP10k 0.093 → 0.177 (4 of 4).
-Skin keratinocytes (Swindell 2012, GSE36287, RMA log2, probe 225524_at, 3
-donors): IFN-α 2 of 3 up (mild arm, MX1 ×2.9), IFN-γ 0 of 3. For scale (not
-drawn): MX1 rises +4.3 to +8.9 log2 in the same donors. Not drawn: mouse colon
-organoids + IFN-γ and ileal organoids + astrovirus (mostly type III); neither
-raised ANTXR2. CD14+ monocytes and Bejjani ciliated cells reappear in 3e (as
-fold changes); human fibroblasts in 3f.
+**Caption notes.** Levels, not fold changes (user 2026-12-01): ANTXR2 per donor
+under control and interferon, each experiment on its own axis in its own unit;
+grey lines join a donor's control to its stimulated value; boxes where n ≥ 4, a
+median tick otherwise; "k/n" = units above their own donor's control. Colours:
+control grey, type I coral, IFN-γ blue, IFN-λ mustard. Two rows (user
+2026-12-01: old 3e folded in, so the cell-type contrast within one experiment
+stays in the main figure).
+Row 1, cultured cells. Dermal fibroblasts: Hagai 2018 bulk RNA-seq, IFN-β 8 h, 6
+donor pairs, CPM 118 → 159 median (6 of 6; +0.53 log2). Airway ciliated cells,
+HTEC (GSE274751): 2 donors (circle, square) × 5 time points (3–48 h) per
+interferon against each donor's untreated sample (CP10k 0.089); IFN-α 0.137 (10
+of 10), IFN-β 0.122 (10 of 10), IFN-γ 0.091 (6 of 10), IFN-λ 0.094 (7 of 10);
+not independent replicates, no test drawn; the IFN-γ arm was active (all cells:
+IRF1 +4.1, GBP1 +3.4, CXCL10 +4.0 log2). Airway epithelium, Bejjani 2026, IFN-β
+1 nM 6 h, 4 donors, same cultures: ciliated 0.093 → 0.177 (4 of 4), secretory
+0.065 → 0.063 (2 of 4). Skin keratinocytes (Swindell 2012, GSE36287, RMA log2,
+probe 225524_at, 3 donors): IFN-α 2 of 3 up (mild arm, MX1 ×2.9), IFN-γ 0 of 3.
+Row 2, blood cells of the same donors, same pool and same stimulation (Kang
+2018 PBMC, IFN-β 6 h; donors with ≥ 20 cells on both sides; pooled CP10k):
+CD14+ monocytes 0.23 → 0.31 (8 of 8), dendritic cells 0.44 → 0.94 (5 of 5),
+FCGR3A+ monocytes 0.15 → 0.14 (5 of 8), B 0.08 → 0.06 (1 of 8), CD4 T 0.38 → 0.24
+(2 of 8), CD8 T 0.18 → 0.17 (2 of 7). Every blood cell type mounts a similar
+interferon response (MX1 +4.9 to +5.9 log2), so the split is not stimulus
+strength. For scale (not drawn): MX1 rises +4.3 to +8.9 log2 in the responding
+donors. Not drawn: mouse colon organoids + IFN-γ and ileal organoids +
+astrovirus (mostly type III); neither raised ANTXR2. Human fibroblasts reappear
+in 3e.
 
-### e — Cell-type-dependent — `panels/fig3_celltype.{svg,png}`
-
-**Title (draft).** The rise depends on the cell type, even within one stimulated
-sample.
-
-**Caption notes.** ANTXR2 log2 fold change, IFN-β 6 h vs control, same donor.
-Blood (Kang 2018 PBMC): donors with ANTXR2 counts on both sides; CD14+ monocytes
-8 of 8 up (1.57×, Wilcoxon p = 0.008), dendritic cells 5 of 5 (2.0×, t p =
-0.036), FCGR3A+ monocytes 4 of 7 (0.92×), B 1 of 5, CD4 T 2 of 8 (0.78×, p =
-0.055), CD8 T 1 of 5. Every cell type mounts a similar ISG response (MX1 +4.9 to
-+5.9 log2), so the split is not stimulus strength. Airway (Bejjani 2026, 4
-donors, 6 h): ciliated 4 of 4 (+1.1), secretory 2 of 4 (0.0). Not drawn: airway
-basal cells (up in Bejjani, down in HTEC; not cited either way), suprabasal (8
-UMIs per control sample), deuterosomal and ionocytes (rare).
-
-### f — Human-only in fibroblasts — `panels/fig3_species.{svg,png}`
+### e — Human-only in fibroblasts — `panels/fig3_species.{svg,png}`
 
 **Title (draft).** In fibroblasts the induction is human-only.
 
