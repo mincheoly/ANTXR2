@@ -21,8 +21,9 @@ lightning bolt for the stimulus.
           ciliated cell, monocyte, lymphocyte icons; several species for
           fibroblasts) -> control dish and IFN dish under a violet bolt
           (IFN-alpha / beta, gamma, lambda)
-  right   both arms end in the same read-out: ANTXR2 per donor, condition vs
-          reference (schematic box + strip; MX1 alongside)
+  end     each lane ends in the panels that show its data (b, c; d-f). The
+          shared read-out sketch was dropped (user 2026-12-01: "stating the
+          obvious while not obviously communicating it")
 Everything is drawn in inch coordinates (aspect equal), so shapes are true.
 Explanations live in the caption (story/fig3_captions.md); marks are schematic.
 
@@ -120,26 +121,10 @@ def cell_icons(ax, x, y, s):
     return xs
 
 
-def readout(fig, ax_main, x, y, w, h):
-    """Schematic box + strip: reference vs condition, ANTXR2 per donor."""
-    b = ax_main.transData.transform([(x, y), (x + w, y + h)])
-    inv = fig.transFigure.inverted().transform(b)
-    a = fig.add_axes([inv[0, 0], inv[0, 1], inv[1, 0] - inv[0, 0], inv[1, 1] - inv[0, 1]])
-    rng = np.random.default_rng(5)
-    for xx, col, mu in ((0, NEUTRAL, 0.0), (1, ACCENT, 0.6)):
-        v = mu + rng.normal(0, 0.2, 8)
-        F.box(a, xx, v, col, width=0.5, lw=0.8)
-        F.strip(a, xx, v, col, half=0.1, s=5, rng=rng)
-    a.set_xlim(-0.6, 1.6)
-    a.set_ylim(-0.7, 1.3)
-    a.set_xticks([0, 1])
-    a.set_xticklabels(["reference", "condition"], fontsize=5.0)
-    a.tick_params(axis="x", length=0, pad=1)
-    a.set_yticks([])
-    for s_ in ("top", "right"):
-        a.spines[s_].set_visible(False)
-    a.set_ylabel("ANTXR2\nper donor", fontsize=5.2, labelpad=2)
-    return a
+def lane_end(ax, x, y, letters, what):
+    """Where a lane's data are shown: panel letters, bold, with a short gloss."""
+    txt(ax, x, y + 0.05, letters, size=7.2, color=F.INK, fontweight="bold", va="bottom")
+    txt(ax, x, y - 0.02, what, size=5.0, va="top")
 
 
 def main():
@@ -154,50 +139,45 @@ def main():
 
     # ---------------- top lane: physiologic state, in vivo
     txt(ax, 0.3, H - 0.06, "Physiologic state · in vivo", size=6.3, color=F.INK, fontweight="bold", va="top")
-    person(ax, 0.5, ytop + 0.05, 0.42, F.STATE_COL["normal"])
-    person(ax, 0.95, ytop + 0.05, 0.42, F.STATE_COL["cd_inflamed"])
-    txt(ax, 0.5, ytop - 0.03, "healthy\ndonor", size=5.2, ha="center", va="top")
-    txt(ax, 0.95, ytop - 0.03, "Crohn's\npatient", size=5.2, ha="center", va="top")
-    arrow(ax, (1.25, ytop + 0.26), (1.5, ytop + 0.26), "biopsy")
-    sw, sh, gap = 0.66, 0.42, 0.14
+    person(ax, 0.55, ytop + 0.05, 0.46, F.STATE_COL["normal"])
+    person(ax, 1.1, ytop + 0.05, 0.46, F.STATE_COL["cd_inflamed"])
+    txt(ax, 0.55, ytop - 0.03, "healthy\ndonor", size=5.2, ha="center", va="top")
+    txt(ax, 1.1, ytop - 0.03, "Crohn's\npatient", size=5.2, ha="center", va="top")
+    arrow(ax, (1.42, ytop + 0.27), (1.75, ytop + 0.27), "biopsy")
+    sw, sh, gap = 0.9, 0.46, 0.18
+    x00 = 1.9
     strips = [("healthy", 1.0, False), ("CD uninflamed", 0.95, False), ("CD inflamed", 0.42, True)]
     for k, (lab, frac, infl) in enumerate(strips):
-        x0 = 1.62 + k * (sw + gap)
-        villi(ax, x0, ytop + 0.07, sw, sh, 6, frac, inflamed=infl, rng=rng)
+        x0 = x00 + k * (sw + gap)
+        villi(ax, x0, ytop + 0.07, sw, sh, 8, frac, inflamed=infl, rng=rng)
         txt(ax, x0 + sw / 2, ytop - 0.03, lab, size=5.3, color=F.INK, ha="center", va="top")
-    xi = 1.62 + 2 * (sw + gap)                # key for the inflamed strip's marks
-    ax.scatter([xi + 0.05], [ytop - 0.2], s=5, color=ACCENT, lw=0)
-    txt(ax, xi + 0.1, ytop - 0.2, "interferon-high cells", size=4.9, va="center")
-    xa, xb = 1.62 + (sw + gap), 1.62 + 2 * (sw + gap) + sw
+    xi = x00 + 2 * (sw + gap)                 # key for the inflamed strip's marks
+    ax.scatter([xi + 0.36], [ytop - 0.19], s=5, color=ACCENT, lw=0)
+    txt(ax, xi + 0.41, ytop - 0.19, "interferon-high cells", size=4.9, va="center")
+    xa, xb = x00 + (sw + gap), x00 + 2 * (sw + gap) + sw
     yb = ytop + 0.07 + sh + 0.08
     ax.plot([xa, xa, xb, xb], [yb - 0.03, yb, yb, yb - 0.03], color=F.INK2, lw=0.6)
     txt(ax, (xa + xb) / 2, yb + 0.02, "same patient (paired cohorts)", size=5.0, ha="center", va="bottom")
-    arrow(ax, (4.05, ytop + 0.26), (4.4, ytop + 0.26), "single cells")
+    xe = x00 + 3 * (sw + gap) - gap
+    arrow(ax, (xe + 0.15, ytop + 0.27), (xe + 0.65, ytop + 0.27), "single cells")
+    lane_end(ax, xe + 0.8, ytop + 0.27, "b, c", "by state;\nsame patient")
 
     # ---------------- bottom lane: exogenous interferon, in vitro
     txt(ax, 0.3, ybot + 0.84, "Exogenous interferon · in vitro", size=6.3, color=F.INK, fontweight="bold",
         va="top")
-    cell_icons(ax, 0.42, ybot + 0.32, 0.42)
+    cell_icons(ax, 0.5, ybot + 0.32, 0.48)
     txt(ax, 0.3, ybot + 0.02, "fibroblasts, airway epithelium, blood cells,\nkeratinocytes; fibroblasts from 10 species",
         size=5.0, va="top")
-    arrow(ax, (1.9, ybot + 0.3), (2.15, ybot + 0.3), "culture")
-    dish(ax, 2.6, ybot + 0.26, 0.3, rng)
-    txt(ax, 2.6, ybot + 0.06, "control", size=5.3, color=F.INK, ha="center", va="top")
-    dish(ax, 3.5, ybot + 0.26, 0.3, rng, ink=matplotlib.colors.to_rgba(ACCENT, 0.75))
-    bolt(ax, 3.5, ybot + 0.6, 0.2, ACCENT)
-    txt(ax, 3.5, ybot + 0.06, "+ interferon", size=5.3, color=F.INK, ha="center", va="top")
-    txt(ax, 3.75, ybot + 0.64, "IFN-α, β (type I)\nIFN-γ (type II)\nIFN-λ (type III)", size=5.0, va="center")
-    txt(ax, 3.05, ybot + 0.26, "same\ndonor", size=4.9, ha="center", va="center", style="italic")
-
-    # ---------------- shared read-out
-    ax.add_patch(FancyArrowPatch((4.45, ytop + 0.26), (5.1, 1.12), connectionstyle="arc3,rad=-0.2",
-                                 arrowstyle="-|>", mutation_scale=7, lw=0.8, color=F.INK2, zorder=2))
-    ax.add_patch(FancyArrowPatch((3.9, ybot + 0.2), (5.1, 0.68), connectionstyle="arc3,rad=0.25",
-                                 arrowstyle="-|>", mutation_scale=7, lw=0.8, color=F.INK2, zorder=2))
-    readout(fig, ax, 5.55, 0.55, 1.2, 0.92)
-    txt(ax, 6.15, 1.58, "same read-out", size=6.0, color=F.INK, fontweight="bold", ha="center", va="bottom")
-    txt(ax, 6.15, 0.3, "pooled per donor and cell type;\nMX1 measured alongside", size=5.0, ha="center",
-        va="top")
+    arrow(ax, (2.05, ybot + 0.3), (2.4, ybot + 0.3), "culture")
+    dish(ax, 2.95, ybot + 0.26, 0.36, rng)
+    txt(ax, 2.95, ybot + 0.04, "control", size=5.3, color=F.INK, ha="center", va="top")
+    dish(ax, 4.05, ybot + 0.26, 0.36, rng, ink=matplotlib.colors.to_rgba(ACCENT, 0.75))
+    bolt(ax, 4.05, ybot + 0.6, 0.2, ACCENT)
+    txt(ax, 4.05, ybot + 0.04, "+ interferon", size=5.3, color=F.INK, ha="center", va="top")
+    txt(ax, 4.36, ybot + 0.68, "IFN-α, β (type I)\nIFN-γ (type II)\nIFN-λ (type III)", size=5.0, va="center")
+    txt(ax, 3.5, ybot + 0.26, "same\ndonor", size=4.9, ha="center", va="center", style="italic")
+    arrow(ax, (xe + 0.15, ybot + 0.27), (xe + 0.65, ybot + 0.27), "cells or bulk")
+    lane_end(ax, xe + 0.8, ybot + 0.27, "d–f", "by cell type and\ninterferon; species")
     png = FIG / "panels/fig3a_setup.png"
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)

@@ -794,11 +794,12 @@ Decided 2026-11-29:
     is present in fibroblasts in every state and appears in epithelium when
     interferon is present.
   - Figure 3, what raises ANTXR2's level (means; 7.0 × 9.05 in): 3a study-design
-    illustration (disease state in vivo, interferon added in vitro, same
-    read-out; user 2026-12-01), 3b per donor by state, 3c same
-    patient (in vivo); 3d weak (ANTXR2 vs MX1, same donors), 3e type I (HTEC by
-    stimulus; keratinocytes), 3f cell-type-dependent (Kang; airway ciliated vs
-    secretory), 3g human-only (Hagai per donor; Shaw per species).
+    illustration (disease state in vivo, interferon added in vitro; lanes
+    end in their panels; user 2026-12-01), 3b per donor by state, 3c same
+    patient (in vivo); 3d by cell type then interferon (fibroblasts,
+    monocytes, airway ciliated, keratinocytes; old weak + type I merged, MX1
+    removed), 3e cell-type-dependent (Kang; airway ciliated vs secretory), 3f
+    human-only (Hagai per donor; Shaw per species).
     `fig3a_setup.py`, `fig3_means.py`, `fig3_stim.py`; captions
     `story/fig3_captions.md`. Order: physiologic state before exogenous
     interferon (observation, then the test of sufficiency; continuous with
@@ -931,6 +932,11 @@ Decided 2026-11-29:
   (+0.12). No second negative separates from collagens: every program where
   ANTXR2 sits low co-varies with the collagen genes (+0.09 to +0.28), one
   matrix axis in these fibroblasts.
+- 2026-12-01, Figure 3: weak and type I panels merged into 3d, by cell type
+  then interferon, MX1 comparison removed (user); 3a's read-out sketch
+  dropped, lanes end in the panels they feed (b, c; d-f). CD14+ monocytes and
+  Bejjani ciliated cells appear in both 3d and 3e, human fibroblasts in 3d and
+  3f.
 - 2026-12-01, 3a redrawn as an illustration (user: "not really the kind of
   diagram I had in mind"; more graphics for stimulation and disease, drop the
   right half): donors -> ileal biopsies (healthy, uninflamed, inflamed with

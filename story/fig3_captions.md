@@ -2,8 +2,8 @@
 
 Panel titles live here, not in the panels. Figure 3 is means only: what raises
 ANTXR2's level. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 9.05 in): a study-design
-illustration; b level by state | c same patient (in vivo); d weak | e type I; f
-cell-type-dependent | g human-only (`scripts/fig3_stim.py`; every plotted value in
+illustration; b level by state | c same patient (in vivo); d by cell type, then
+interferon; e cell-type-dependent | f human-only (`scripts/fig3_stim.py`; every plotted value in
 `/data/antxr2/fig2/tables/3_stim.csv`). Box + strip, one point per donor (or
 donor × time); "k/n" above a box = units with ANTXR2 up.
 
@@ -22,9 +22,11 @@ drawn with blunted villi, immune infiltrate and interferon-high cells (violet).
 Bottom, exogenous interferon in vitro: cultured cells of one donor (fibroblasts,
 airway epithelium, blood cells, keratinocytes; fibroblasts from 10 species),
 control vs interferon (bolt: IFN-α or -β, type I; IFN-γ, type II; IFN-λ, type
-III). Right: both arms give the same read-out, ANTXR2 per donor and cell type
-(cells pooled; MX1 measured alongside), condition vs reference (healthy, the
-uninflamed biopsy, or the control dish). Marks are schematic, not data.
+III). Each lane ends in the panels that show its data (b, c; d–f); the
+read-out in every panel is ANTXR2 per donor and cell type (cells pooled),
+condition vs reference (healthy, the uninflamed biopsy, or the control dish).
+Marks are schematic, not data. (A shared read-out sketch on the right was
+dropped, user 2026-12-01.)
 
 ## In vivo opening — `scripts/fig3_means.py`
 
@@ -59,38 +61,30 @@ patient × population the size of the ANTXR2 rise does not track the ISG rise
 
 ## Stimulation — `scripts/fig3_stim.py`
 
-### d — Weak — `panels/fig3_weak.{svg,png}`
+### d — By cell type, then interferon — `panels/fig3_byifn.{svg,png}`
 
-**Title (draft).** Interferon-β raises ANTXR2 in every donor, an order of
-magnitude less than MX1.
+**Title (draft).** Type I interferon raises ANTXR2 modestly in fibroblasts,
+monocytes and airway ciliated cells; IFN-γ does not.
 
-**Caption notes.** log2 fold change, IFN-β vs control in the same donor; ANTXR2
-violet, MX1 grey. Dermal fibroblasts: Hagai 2018 bulk RNA-seq, IFN-β 8 h, 6 donor
-pairs (pairs by expression similarity, median-of-ratios normalisation;
-`program_ifn_type_split.py bulk`), ANTXR2 +0.53 (+0.39 to +0.66) vs MX1 +8.9.
-CD14+ monocytes: Kang 2018 PBMC, IFN-β 6 h, 8 donors, pooled CP10k per donor;
-ANTXR2 +0.71 median, 8 of 8 (Wilcoxon p = 0.008) vs MX1 +5.8. Airway ciliated
-cells: Bejjani 2026, IFN-β 1 nM 6 h, 4 donors; ANTXR2 +1.1 median (2 h: +0.31,
-4 of 4) vs MX1 +4.3. Shaw 2017 (fibroblasts, one value): ANTXR2 +1.13 vs MX1
-+9.89. Exon-only counts throughout (story §4: within-experiment ratios).
+**Caption notes.** Old 3c (weak) and 3d (type I) merged, grouped by cell type and
+then interferon; the MX1 comparison removed (user 2026-12-01). ANTXR2 log2 fold
+change, interferon vs control, same donor; type I boxes ink, IFN-γ and -λ grey;
+"k/n" = units up. Dermal fibroblasts: Hagai 2018 bulk RNA-seq, IFN-β 8 h, 6 donor
+pairs, +0.53 (6 of 6). CD14+ monocytes: Kang 2018 PBMC, IFN-β 6 h, 8 donors, +0.71
+median (8 of 8; Wilcoxon p = 0.008). Airway ciliated cells: HTEC (GSE274751),
+2 donors × 5 time points (3–48 h), each against its donor's untreated sample;
+the 10 points per stimulus are not independent, so no test is drawn; IFN-α +0.63
+(10 of 10), IFN-β +0.49 (10 of 10), IFN-γ +0.05 (6 of 10), IFN-λ +0.05 (7 of 10);
+the IFN-γ arm was active (all cells: IRF1 +4.1, GBP1 +3.4, CXCL10 +4.0 log2);
+ANTXR2 UMIs per sample 21–103. Bejjani 2026, IFN-β 1 nM 6 h, 4 donors: +1.1
+(4 of 4; 2 h +0.31, 4 of 4). Skin keratinocytes (Swindell 2012, GSE36287, arrays,
+probe 225524_at, 3 donors): IFN-α +0.27 (2 of 3; mild arm, MX1 ×2.9), IFN-γ −0.21
+(0 of 3; second probe −0.40 to −0.93). For scale (not drawn): MX1 rises +4.3 to
++8.9 log2 in the same donors. Not drawn: mouse colon organoids + IFN-γ and ileal
+organoids + astrovirus (mostly type III); neither raised ANTXR2. CD14+ monocytes
+and Bejjani ciliated cells reappear in 3e; human fibroblasts in 3f.
 
-### e — Type I — `panels/fig3_typeI.{svg,png}`
-
-**Title (draft).** Type I interferon raises ANTXR2; IFN-γ does not.
-
-**Caption notes.** ANTXR2 log2 ratio to control. Airway ciliated cells (HTEC,
-GSE274751): 2 donors × 5 time points (3, 6, 9, 24, 48 h), each against its
-donor's untreated sample; the 10 points per stimulus are not independent
-(2 donors), so no test is drawn. Medians: IFN-α +0.63 (10 of 10 up), IFN-β +0.49
-(10 of 10), IFN-γ +0.05 (6 of 10), IFN-λ +0.05 (7 of 10). The IFN-γ arm was
-active (all cells: IRF1 +4.1, GBP1 +3.4, CXCL10 +4.0 log2; IFN-λ milder, MX1
-+2.3). ANTXR2 UMIs per sample 21–103. Skin keratinocytes (GSE36287, arrays,
-probe 225524_at, 3 donors): IFN-α +0.27 median (2 of 3; a mild arm, MX1 ×2.9),
-IFN-γ −0.21 (0 of 3; second probe −0.40 to −0.93). Not drawn: mouse colon
-organoids + IFN-γ (no rise) and ileal organoids + astrovirus (mostly type III;
-no bulk rise).
-
-### f — Cell-type-dependent — `panels/fig3_celltype.{svg,png}`
+### e — Cell-type-dependent — `panels/fig3_celltype.{svg,png}`
 
 **Title (draft).** The rise depends on the cell type, even within one stimulated
 sample.
@@ -105,7 +99,7 @@ donors, 6 h): ciliated 4 of 4 (+1.1), secretory 2 of 4 (0.0). Not drawn: airway
 basal cells (up in Bejjani, down in HTEC; not cited either way), suprabasal (8
 UMIs per control sample), deuterosomal and ionocytes (rare).
 
-### g — Human-only in fibroblasts — `panels/fig3_species.{svg,png}`
+### f — Human-only in fibroblasts — `panels/fig3_species.{svg,png}`
 
 **Title (draft).** In fibroblasts the induction is human-only.
 

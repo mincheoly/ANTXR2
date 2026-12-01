@@ -3,17 +3,16 @@
 change is box + strip with one point per donor (or donor x time), dataviz skill:
 ANTXR2 in the accent (violet) or ink, context in grey, labels selective.
 
-  fig3_weak      c  ANTXR2 rises, but an order of magnitude less than MX1, in the
-                    same donors: dermal fibroblasts (Hagai 2018 bulk, IFN-beta 8 h,
-                    6 donor pairs; pairs and ANTXR2 from program_ifn_type_split.py
-                    bulk, MX1 recomputed here the same way), CD14+ monocytes (Kang
-                    2018, IFN-beta 6 h, 8 donors; kang_pbmc_ifnb.py) and airway
-                    ciliated cells (Bejjani 2026, IFN-beta 6 h, 4 donors; hae_ifn.py).
-  fig3_typeI     d  type I, not IFN-gamma: HTEC ciliated cells, ratio to the donor's
-                    control (2 donors x 5 time points 3-48 h; program_htec_ifn.py
-                    mean.csv) under IFN-alpha, -beta, -gamma, -lambda; skin
-                    keratinocytes (GSE36287, 3 donors, arrays; probe 225524_at, the
-                    better expressed; keratinocyte_ifn.py) under IFN-alpha and -gamma.
+  fig3_byifn     d  by cell type, then interferon (user 2026-12-01: old c (weak) and d
+                    (type I) merged, MX1 comparison removed): dermal fibroblasts
+                    (Hagai 2018 bulk, IFN-beta 8 h, 6 donor pairs; program_ifn_type_split.py
+                    bulk), CD14+ monocytes (Kang 2018, IFN-beta 6 h, 8 donors;
+                    kang_pbmc_ifnb.py), airway ciliated cells (HTEC: ratio to the donor's
+                    control, 2 donors x 5 time points 3-48 h, IFN-alpha, -beta, -gamma,
+                    -lambda, program_htec_ifn.py mean.csv; Bejjani 2026: IFN-beta 6 h,
+                    4 donors, hae_ifn.py), skin keratinocytes (GSE36287, 3 donors, arrays;
+                    probe 225524_at, the better expressed; keratinocyte_ifn.py) under
+                    IFN-alpha and -gamma. Type I boxes ink, IFN-gamma / -lambda grey.
   fig3_celltype  e  cell-type-dependent: Kang PBMC per cell type (donors with ANTXR2
                     counts on both sides) and Bejjani airway ciliated vs secretory
                     (6 h). Basal cells are left out (HTEC and Bejjani disagree; story
@@ -22,7 +21,7 @@ ANTXR2 in the accent (violet) or ink, context in grey, labels selective.
                     rhesus, mouse, rat) and Shaw 2017 per species (10 species,
                     type I IFN; filled = FDR < 0.05).
 
-    python scripts/fig3_stim.py -> /data/antxr2/fig2/panels/fig3_{weak,typeI,celltype,species}.{svg,png}
+    python scripts/fig3_stim.py -> /data/antxr2/fig2/panels/fig3_{byifn,celltype,species}.{svg,png}
                                    /data/antxr2/fig2/tables/3_stim.csv (every plotted value)
 """
 import warnings
@@ -123,66 +122,52 @@ def load():
 
 
 # ---------------------------------------------------------------- panels
-def weak(ax, d):
-    rng = np.random.default_rng(7)
-    groups = ["dermal\nfibroblasts", "CD14+\nmonocytes", "airway\nciliated"]
-    for i, g in enumerate(groups):
-        x = d[d.group == g]
-        for off, col, val in ((-0.19, ACCENT, "antxr2"), (0.19, NEUTRAL, "mx1")):
-            F.box(ax, i + off, x[val].values, col, width=0.3, lw=0.8)
-            F.strip(ax, i + off, x[val].values, col, half=0.07, s=9, alpha=0.9, rng=rng)
-        up_label(ax, i - 0.19, x.antxr2, max(x.antxr2.max(), 0) + 0.35)
-    ax.axhline(0, color=F.INK2, lw=0.6, zorder=0)
-    ax.set_xticks(range(len(groups)))
-    ax.set_xticklabels(groups, fontsize=5.8, linespacing=1.1)
-    ax.tick_params(axis="x", length=0)
-    ax.set_xlim(-0.55, len(groups) - 0.45)
-    ax.set_ylim(-1, 10.5)
-    ax.set_yticks([0, 2, 4, 6, 8, 10])
-    ax.set_yticklabels(["0", "+2", "+4", "+6", "+8", "+10"])
-    ax.tick_params(axis="y", labelsize=5.8)
-    ax.set_ylabel("IFN-β vs control, same donor\n(log2 fold change)", fontsize=6.2)
-    spines(ax)
-    h = [plt.Line2D([], [], marker="s", ls="", ms=4.5, mfc=matplotlib.colors.to_rgba(c, 0.25), mec=c, mew=0.8)
-         for c in (ACCENT, NEUTRAL)]
-    ax.legend(h, ["ANTXR2", "MX1"], loc="upper left", fontsize=5.6, handletextpad=0.3, borderaxespad=0.1,
-              frameon=False)
-
-
-def type_i(ax, d):
+def by_ifn(ax, d):
+    """Grouped by cell type, then interferon; one point per donor (HTEC: donor x time)."""
     rng = np.random.default_rng(8)
-    sets = [("HTEC ciliated", [("alpha", "IFN-α"), ("beta", "IFN-β"), ("gamma", "IFN-γ"), ("lambda", "IFN-λ")],
-             "airway ciliated (HTEC)\n2 donors × 5 times"),
-            ("keratinocytes", [("IFNa", "IFN-α"), ("IFNg", "IFN-γ")], "skin keratinocytes\n3 donors")]
-    x0, ticks, labels = 0.0, [], []
-    for system, stims, head in sets:
-        xs = []
-        for st, lab in stims:
-            v = d[(d.system == system) & (d.group == st)].antxr2.values
-            col = INK if st in ("alpha", "beta", "IFNa") else NEUTRAL
-            F.box(ax, x0, v, col, width=0.5, lw=0.8)
+    W_ = d[d.panel == "weak"]
+    T_ = d[d.panel == "typeI"]
+    groups = [("dermal fibroblasts", [("IFN-β", W_[W_.group == "dermal\nfibroblasts"], "β", "Hagai 2018")]),
+              ("CD14+ monocytes", [("IFN-β", W_[W_.group == "CD14+\nmonocytes"], "β", "Kang 2018")]),
+              ("airway ciliated cells", [(f"IFN-{g}", T_[(T_.system == "HTEC ciliated") & (T_.group == st)], g, "HTEC")
+                                         for st, g in (("alpha", "α"), ("beta", "β"), ("gamma", "γ"), ("lambda", "λ"))]
+               + [("IFN-β", W_[W_.group == "airway\nciliated"], "β", "Bejjani 2026")]),
+              ("skin keratinocytes", [("IFN-α", T_[(T_.system == "keratinocytes") & (T_.group == "IFNa")], "α", "Swindell 2012"),
+                                      ("IFN-γ", T_[(T_.system == "keratinocytes") & (T_.group == "IFNg")], "γ", "Swindell 2012")])]
+    x0, ticks, labels, seps = 0.0, [], [], []
+    for head, boxes in groups:
+        xs, exps = [], []
+        for lab, sub, kind, exp in boxes:
+            v = sub.antxr2.values
+            col = INK if kind in ("α", "β") else NEUTRAL
+            F.box(ax, x0, v, col, width=0.52, lw=0.8)
             F.strip(ax, x0, v, col, half=0.12, s=7, alpha=0.9, rng=rng)
-            up_label(ax, x0, v, 1.32)
-            ticks.append(x0); labels.append(lab); xs.append(x0)
+            up_label(ax, x0, v, 1.92)
+            ticks.append(x0); labels.append(lab); xs.append(x0); exps.append((x0, exp))
             x0 += 1
-        ax.text(np.mean(xs), 1.6, head, ha="center", va="bottom", fontsize=5.6, color=F.INK, linespacing=1.1)
+        ax.text(np.mean(xs), 2.2, head, ha="center", va="bottom", fontsize=5.9, color=F.INK)
+        for e in dict.fromkeys(e for _, e in exps):           # experiment under its boxes
+            xe = [x for x, ee in exps if ee == e]
+            ax.text(np.mean(xe), -1.78, e, ha="center", va="top", fontsize=5.0, color=F.INK2)
+        seps.append(x0 - 0.2)
         x0 += 0.6
+    for xs_ in seps[:-1]:
+        ax.axvline(xs_, color=F.GRID, lw=0.6, zorder=0)
     ax.axhline(0, color=F.INK2, lw=0.6, zorder=0)
-    ax.axvline(3.8, color=F.GRID, lw=0.6, zorder=0)
     ax.set_xticks(ticks)
     ax.set_xticklabels(labels, fontsize=5.8)
-    ax.tick_params(axis="x", length=0)
+    ax.tick_params(axis="x", length=0, pad=2)
     ax.set_xlim(-0.6, x0 - 0.9)
-    ax.set_ylim(-1.3, 1.55)
-    ax.set_yticks([-1, -0.5, 0, 0.5, 1])
-    ax.set_yticklabels(["−1", "−0.5", "0", "+0.5", "+1"])
+    ax.set_ylim(-1.35, 2.15)
+    ax.set_yticks([-1, 0, 1, 2])
+    ax.set_yticklabels(["−1", "0", "+1", "+2"])
     ax.tick_params(axis="y", labelsize=5.8)
-    ax.set_ylabel("ANTXR2, stimulated vs control\n(log2 fold change)", fontsize=6.2)
+    ax.set_ylabel("ANTXR2, interferon vs control\n(log2 fold change)", fontsize=6.2)
     spines(ax)
     h = [plt.Line2D([], [], marker="s", ls="", ms=4.5, mfc=matplotlib.colors.to_rgba(c, 0.25), mec=c, mew=0.8)
          for c in (INK, NEUTRAL)]
-    ax.legend(h, ["type I IFN", "type II / III IFN"], loc="lower left", fontsize=5.4, handletextpad=0.3,
-              borderaxespad=0.1, frameon=False, ncol=2, columnspacing=0.8)
+    ax.legend(h, ["type I interferon", "type II / III interferon"], loc="lower left", fontsize=5.4,
+              handletextpad=0.3, borderaxespad=0.1, frameon=False, ncol=2, columnspacing=0.8)
 
 
 def celltype(ax, d):
@@ -277,8 +262,7 @@ def main():
     print(d.groupby(["panel", "system", "group"]).agg(n=("antxr2", "size"), up=("antxr2", lambda v: (v > 0).sum()),
                                                       antxr2=("antxr2", "median"), mx1=("mx1", "median"))
           .round(2).to_string())
-    for name, w, box, fn in (("fig3_weak", 3.0, [0.2, 0.17, 0.77, 0.72], weak),
-                             ("fig3_typeI", 4.0, [0.16, 0.12, 0.82, 0.68], type_i),
+    for name, w, box, fn in (("fig3_byifn", 7.0, [0.085, 0.2, 0.905, 0.66], by_ifn),
                              ("fig3_celltype", 4.0, [0.16, 0.17, 0.82, 0.6], celltype),
                              ("fig3_species", 3.0, [0.2, 0.33, 0.77, 0.5], species)):
         fig = plt.figure(figsize=(w, 2.3))
