@@ -22,7 +22,7 @@ lightning bolt for the stimulus.
           fibroblasts) -> control dish and IFN dish under a violet bolt
           (IFN-alpha / beta, gamma, lambda); pastel palette (fig2b_landscape P_*): states teal,
           interferon coral
-  end     each lane ends in the panels that show its data (b, c; d, e). The
+  end     each lane ends in the panels that show its data (b, c; d-f). The
           shared read-out sketch was dropped (user 2026-12-01: "stating the
           obvious while not obviously communicating it")
 Everything is drawn in inch coordinates (aspect equal), so shapes are true.
@@ -178,7 +178,7 @@ def main():
     txt(ax, 4.36, ybot + 0.68, "IFN-α, β (type I)\nIFN-γ (type II)\nIFN-λ (type III)", size=5.0, va="center")
     txt(ax, 3.5, ybot + 0.26, "same\ndonor", size=4.9, ha="center", va="center", style="italic")
     arrow(ax, (xe + 0.15, ybot + 0.27), (xe + 0.65, ybot + 0.27), "cells or bulk")
-    lane_end(ax, xe + 0.8, ybot + 0.27, "d, e", "by cell type and\ninterferon; species")
+    lane_end(ax, xe + 0.8, ybot + 0.27, "d–f", "by cell type and\ninterferon; species")
     png = FIG / "panels/fig3a_setup.png"
     fig.savefig(png.with_suffix(".svg"))
     fig.savefig(png, dpi=300)

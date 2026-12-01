@@ -79,7 +79,7 @@ section "Running it".
 | `fig2f_htec.py` | Figure 2e: airway HTEC ciliated cells, ANTXR2 percentile by stimulus, box + strip |
 | `fig3a_setup.py` | Figure 3a: study-design illustration (donors, biopsies, cultured cells, control vs interferon dish; lanes end in their panels) |
 | `fig3_means.py` | Figure 3b-c, in vivo: ANTXR2 per donor by state; same-patient inflamed vs uninflamed (box + strip) |
-| `fig3_stim.py` | Figure 3d (two rows: cultured cells `fig3_byifn`, blood cells `fig3_blood`; levels per donor, `3d_levels.csv`) and 3e human-only (Hagai, Shaw); box + strip -> `fig2/tables/3_stim.csv` |
+| `fig3_stim.py` | Figure 3d cultured cells (`fig3_byifn`), 3e blood cells (`fig3_blood`), levels per donor (`3d_levels.csv`); 3f human-only (Hagai, Shaw); box + strip -> `fig2/tables/3_stim.csv` |
 | `validate_palette.py` | colour checks for figure palettes (Python port of the dataviz skill's validator: lightness band, chroma, colour-blind separation, contrast; `--ordinal` for ramps) |
 | `fig2d_epi_mean.py`, `fig2e_inflammation.py` | superseded forest-plot drafts; still write `figED_typeI` and `2e_ifn_coupling_IH.csv` |
 | `fig_assemble.py` | stacks panels with letters into `fig2` (and `fig3` when drawn) (SVG master, PNG preview) |

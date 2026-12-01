@@ -6,9 +6,8 @@ Three-figure plan (user 2026-11-30; the four-figure trial's epithelium figure is
         heatmap (b and c swapped, user 2026-11-30: global before specific), d gut epithelial
         IFN coupling per donor by state | e airway HTEC by stimulus
   fig3  what raises its level (means): a study design (fig3a_setup.py; user 2026-12-01), b per
-        donor by state | c same patient (in vivo), d by cell type then interferon, two rows:
-        cultured cells (full width) and blood cells (fig3_blood, no letter; user 2026-12-01)
-        | e human-only (fig3_stim.py)
+        donor by state | c same patient (in vivo), d cultured cells by interferon (full
+        width), e blood cells of one pool | f human-only (fig3_stim.py)
   Extended Data: fibroblast IFN in every state (fig2c_fib_ifn), skin scatter, type I vs gamma
         (fig3_typeI), matched-gene count sensitivity
 
@@ -33,7 +32,7 @@ FIGS = {   # rows of panels; a row may hold several panels side by side (widths 
              [[("a", "fig3a_setup")],
               [("b", "fig3_mean_by_state"), ("c", "fig3_paired")],
               [("d", "fig3_byifn")],
-              [("", "fig3_blood"), ("e", "fig3_species")]]),
+              [("e", "fig3_blood"), ("f", "fig3_species")]]),
 }
 SURF = (252, 252, 251)
 LETTER_PT = 10

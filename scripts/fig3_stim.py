@@ -18,12 +18,12 @@ ANTXR2 in the accent (violet) or ink, context in grey, labels selective.
                     donor's control to its stimulated value -> tables/3d_levels.csv.
                     Pastel palette (fig2b_landscape P_*): control grey, type I coral,
                     IFN-gamma blue, IFN-lambda mustard.
-  fig3_blood     d  second row of 3d (user 2026-12-01: old 3e folded in): blood cells of
+  fig3_blood     e  blood cells of
                     one pool, Kang 2018 PBMC, IFN-beta 6 h, six cell types, control vs
                     IFN-beta levels per donor (>= 20 cells both sides). Airway secretory
                     cells (Bejjani, same cultures as ciliated) sit in row 1. Basal cells
                     left out (HTEC and Bejjani disagree; story §4), as are rare types.
-  fig3_species   e  human-only in fibroblasts: Hagai bulk per donor pair (human,
+  fig3_species   f  human-only in fibroblasts: Hagai bulk per donor pair (human,
                     rhesus, mouse, rat) and Shaw 2017 per species (10 species,
                     type I IFN; filled = FDR < 0.05).
 
