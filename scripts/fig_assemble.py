@@ -5,8 +5,9 @@ Three-figure plan (user 2026-11-30; the four-figure trial's epithelium figure is
   fig2  what ANTXR2 co-varies with: a screen + UMAP, b IBDverse x GCA scatter | c gene-gene
         heatmap (b and c swapped, user 2026-11-30: global before specific), d gut epithelial
         IFN coupling per donor by state | e airway HTEC by stimulus
-  fig3  what raises its level (means): a per donor by state | b same patient (in vivo), c weak
-        (ANTXR2 vs MX1) | d type I, e cell-type-dependent | f human-only (fig3_stim.py)
+  fig3  what raises its level (means): a set-up diagram (fig3a_setup.py; user 2026-12-01), b per
+        donor by state | c same patient (in vivo), d weak (ANTXR2 vs MX1) | e type I,
+        f cell-type-dependent | g human-only (fig3_stim.py)
   Extended Data: fibroblast IFN in every state (fig2c_fib_ifn), skin scatter, type I vs gamma
         (fig3_typeI), matched-gene count sensitivity
 
@@ -28,9 +29,10 @@ FIGS = {   # rows of panels; a row may hold several panels side by side (widths 
              [[("a", "fig2a_screen")], [("b", "fig2_fib_scatter_gca"), ("c", "fig2c_heatmap")],
               [("d", "fig2d_coupling"), ("e", "fig2e_htec")]]),
     "fig3": (Path("/data/antxr2/fig2/panels"),
-             [[("a", "fig3_mean_by_state"), ("b", "fig3_paired")],
-              [("c", "fig3_weak"), ("d", "fig3_typeI")],
-              [("e", "fig3_celltype"), ("f", "fig3_species")]]),
+             [[("a", "fig3a_setup")],
+              [("b", "fig3_mean_by_state"), ("c", "fig3_paired")],
+              [("d", "fig3_weak"), ("e", "fig3_typeI")],
+              [("f", "fig3_celltype"), ("g", "fig3_species")]]),
 }
 SURF = (252, 252, 251)
 LETTER_PT = 10

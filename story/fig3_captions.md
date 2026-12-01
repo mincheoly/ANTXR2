@@ -1,15 +1,34 @@
 # Figure 3 captions (stimulation; three-figure plan, D12)
 
 Panel titles live here, not in the panels. Figure 3 is means only: what raises
-ANTXR2's level. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 7.5 in): a level
-by state | b same patient (in vivo); c weak | d type I; e cell-type-dependent | f
-human-only (`scripts/fig3_stim.py`; every plotted value in
+ANTXR2's level. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 8.85 in): a set-up
+diagram; b level by state | c same patient (in vivo); d weak | e type I; f
+cell-type-dependent | g human-only (`scripts/fig3_stim.py`; every plotted value in
 `/data/antxr2/fig2/tables/3_stim.csv`). Box + strip, one point per donor (or
 donor × time); "k/n" above a box = units with ANTXR2 up.
 
+## a — Set-up — `scripts/fig3a_setup.py` -> `panels/fig3a_setup.{svg,png}`
+
+**Title (draft).** Figure 3 asks whether ANTXR2's level changes between
+conditions, not whether it co-varies within one.
+
+**Caption notes.** Diagram (user 2026-12-01: the move from Figure 2's
+within-condition co-variation to between-condition differences was not
+obvious). (1) Two kinds of contrast: physiologic state in vivo (healthy, CD
+uninflamed, CD inflamed gut) and exogenous interferon in vitro (control vs
+IFN-α, -β, -γ or -λ, cultured cells of the same donor). (2) For each donor (or
+sample) and cell type, the cells are pooled into one value, ANTXR2 counts per
+10k (bulk: normalised counts); MX1 is measured the same way, as the
+interferon-response yardstick. (3) Two designs: between donors where each state
+is a different set of people (IBDverse; groups compared, donor bootstrap of the
+ratio of means), and within donor where the same patient or donor is measured
+in both conditions (paired biopsies, stimulation; a log2 fold change per donor).
+The step-3 marks are schematic, not data. (4) Which panel asks what. Right: the
+contrast with Figure 2 (ρ across cells within one condition).
+
 ## In vivo opening — `scripts/fig3_means.py`
 
-### Level by state — `panels/fig3_mean_by_state.{svg,png}`
+### b — Level by state — `panels/fig3_mean_by_state.{svg,png}`
 
 **Title (draft).** In inflamed Crohn's ileum, ANTXR2 is higher in progenitor and
 villus enterocytes.
@@ -24,7 +43,7 @@ prog/prec OLFM4hi 1.3×, prog/prec OLFM4lo 1.4×, top villus 1.6×. Healthy vs
 uninflamed: nothing (q ≥ 0.39). One donor with no ANTXR2 count is drawn at the
 axis floor.
 
-### Same patient — `panels/fig3_paired.{svg,png}`
+### c — Same patient — `panels/fig3_paired.{svg,png}`
 
 **Title (draft).** Within the same patient, epithelial ANTXR2 is higher in the
 inflamed biopsy, which is interferon-high.
@@ -40,7 +59,7 @@ patient × population the size of the ANTXR2 rise does not track the ISG rise
 
 ## Stimulation — `scripts/fig3_stim.py`
 
-### c — Weak — `panels/fig3_weak.{svg,png}`
+### d — Weak — `panels/fig3_weak.{svg,png}`
 
 **Title (draft).** Interferon-β raises ANTXR2 in every donor, an order of
 magnitude less than MX1.
@@ -55,7 +74,7 @@ cells: Bejjani 2026, IFN-β 1 nM 6 h, 4 donors; ANTXR2 +1.1 median (2 h: +0.31,
 4 of 4) vs MX1 +4.3. Shaw 2017 (fibroblasts, one value): ANTXR2 +1.13 vs MX1
 +9.89. Exon-only counts throughout (story §4: within-experiment ratios).
 
-### d — Type I — `panels/fig3_typeI.{svg,png}`
+### e — Type I — `panels/fig3_typeI.{svg,png}`
 
 **Title (draft).** Type I interferon raises ANTXR2; IFN-γ does not.
 
@@ -71,7 +90,7 @@ IFN-γ −0.21 (0 of 3; second probe −0.40 to −0.93). Not drawn: mouse colon
 organoids + IFN-γ (no rise) and ileal organoids + astrovirus (mostly type III;
 no bulk rise).
 
-### e — Cell-type-dependent — `panels/fig3_celltype.{svg,png}`
+### f — Cell-type-dependent — `panels/fig3_celltype.{svg,png}`
 
 **Title (draft).** The rise depends on the cell type, even within one stimulated
 sample.
@@ -86,7 +105,7 @@ donors, 6 h): ciliated 4 of 4 (+1.1), secretory 2 of 4 (0.0). Not drawn: airway
 basal cells (up in Bejjani, down in HTEC; not cited either way), suprabasal (8
 UMIs per control sample), deuterosomal and ionocytes (rare).
 
-### f — Human-only in fibroblasts — `panels/fig3_species.{svg,png}`
+### g — Human-only in fibroblasts — `panels/fig3_species.{svg,png}`
 
 **Title (draft).** In fibroblasts the induction is human-only.
 

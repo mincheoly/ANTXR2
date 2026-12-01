@@ -127,11 +127,11 @@ def main():
     d, _ = R.donor_values()
     d = d[d.tissue == "ileum"]
     t = pd.read_csv(FIG / "tables/2d_mean_by_state.csv")
-    fig = plt.figure(figsize=(4.4, 2.5))
+    fig = plt.figure(figsize=(4.4, 2.3))
     mean_by_state(fig.add_axes([0.2, 0.17, 0.78, 0.6]), d, t)
     save(fig, "fig3_mean_by_state")
     p = pd.read_csv("/data/antxr2/a1b/paired_patients.csv")
-    fig = plt.figure(figsize=(2.6, 2.5))
+    fig = plt.figure(figsize=(2.6, 2.3))
     paired(fig.add_axes([0.27, 0.12, 0.7, 0.65]), p)
     save(fig, "fig3_paired")
 

@@ -793,11 +793,17 @@ Decided 2026-11-29:
     HTEC coupling by stimulus. Message: interferon coupling
     is present in fibroblasts in every state and appears in epithelium when
     interferon is present.
-  - Figure 3, what raises ANTXR2's level (means; 7.0 × 7.5 in): 3a per donor
-    by state, 3b same patient (in vivo); 3c weak (ANTXR2 vs MX1, same donors),
-    3d type I (HTEC by stimulus; keratinocytes), 3e cell-type-dependent (Kang;
-    airway ciliated vs secretory), 3f human-only (Hagai per donor; Shaw per
-    species). `fig3_means.py`, `fig3_stim.py`; captions `story/fig3_captions.md`.
+  - Figure 3, what raises ANTXR2's level (means; 7.0 × 8.85 in): 3a set-up
+    diagram (level between conditions, not co-variation; between-donor vs
+    within-donor designs; user 2026-12-01), 3b per donor by state, 3c same
+    patient (in vivo); 3d weak (ANTXR2 vs MX1, same donors), 3e type I (HTEC by
+    stimulus; keratinocytes), 3f cell-type-dependent (Kang; airway ciliated vs
+    secretory), 3g human-only (Hagai per donor; Shaw per species).
+    `fig3a_setup.py`, `fig3_means.py`, `fig3_stim.py`; captions
+    `story/fig3_captions.md`. Order: physiologic state before exogenous
+    interferon (observation, then the test of sufficiency; continuous with
+    2d; stimulation first would invite reading the in vivo rise as
+    interferon-driven, which the data do not show).
   - Extended Data: type I vs IFN-γ association (`figED_typeI`), fibroblast IFN
     in every state (`fig2c_fib_ifn`), skin scatter, matched-gene count.
   - Every panel that shows a change is box + strip, one point per donor or
@@ -925,6 +931,11 @@ Decided 2026-11-29:
   (+0.12). No second negative separates from collagens: every program where
   ANTXR2 sits low co-varies with the collagen genes (+0.09 to +0.28), one
   matrix axis in these fibroblasts.
+- 2026-12-01, Figure 3a is a set-up diagram (user: the shift from Figure 2's
+  within-condition co-variation to differences across state / stimulus was
+  not obvious): conditions, one value per donor, between- vs within-donor
+  comparison, which panel asks what. The data panels move to 3b-3g and are
+  2.3 in tall (figure 7.0 × 8.85 in). Order kept: physiologic state first.
 - 2026-11-30, Figure 3 drafted (D12 layout): the §4 panels drawn as box +
   strip (`fig3_stim.py`). Old 3a (weak) and 3b (scale) are one panel, 3c:
   ANTXR2 and MX1 log2 fold change in the same donors of three experiments

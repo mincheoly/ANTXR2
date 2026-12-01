@@ -280,8 +280,8 @@ def main():
     for name, w, box, fn in (("fig3_weak", 3.0, [0.2, 0.17, 0.77, 0.72], weak),
                              ("fig3_typeI", 4.0, [0.16, 0.12, 0.82, 0.68], type_i),
                              ("fig3_celltype", 4.0, [0.16, 0.17, 0.82, 0.6], celltype),
-                             ("fig3_species", 3.0, [0.2, 0.27, 0.77, 0.55], species)):
-        fig = plt.figure(figsize=(w, 2.5))
+                             ("fig3_species", 3.0, [0.2, 0.33, 0.77, 0.5], species)):
+        fig = plt.figure(figsize=(w, 2.3))
         fn(fig.add_axes(box), d)
         save(fig, name)
 
