@@ -26,7 +26,7 @@ import pandas as pd
 
 import fig2_state_changes as S
 import fig2b_landscape as F      # house style
-from fig2_fib_scatter import ACCENT, NEUTRAL
+from fig2_fib_scatter import IFN_COL, NEUTRAL
 
 warnings.filterwarnings("ignore")
 SRC = Path("/data/antxr2/program_coexpr/output/landscape_ref/coupling.csv")
@@ -76,7 +76,7 @@ def main():
         ax.hlines(y, d.anchor_rho_mean - d.anchor_rho_sd, d.anchor_rho_mean + d.anchor_rho_sd, color=NEUTRAL, lw=2.2,
                   zorder=2)
         ax.plot(d.anchor_rho_mean, y, "|", color=F.INK2, ms=5, mew=0.8, zorder=3)
-        ax.scatter(d.rho, y, s=22, color=ACCENT, edgecolor=F.SURF, lw=0.6, zorder=4)
+        ax.scatter(d.rho, y, s=22, color=IFN_COL, edgecolor=F.SURF, lw=0.6, zorder=4)
         ax.axvline(0, color=F.GRID, lw=0.6, zorder=0)
         ax.set_xlim(-0.2, 0.5)
         ax.set_xticks([0, 0.2, 0.4])
@@ -89,7 +89,7 @@ def main():
         ax.text(0.5, 1.03, STATE_LAB[st], transform=ax.transAxes, ha="center", va="bottom", fontsize=6.3)
         if j == 1:
             ax.set_xlabel("correlation with the program (ρ)", fontsize=6.3)
-    h = [plt.Line2D([], [], marker="o", ls="", ms=4.5, mfc=ACCENT, mec=F.SURF),
+    h = [plt.Line2D([], [], marker="o", ls="", ms=4.5, mfc=IFN_COL, mec=F.SURF),
          plt.Line2D([], [], color=NEUTRAL, lw=2.2)]
     fig.legend(h, ["ANTXR2", "200 matched genes\n(mean ± SD)"], loc="upper left", bbox_to_anchor=(0.035, 0.99),
                ncol=1, fontsize=5.8, handlelength=1.4, labelspacing=0.5)
@@ -99,7 +99,7 @@ def main():
         d = L[L.state == st]
         oth, hit = d[~d.unit.isin(IFN5)], d[d.unit.isin(IFN5)]
         axr.scatter(j + rng.uniform(-0.22, 0.22, len(oth)), oth.pct, s=5, color=NEUTRAL, lw=0, alpha=0.75, zorder=2)
-        axr.scatter(j + rng.uniform(-0.12, 0.12, len(hit)), hit.pct, s=20, color=ACCENT, edgecolor=F.SURF, lw=0.6,
+        axr.scatter(j + rng.uniform(-0.12, 0.12, len(hit)), hit.pct, s=20, color=IFN_COL, edgecolor=F.SURF, lw=0.6,
                     zorder=4)
         axr.text(j, 104, f"median rank\n{hit.rank_pct.median():g} of {len(d)}", ha="center", va="bottom",
                  fontsize=5.6, color=F.INK2)

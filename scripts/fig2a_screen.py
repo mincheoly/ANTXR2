@@ -37,7 +37,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 import fig2b_landscape as F      # house style
-from fig2_fib_scatter import ACCENT, NEUTRAL
+import palette as PAL
 
 warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
@@ -45,8 +45,8 @@ CACHE = FIG / "tables/2a_example.json"
 UNIT, CELL = "hallmark:INTERFERON_ALPHA_RESPONSE", "fibroblast_pooled@normal"
 H5AD = "/data/antxr2/raw/ibdverse/ibdverse.h5ad"
 CELLS = Path("/data/antxr2/fig1/cells/ibdverse.parquet")
-SEQ = ["#f0efec", "#d9d3f5", "#b3a8ec", "#8c7de2", "#6250d6", "#3f2fa8"]   # violet ramp for the score strip
-PANEL_BG = "#f4f3f0"
+SEQ = PAL.SEQ_IFN                # the interferon ramp: the strip is an IFN program score
+PANEL_BG = PAL.STRIPE
 SX, Y0 = 0.86, 0.32      # the four steps use the left 86% of the width; the bottom 35% was the old test band
 
 
@@ -86,7 +86,7 @@ def umap(ax):
            & (c.disease.astype(str) == "normal")).values
     rng = np.random.default_rng(0)
     bg = rng.choice(np.where(~sel)[0], 250_000, replace=False)
-    ax.scatter(um[bg, 0], um[bg, 1], s=0.02, color="#d9d7d0", lw=0, rasterized=True)
+    ax.scatter(um[bg, 0], um[bg, 1], s=0.02, color=PAL.BACKGROUND, lw=0, rasterized=True)
     ax.scatter(um[sel, 0], um[sel, 1], s=0.15, color=F.INK, lw=0, rasterized=True)
     ax.set_aspect("equal", adjustable="datalim")
     ax.axis("off")
@@ -101,7 +101,7 @@ def arrow(L, a, b, label=None, dy=0.02):
 
 
 def step(L, x, y, n, head):
-    L.text(x, y, f"{n}", transform=L.transData, fontsize=7, fontweight="bold", color=ACCENT, va="top")
+    L.text(x, y, f"{n}", transform=L.transData, fontsize=7, fontweight="bold", color=F.INK, va="top")
     L.text(x + 0.018, y, head, transform=L.transData, fontsize=6.4, fontweight="bold", color=F.INK, va="top")
 
 
@@ -137,7 +137,7 @@ def main():
     step(L, 0.26, top, 2, "Program scoring")
     aw = A([0.315, 0.6, 0.11, 0.25])
     tw = pd.Series(ex["top_weights"])[::-1]
-    aw.barh(np.arange(len(tw)), tw.values, height=0.65, color=NEUTRAL, lw=0)
+    aw.barh(np.arange(len(tw)), tw.values, height=0.65, color=PAL.REF, lw=0)
     aw.set_yticks(np.arange(len(tw)))
     aw.set_yticklabels(tw.index, fontsize=5.2)
     aw.tick_params(axis="y", length=0, pad=1.5)
@@ -162,15 +162,15 @@ def main():
     note(L, 0.6, 0.86, "across cells, noise-corrected (memento)", ha="center", va="center", style="italic",
          fontsize=5.2)
     L.add_patch(FancyBboxPatch((0.515, 0.715), 0.17, 0.08, boxstyle="round,pad=0.004,rounding_size=0.01",
-                               transform=L.transData, fc=F.SURF, ec=ACCENT, lw=1.0))
-    L.text(0.525, 0.755, "ANTXR2", transform=L.transData, fontsize=6.2, fontweight="bold", color=ACCENT,
+                               transform=L.transData, fc=F.SURF, ec=PAL.ANTXR2, lw=1.0))
+    L.text(0.525, 0.755, "ANTXR2", transform=L.transData, fontsize=6.2, fontweight="bold", color=F.INK,
            va="center")
-    L.text(0.677, 0.755, f"ρ = {ex['rho']:.2f}", transform=L.transData, fontsize=6.2, color=ACCENT, va="center",
+    L.text(0.677, 0.755, f"ρ = {ex['rho']:.2f}", transform=L.transData, fontsize=6.2, color=F.INK, va="center",
            ha="right")
     for k in (2, 1, 0):
         L.add_patch(FancyBboxPatch((0.515 + 0.006 * k, 0.545 - 0.02 * k), 0.17, 0.08,
                                    boxstyle="round,pad=0.004,rounding_size=0.01", transform=L.transData,
-                                   fc=PANEL_BG, ec=NEUTRAL, lw=0.6))
+                                   fc=PANEL_BG, ec=PAL.REF, lw=0.6))
     L.text(0.525, 0.585, "matched genes", transform=L.transData, fontsize=6.0, color=F.INK, va="center")
     note(L, 0.6, 0.47, "a ρ for each; same genomic\nspan and expression as ANTXR2", ha="center", va="top")
     arrow(L, (0.7, mid), (0.75, mid), "compare")
@@ -179,12 +179,12 @@ def main():
     step(L, 0.76, top, 4, "Matched-gene test")
     ah = A([0.775, 0.515, 0.205, 0.32])
     bins = np.linspace(min(anc.min(), -0.3), max(anc.max(), ex["rho"]) + 0.02, 26)
-    ah.hist(anc, bins=bins, color=NEUTRAL, lw=0)
-    ah.axvline(ex["rho"], color=ACCENT, lw=1.3)
+    ah.hist(anc, bins=bins, color=PAL.REF, lw=0)
+    ah.axvline(ex["rho"], color=PAL.ANTXR2, lw=1.3)
     ah.axvline(anc.mean(), color=F.INK2, lw=0.6, ls=(0, (2, 1.5)))
     ymax = ah.get_ylim()[1]
     ah.set_ylim(0, ymax * 1.3)
-    ah.text(ex["rho"], ymax * 1.28, " ANTXR2", color=ACCENT, fontsize=5.4, ha="left", va="top")
+    ah.text(ex["rho"], ymax * 1.28, " ANTXR2", color=F.INK, fontsize=5.4, ha="left", va="top")
     ah.text(anc.mean(), ymax * 1.28, "mean ", color=F.INK2, fontsize=5.2, ha="right", va="top")
     ah.annotate("", xy=(ex["rho"], ymax * 1.08), xytext=(anc.mean(), ymax * 1.08),
                 arrowprops=dict(arrowstyle="<->", color=F.INK, lw=0.6, shrinkA=0, shrinkB=0))

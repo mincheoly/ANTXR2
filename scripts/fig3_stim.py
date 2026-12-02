@@ -41,7 +41,6 @@ import numpy as np
 import pandas as pd
 
 import fig2b_landscape as F      # house style, box(), strip()
-from fig2_fib_scatter import ACCENT, NEUTRAL
 
 warnings.filterwarnings("ignore")
 D = Path("/data/antxr2")

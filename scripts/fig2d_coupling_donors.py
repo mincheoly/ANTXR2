@@ -91,7 +91,7 @@ def draw(ax, m, tst):
     ax.set_ylabel("IFN coupling per donor\n(ρ minus matched genes)", fontsize=6.2)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    h = [plt.Line2D([], [], marker="s", ls="", ms=4.5, mfc=matplotlib.colors.to_rgba(F.STATE_COL[st], 0.25),
+    h = [plt.Line2D([], [], marker="s", ls="", ms=4.5, mfc=matplotlib.colors.to_rgba(F.STATE_COL[st], F.P_WASH),
                     mec=F.STATE_COL[st], mew=0.8) for st, _ in STATES]
     ax.legend(h, [lab for _, lab in STATES], loc="lower right", bbox_to_anchor=(1.0, 1.07), ncol=3, fontsize=5.6,
               handletextpad=0.3, columnspacing=1.0, borderaxespad=0, frameon=False)

@@ -10,6 +10,7 @@ e  gut differentiation ladder and within-population maturation (from the landsca
 
     -> /data/antxr2/fig1/panels/fig1.png
 """
+import palette as PAL
 import warnings
 from pathlib import Path
 
@@ -27,7 +28,7 @@ TAB = T.TAB
 OUT = T.ROOT / "panels"
 OUT.mkdir(exist_ok=True)
 
-INK, INK2, GRID, SURF, NEUTRAL = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb", "#a3a29c"
+INK, INK2, GRID, SURF, NEUTRAL = PAL.INK, PAL.INK2, PAL.GRID, PAL.SURF, PAL.REF   # palette.py
 COMP_COL = {"Stromal": "#2a78d6", "Immune": "#eb6834", "Epithelium": "#1baf7a", "Endothelium": "#eda100"}
 plt.rcParams.update({
     "font.size": 7, "axes.titlesize": 7.5, "axes.labelsize": 7, "xtick.labelsize": 6.5,

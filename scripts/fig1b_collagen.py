@@ -35,12 +35,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+import palette as PAL
 import fig1_panels as P
 import fig1_tables as T
 
 warnings.filterwarnings("ignore")
 ROOT = Path("/data/antxr2/fig1")
-ACCENT, OTHER = "#e34948", "#52514e"
+ACCENT, OTHER = PAL.HFS, PAL.REF     # HFS-involved: emphasis by ink; other organs: reference grey (palette.py)
 COL6 = ["COL6A1", "COL6A2", "COL6A3"]
 ROWS = [("antxr2", False, "ANTXR2, CP10k"), ("ratio", True, "COL6 / ANTXR2")]
 ATLAS = {"tabula_sapiens": "Tabula Sapiens", "ibdverse": "IBDverse", "gca_healthy": "Gut Cell Atlas",
@@ -133,7 +134,7 @@ def main():
         P.grid(ax, "y")
         for i in range(n):
             if i % 2 == 0:
-                ax.axvspan(i - 0.5, i + 0.5, color="#f4f3f0", zorder=0, lw=0)
+                ax.axvspan(i - 0.5, i + 0.5, color=PAL.STRIPE, zorder=0, lw=0)
     ax_c.set_xlim(-0.6, n - 0.4)
     # organ names under the source matrix
     for i, r in t.iterrows():
@@ -145,7 +146,7 @@ def main():
         for i, r in t.iterrows():
             if src in r.sources:
                 conv = r.converted[src]
-                ax_s.scatter(i, j, s=20, zorder=3, lw=1.1, edgecolor=OTHER, facecolor=P.SURF if conv else OTHER)
+                ax_s.scatter(i, j, s=20, zorder=3, lw=1.1, edgecolor=P.INK2, facecolor=P.SURF if conv else P.INK2)
     ax_s.set_yticks(range(len(SOURCES)))
     ax_s.set_yticklabels([ATLAS[s_] for s_ in SOURCES], fontsize=6.2)
     ax_s.set_ylim(len(SOURCES) - 0.5, -0.5)
@@ -156,8 +157,8 @@ def main():
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker="o", ls="", ms=5.5, color=ACCENT), Line2D([], [], marker="o", ls="", ms=5.5,
                                                                          color=OTHER),
-         Line2D([], [], marker="o", ls="", ms=4.5, mfc=OTHER, mec=OTHER),
-         Line2D([], [], marker="o", ls="", ms=4.5, mfc=P.SURF, mec=OTHER, mew=1.1)]
+         Line2D([], [], marker="o", ls="", ms=4.5, mfc=P.INK2, mec=P.INK2),
+         Line2D([], [], marker="o", ls="", ms=4.5, mfc=P.SURF, mec=P.INK2, mew=1.1)]
     ax_c.legend(h, ["HFS-involved (a priori)", "other", "source: intron-counted",
                     "source: exon-only, converted"], loc="lower right", ncol=4, fontsize=6.2,
                 frameon=False, handletextpad=0.3, columnspacing=0.9, bbox_to_anchor=(1, 1.02))

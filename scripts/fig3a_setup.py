@@ -40,13 +40,13 @@ import numpy as np
 from matplotlib.patches import Circle, Ellipse, FancyArrowPatch, FancyBboxPatch, Polygon
 
 import fig2b_landscape as F      # house style
-from fig2_fib_scatter import ACCENT, NEUTRAL
+import palette as PAL
 
 warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
 W, H = 7.0, 2.15
-TISSUE, TISSUE_EDGE = "#f6e1da", "#c79a8c"      # pastel mucosa
-SOFT = "#eef3f7"                                    # pastel cell / dish fill
+TISSUE, TISSUE_EDGE = PAL.SCHEMATIC_FILL, PAL.SCHEMATIC_EDGE   # neutral: coral is reserved for interferon
+SOFT = PAL.SCHEMATIC_FILL                                       # cell / dish fill
 
 
 def txt(ax, x, y, s, size=5.6, color=None, **kw):
@@ -92,11 +92,11 @@ def villi(ax, x0, y0, w, h, n, frac, inflamed=False, rng=None):
 
 def dish(ax, x, y, r, rng, ink=None):
     ax.add_patch(Ellipse((x, y), 2 * r, 0.72 * r, fc=SOFT, ec=F.INK2, lw=0.7, zorder=3))
-    ax.add_patch(Ellipse((x, y + 0.02 * r), 1.75 * r, 0.56 * r, fc="none", ec=NEUTRAL, lw=0.4, zorder=3))
+    ax.add_patch(Ellipse((x, y + 0.02 * r), 1.75 * r, 0.56 * r, fc="none", ec=PAL.BACKGROUND, lw=0.4, zorder=3))
     for _ in range(11):
         a, d = rng.uniform(0, 2 * np.pi), rng.uniform(0, 0.75) ** 0.5
         ax.add_patch(Ellipse((x + 0.72 * r * d * np.cos(a), y + 0.22 * r * d * np.sin(a)), 0.16 * r, 0.07 * r,
-                             angle=rng.uniform(-30, 30), fc=ink or NEUTRAL, ec="none", zorder=4))
+                             angle=rng.uniform(-30, 30), fc=ink or PAL.REF, ec="none", zorder=4))
 
 
 def bolt(ax, x, y, s, col):

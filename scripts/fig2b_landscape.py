@@ -54,6 +54,7 @@ No in-panel title (captions: story/fig2_captions.md).
        /data/antxr2/fig2/panels/figS2_landscape_goblet_myeloid.{svg,png}
        /data/antxr2/fig2/tables/{2b_landscape,S2_landscape_goblet_myeloid}.csv
 """
+import palette as PAL
 import argparse
 import warnings
 from pathlib import Path
@@ -96,7 +97,7 @@ POPS = [
 MAIN = ("Enterocyte", "Fibroblast")
 SUPP = ("Goblet", "Myeloid")
 STATES = ["normal", "cd_uninflamed", "cd_inflamed"]
-STATE_COL = {"normal": "#b5b3ad", "cd_uninflamed": "#6d6b66", "cd_inflamed": "#0b0b0b"}
+STATE_COL = PAL.STATE        # disease state, the paper-wide ordinal ramp (palette.py)
 STATE_LAB = {"normal": "Healthy", "cd_uninflamed": "CD uninflamed", "cd_inflamed": "CD inflamed"}
 
 # Cluster names, keyed by a member that identifies the cluster (robust to the
@@ -123,7 +124,7 @@ MARKS = [
     ("collagens", ["matrisome:NABA_COLLAGENS"]),
 ]
 
-INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
+INK, INK2, GRID, SURF = PAL.INK, PAL.INK2, PAL.GRID, PAL.SURF
 MASK = "#c4c2bb"
 # Diverging: blue <-> red, equal steps per arm, neutral grey midpoint.
 DIV = LinearSegmentedColormap.from_list("div", [
@@ -394,18 +395,12 @@ def spread(y, gap, lo, hi):
     return y
 
 
-# Pastel theme (user 2026-12-01: "let's try a pastel theme overall"). Mid-tone marks,
-# pastel tints for fills; validated with validate_palette.py (stimulus hues all pairs
-# pass; grey vs coral protan dE 7.4 is in the 6-8 band, legal with the text labels every
-# box carries; mustard and grey contrast < 3:1, also labelled; states pass the ordinal
-# checks).
-P_REF = "#928e87"            # control / reference
-P_T1 = "#e76f51"             # type I interferon (and interferon response: ISG score)
-P_T2 = "#3d7cc9"             # IFN-gamma (type II)
-P_T3 = "#d6ae2b"             # IFN-lambda (type III)
-P_ACCENT = "#7464d8"         # ANTXR2; emphasis (human)
-P_STATE = {"normal": "#82b8ad", "cd_uninflamed": "#4f9a8f", "cd_inflamed": "#1f665d"}
-P_WASH = 0.32                # box fill alpha: a pastel tint of the mark colour
+# Role colours live in palette.py (one colour per meaning across Figures 1-3,
+# user 2026-12-02). The P_* names are kept for the scripts that use them.
+P_REF, P_T1, P_T2, P_T3 = PAL.REF, PAL.IFN_I, PAL.IFN_II, PAL.IFN_III
+P_ACCENT = PAL.ANTXR2
+P_STATE = PAL.STATE
+P_WASH = PAL.WASH
 
 
 def tint(col, f=0.75):
@@ -415,9 +410,9 @@ def tint(col, f=0.75):
     return tuple((1 - f) * c + f * s_)
 
 
-def box(ax, x, v, col, width=0.5, lw=0.8, wash=0.1, whis=1.5, zorder=3):
+def box(ax, x, v, col, width=0.5, lw=0.8, wash=PAL.WASH, whis=1.5, zorder=3):
     """Box for box + strip panels (user 2026-11-30; dataviz skill): hairline outline in
-    the series colour, a ~10% wash, a heavier median, whiskers, no outlier marks
+    the series colour, a pastel wash (palette.WASH), a heavier median, whiskers, no outlier marks
     (the strip draws every point)."""
     bp = ax.boxplot([v], positions=[x], widths=width, whis=whis, showfliers=False, patch_artist=True,
                     medianprops=dict(color=col, lw=lw * 1.8, solid_capstyle="butt"),

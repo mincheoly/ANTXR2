@@ -22,14 +22,14 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap, LogNorm
 from matplotlib.patches import Circle, ConnectionPatch, FancyBboxPatch
 
+import palette as PAL
 import fig1_panels as P
 
 warnings.filterwarnings("ignore")
 ROOT = Path("/data/antxr2/fig1")
-SEQ = LinearSegmentedColormap.from_list("blue", ["#cde2fb", "#86b6ef", "#3987e5", "#256abf", "#104281", "#0d366b"])
 GROUPS = ["Epithelial", "Stromal", "Endothelial", "Myeloid", "Lymphoid", "Neural"]
-FIGURE = "#8a93a3"     # pictogram fill
-REDS = LinearSegmentedColormap.from_list("reds", ["#fbe4e3", "#f3a9a7", "#e34948", "#b52d2c", "#7a1716"])
+FIGURE = PAL.SCHEMATIC_EDGE     # pictogram fill (neutral)
+REDS = LinearSegmentedColormap.from_list("antxr2", PAL.SEQ_ANTXR2)   # ANTXR2 level: the ANTXR2 ramp (palette.py)
 REGIONS = [  # name, tissues (head to toe), magnifier (x, y, r) in pictogram units (feet 0, crown 8)
     ("Head & neck", ["Eye", "Ear", "Tongue", "Salivary_Gland", "Thymus", "Trachea"], (0, 7.25, 0.62)),
     ("Thorax", ["Lung", "Heart", "Mammary"], (0, 5.95, 0.45)),

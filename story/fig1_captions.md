@@ -15,7 +15,8 @@ varies 5- to 125-fold between tissues.
 **Caption notes.**
 - Tabula Sapiens 10x 3′ v3, 28 tissues × 6 cell groups; donor-equal weight;
   groups need >= 20 cells per donor; hollow dots = a single donor.
-- Dot size = fraction of cells with >= 1 ANTXR2 UMI. Colour = log mean CP10k,
+- Dot size = fraction of cells with >= 1 ANTXR2 UMI. Colour (the ANTXR2 ramp,
+  lilac → deep purple) = log mean CP10k,
   min-max scaled within each cell group (lowest to highest tissue), so
   comparisons stay within one cell group on one platform and the counting-mode
   effect cancels. Neural: only three tissues.
@@ -47,9 +48,10 @@ consistent with HFS skin and gum pathology.
   46 / 3 / 15 libraries; COL6A1–3 −0.04 to −0.50) and shown as hollow source
   dots (an organ's dot is hollow when most of its donors are converted).
 - Fold labels: gingiva 3.7×, skin 2.4× the median organ (median 16.4).
-- Red = HFS involvement fixed a priori (skin, gingiva / oral mucosa, small and
-  large intestine). The ratio tracks the skin and gum involvement, not the
-  intestinal one; intestines stay red on purpose (honest reading).
+- Black (bold label) = HFS involvement fixed a priori (skin, gingiva / oral
+  mucosa, small and large intestine); other organs grey. The ratio tracks the
+  skin and gum involvement, not the intestinal one; intestines stay black on
+  purpose (honest reading).
 - Skeletal muscle = Tabula Sapiens muscle "mesenchymal stem cell": the
   muscle's interstitial fibroblasts (fibro-adipogenic progenitors; PDGFRA in
   92% of cells, DCN in 100%), abdominal wall and pelvic diaphragm, 5 donors.

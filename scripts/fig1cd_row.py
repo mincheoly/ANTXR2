@@ -36,6 +36,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, Rectangle
 
+import palette as PAL
 import fig1_panels as P
 
 warnings.filterwarnings("ignore")
@@ -66,7 +67,8 @@ POPS = {
                ("Colonocyte CEACAM7hi KRT20hi IFI27hi", "CEACAM7hi KRT20hi")],
 }
 TISSUE_LABEL = {"ileum": "small intestine (ileum)", "rectum": "large intestine (rectum)"}
-STATES = [("Healthy", "#b5b3ad"), ("CD uninflamed", "#6d6b66"), ("CD inflamed", "#0b0b0b")]
+STATES = [("Healthy", PAL.STATE["normal"]), ("CD uninflamed", PAL.STATE["cd_uninflamed"]),
+          ("CD inflamed", PAL.STATE["cd_inflamed"])]   # the paper-wide state ramp (palette.py)
 MIN_CELLS = 20
 rng = np.random.default_rng(0)
 

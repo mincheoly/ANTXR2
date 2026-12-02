@@ -72,7 +72,7 @@ import pandas as pd
 from matplotlib.colors import ListedColormap, Normalize
 
 import fig2b_landscape as F      # house style
-from fig2_fib_scatter import ACCENT
+import palette as PAL
 
 warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
@@ -214,9 +214,9 @@ def draw(m, meta, out):
     ax.set_yticklabels(genes, fontsize=5)
     ax.tick_params(length=0, pad=1.5)
     axs.set_yticks([0])
-    axs.set_yticklabels(["ANTXR2"], fontsize=5.6, color=ACCENT, fontweight="bold")
+    axs.set_yticklabels(["ANTXR2"], fontsize=5.6, color=F.INK, fontweight="bold")
     axs.tick_params(length=0, pad=3)
-    axs.add_patch(plt.Rectangle((-0.5, -0.5), n, 1, fill=False, ec=ACCENT, lw=1.1, clip_on=False, zorder=5))
+    axs.add_patch(plt.Rectangle((-0.5, -0.5), n, 1, fill=False, ec=PAL.ANTXR2, lw=1.1, clip_on=False, zorder=5))
     # program labels above the strip, one bracket per block
     start = 0
     for i in range(1, n + 1):

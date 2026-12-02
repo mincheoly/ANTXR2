@@ -112,7 +112,7 @@ def panel(p):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import fig2b_landscape as F
-    from fig2_fib_scatter import ACCENT, NEUTRAL
+    from fig2_fib_scatter import IFN_COL, NEUTRAL
     from scipy.stats import spearmanr
     sets = [("landscape_ref", "fibroblast (pooled)", "IBDverse fibroblasts\n(3 states)"),
             ("landscape_gca_re_ref", "fibroblast (pooled)", "Gut Cell Atlas fibroblasts\n(postnatal)"),
@@ -124,7 +124,7 @@ def panel(p):
         ifn = d.unit.isin(IFN5)
         ax.plot([0, 100], [0, 100], color=F.GRID, lw=0.7, zorder=0)
         ax.scatter(d.pct[~ifn], d.pct_k[~ifn], s=5, color=NEUTRAL, lw=0, alpha=0.75)
-        ax.scatter(d.pct[ifn], d.pct_k[ifn], s=18, color=ACCENT, edgecolor=F.SURF, lw=0.4, zorder=3)
+        ax.scatter(d.pct[ifn], d.pct_k[ifn], s=18, color=IFN_COL, edgecolor=F.SURF, lw=0.4, zorder=3)
         r = spearmanr(d.pct, d.pct_k).statistic
         ax.text(0.03, 0.97, f"Spearman {r:.2f}\n{len(d)} program × state", transform=ax.transAxes, va="top",
                 fontsize=5.6, color=F.INK2)
@@ -138,7 +138,7 @@ def panel(p):
             ax.set_ylabel("percentile, 1000 matched genes", fontsize=6.0)
         for s_ in ("top", "right"):
             ax.spines[s_].set_visible(False)
-    h = [plt.Line2D([], [], marker="o", ls="", ms=4.5, mfc=ACCENT, mec=F.SURF),
+    h = [plt.Line2D([], [], marker="o", ls="", ms=4.5, mfc=IFN_COL, mec=F.SURF),
          plt.Line2D([], [], marker="o", ls="", ms=3, mfc=NEUTRAL, mec="none")]
     fig.legend(h, ["IFN programs", "other programs"], loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2,
                fontsize=5.6, handletextpad=0.2)

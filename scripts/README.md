@@ -63,7 +63,7 @@ section "Running it".
 
 | Script | Makes |
 |---|---|
-| `fig2b_landscape.py` | 118-program percentile landscape + goblet/myeloid supplement (Extended Data candidates); also holds Figure 2's shared style, population list and colour maps |
+| `fig2b_landscape.py` | 118-program percentile landscape + goblet/myeloid supplement (Extended Data candidates); also holds the shared style for Figures 2–3 (rcParams, box(), strip()), the population list and the 2c diverging map; role colours come from `palette.py` |
 | `fig2b_simple.py` | state-trend panel: programs with a healthy -> uninflamed -> inflamed trend, row-centred ρ, grouped by theme (superseded draft; caption in `notes/history/fig2_caption_drafts.md`) |
 | `fig2b_distinct.py` | the "distinguishing" variant; its `load()` supplies ρ and the trend tests to `fig2b_simple.py` |
 | `fig2_state_changes.py` | uninflamed vs inflamed tests and panel; also `display_name()` and `bh()` |
@@ -80,6 +80,7 @@ section "Running it".
 | `fig3a_setup.py` | Figure 3a: study-design illustration (donors, biopsies, cultured cells, control vs interferon dish; lanes end in their panels) |
 | `fig3_means.py` | Figure 3b-c, in vivo: ANTXR2 per donor by state; same-patient inflamed vs uninflamed (box + strip) |
 | `fig3_stim.py` | Figure 3d cultured cells (`fig3_byifn`), 3e blood cells (`fig3_blood`), levels per donor (`3d_levels.csv`); 3f human-only (Hagai, Shaw); box + strip -> `fig2/tables/3_stim.csv` |
+| `palette.py` | the paper's colours by role (D16): ANTXR2, interferon types, disease state, control, background, HFS; sequential ramps; validation notes in the docstring. Panel scripts import roles, never hex |
 | `validate_palette.py` | colour checks for figure palettes (Python port of the dataviz skill's validator: lightness band, chroma, colour-blind separation, contrast; `--ordinal` for ramps) |
 | `fig2d_epi_mean.py`, `fig2e_inflammation.py` | superseded forest-plot drafts; still write `figED_typeI` and `2e_ifn_coupling_IH.csv` |
 | `fig_assemble.py` | stacks panels with letters into `fig2` and `fig3` (SVG master, PNG preview) |

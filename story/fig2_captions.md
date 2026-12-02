@@ -58,8 +58,8 @@ fibroblast datasets whose profiles otherwise disagree.
   atlas 0.73), so a weak cloud correlation reads against the noise ceiling.
 - Caveats to carry into the legend: programs are redundant (the IFN hits are
   largely one axis; module test in `scripts/fig2_modules.py`), so ranks are not
-  independent; the dermal atlas counts exons only. Accent colour violet so it
-  does not read as either arm of Figure 2's red/blue coupling scale.
+  independent; the dermal atlas counts exons only. IFN programs wear the interferon
+  colour (coral, as in Figure 3); other programs light grey.
 
 ## 2c — `scripts/fig2c_heatmap.py` -> `panels/fig2c_heatmap.{svg,png}`, `tables/2c_heatmap_pooled.{csv,json}`
 
@@ -107,7 +107,8 @@ inflammation in proliferating-stem, progenitor and villus enterocytes.
 population): ANTXR2's noise-corrected ρ with each active non-TF IFN program
 minus the mean of its 200 matched genes' ρ (each estimated within that donor,
 cells pooled within subtype), averaged over the programs (4-5). Box + strip;
-states healthy / CD uninflamed / CD inflamed on a one-hue grey ramp. Donors per
+states healthy / CD uninflamed / CD inflamed on the teal state ramp (light →
+dark, as in Figure 3). Donors per
 state: LGR5hi 46 / 23 / 15, stem MKI67 32 / 18 / 12, prog crypt OLFM4hi 93 / 31
 / 23, prog/prec OLFM4lo 169 / 42 / 40, top villus 145 / 42 / 33. Medians
 healthy → inflamed: prog/prec OLFM4lo +0.05 → +0.14, stem MKI67 −0.01 → +0.15,
@@ -139,7 +140,7 @@ but is not significant).
 
 **Caption notes.** GSE274751 (2 donors), HTEC ciliated cells, time points pooled
 within donor strata. ANTXR2's percentile among its 200 matched genes for every
-active non-TF program (grey) and the 5 non-TF IFN programs (violet box + points;
+active non-TF program (grey) and the 5 non-TF IFN programs (box + points in the stimulus colour, as in 3d;
 filled = matched-gene excess q < 0.05, BH within condition). IFN programs:
 control 61st–84th (n.s.), IFN-α 91st–94th and IFN-β 95th–97th (all q < 0.03),
 IFN-γ 61st–86th (n.s.), IFN-λ 82nd–97th (n.s.). Their median rank among all the
@@ -154,11 +155,11 @@ Exon-only by decision (within-HTEC comparisons against length-matched genes).
 state, in both registers.
 
 **Caption notes.** IBDverse ileum, pooled fibroblasts. Left: ANTXR2's ρ with
-the 5 non-TF IFN programs (violet) against its 200 matched genes (grey, mean ±
+the 5 non-TF IFN programs (coral) against its 200 matched genes (grey, mean ±
 SD, on the ρ scale): ANTXR2 0.20–0.45 vs a median of 0.03–0.04 for the
 matched genes (SD 0.10–0.16). Right: ANTXR2's
 percentile for every active non-TF program (activity SD ≥ 0.2), IFN programs
-violet; their median rank among 113–114 programs is 6.5, 6.5 and 3 (by ρ: 22,
+coral; their median rank among 113–114 programs is 6.5, 6.5 and 3 (by ρ: 22,
 11, 24; best 4–6).
 
 ## Extended Data: type I vs IFN-γ association — `scripts/fig2d_epi_mean.py` -> `panels/figED_typeI.{svg,png}`
@@ -181,7 +182,7 @@ and the dermal atlas. ρ is identical; only the reference set changes. The
 length-matched pool holds 855–1,290 genes per cell type, so 1000 keeps the
 length match but loses the expression match (matched genes then span about
 4,000-fold in expression); most programs drift upward, which is why 200, the
-closest on expression, is the conservative choice. IFN programs violet.
+closest on expression, is the conservative choice. IFN programs coral.
 Spearman 0.90 / 0.73 / 0.90 in these panels; 0.73–0.99 over all cells and
 datasets (summary.csv). The "all length-matched genes" run gives the same
 picture.

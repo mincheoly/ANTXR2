@@ -1,10 +1,10 @@
 # Figure 3 captions (stimulation; three-figure plan, D12)
 
 Panel titles live here, not in the panels. Figure 3 is means only: what raises
-ANTXR2's level. Pastel palette (user 2026-12-01; `fig2b_landscape.py` P_*, checked
-with `scripts/validate_palette.py`): states teal (light → dark), control grey,
-type I interferon and the ISG score coral, IFN-γ blue, IFN-λ mustard, ANTXR2 and
-human violet. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 9.0 in): a study-design
+ANTXR2's level. Colours follow the paper palette (`scripts/palette.py`, one colour
+per meaning in every figure; D16): states teal (light → dark), control grey,
+type I interferon and the ISG score coral, IFN-γ blue, IFN-λ mustard, ANTXR2
+(and the human points in 3f) purple. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 9.0 in): a study-design
 illustration; b level by state | c same patient (in vivo); d cultured cells, by
 cell type then interferon; e blood cells of one pool | f human-only
 (`scripts/fig3_stim.py`; every plotted value in
@@ -22,7 +22,7 @@ Martin et al. 2019 Fig. 1A, IBDverse Fig. 1a, Kang et al. 2018, Hagai et al.
 2018 Fig. 1a). Top, physiologic state in vivo: ileal biopsies from healthy
 donors and Crohn's patients, uninflamed and inflamed (in the paired cohorts both
 from the same patient; IBDverse biopsies are unpaired); the inflamed mucosa is
-drawn with blunted villi, immune infiltrate and interferon-high cells (violet).
+drawn with blunted villi, immune infiltrate and interferon-high cells (coral).
 Bottom, exogenous interferon in vitro: cultured cells of one donor (fibroblasts,
 airway epithelium, blood cells, keratinocytes; fibroblasts from 10 species),
 control vs interferon (bolt: IFN-α or -β, type I; IFN-γ, type II; IFN-λ, type

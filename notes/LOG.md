@@ -8,6 +8,18 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-02
 
+- One palette for all figures (D16; user: no strong preference, as long as
+  colours discriminate adjacent data). New `scripts/palette.py` holds the
+  roles; every main and Extended Data panel script reads them. ANTXR2 purple
+  #6022ad (was violet #6250d6 / #7464d8, which collapsed onto IFN-γ blue),
+  IFN-γ #537de2, type I coral, IFN-λ mustard, state teal ramp, control grey,
+  background light grey, HFS ink. Changed: 1a ramp red → purple; 1b HFS red
+  → black; 2a score strip violet → coral, ANTXR2 marks purple, text ink; 2b,
+  2e and Extended Data IFN programs violet → coral (2e by stimulus, as 3d);
+  2d states grey → teal; 3a tissue pink → neutral; S1 ANTXR2 purple, other
+  genes ink, 3′ v3 grey diamonds, fit line ink; ED type I vs IFN-γ coral /
+  blue. Caption fix: 3a interferon-high cells were described as violet but
+  drawn coral. All panels rebuilt; Figures 1–3 reassembled (sizes unchanged).
 - Skeletal muscle added to 1b, not highlighted (D15; user: "be honest and
   include it in 1b"). `fig1_tables.fib_rows` now keeps Tabula Sapiens muscle
   "mesenchymal stem cell" (the muscle's fibroblasts); 1b has 20 organs. Muscle

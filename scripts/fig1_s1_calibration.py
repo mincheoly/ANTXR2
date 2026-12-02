@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
+import palette as PAL
 import fig1_panels as P
 from program_config import gene_spans
 
@@ -33,8 +34,7 @@ F = P.Path("/data/antxr2/realign")
 SAMPLE_LABEL = {"WTDAtest7770719": "sigmoid A (3′ v2)", "WTDAtest7770716": "sigmoid B (3′ v2)",
                 "GSM5005046": "gingiva (3′ v3)"}
 GROUP_ORDER = ["Fibroblast", "Endothelial", "Myeloid", "Epithelial"]
-LIB_COL = {"WTDAtest7770719": "#86b6ef", "WTDAtest7770716": "#2a78d6", "GSM5005046": "#eb6834"}
-MARK = {"ANTXR2": P.INK, "ANTXR1": "#1baf7a", "COL6A1": "#eda100", "ACTB": P.INK2}
+MARK = {"ANTXR2": PAL.ANTXR2, "ANTXR1": P.INK, "COL6A1": P.INK, "ACTB": P.INK2}   # each also labelled
 
 
 def libs():
@@ -71,7 +71,7 @@ def panel_a(ax):
     P.grid(ax, "y")
 
 
-CHEM_STYLE = {"10x 3' v2": (P.INK, "o", "3′ v2"), "10x 3' v3": ("#eb6834", "D", "3′ v3"),
+CHEM_STYLE = {"10x 3' v2": (P.INK, "o", "3′ v2"), "10x 3' v3": (P.INK2, "D", "3′ v3"),
               "5'": (P.NEUTRAL, "o", "5′")}
 
 
@@ -115,7 +115,7 @@ def panel_c(ax):
     ax.plot(lim, lim, color=P.INK2, lw=0.7, ls=(0, (3, 2)))
     slope, icpt = np.polyfit(d.predicted, d.observed, 1)
     xs = np.array(lim)
-    ax.plot(xs, icpt + slope * xs, color="#2a78d6", lw=1.2)
+    ax.plot(xs, icpt + slope * xs, color=P.INK2, lw=1.2)
     for gname, c in MARK.items():
         q = d[d.gene == gname]
         if len(q):
@@ -130,7 +130,7 @@ def panel_c(ax):
     ax.set_ylabel("Observed log2 share, TS / GCA 3′ v2")
     ax.text(0.02, 0.97, f"fibroblasts, {len(d):,} genes\nρ = {r:.2f}, slope {slope:.2f}", transform=ax.transAxes,
             fontsize=6, color=P.INK2, va="top")
-    ax.text(0.02, 0.83, "dashed: y = x; blue: fit", transform=ax.transAxes, fontsize=6, color=P.INK2, va="top")
+    ax.text(0.02, 0.83, "dashed: y = x; solid: fit", transform=ax.transAxes, fontsize=6, color=P.INK2, va="top")
     P.grid(ax, "y")
 
 

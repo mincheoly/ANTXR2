@@ -161,7 +161,7 @@ Evidence: `notes/evidence/fibroblasts.md`, `notes/evidence/epithelium.md`.
 
 7.0 × 9.0 in; `scripts/fig_assemble.py fig3`; captions
 `story/fig3_captions.md`. Means only (D7). Box + strip, one point per donor or
-patient; pastel palette, colour by meaning. Evidence:
+patient; colour by meaning, one palette for all figures (D16). Evidence:
 `notes/evidence/epithelium.md` (b–c), `notes/evidence/stimulation.md` (d–f).
 
 | Panel | Shows | Key numbers | Script | Status |

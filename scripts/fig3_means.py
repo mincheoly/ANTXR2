@@ -34,7 +34,6 @@ from scipy.stats import wilcoxon
 
 import fig1cd_row as R
 import fig2b_landscape as F      # house style, box(), strip()
-from fig2_fib_scatter import ACCENT, NEUTRAL
 
 warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")

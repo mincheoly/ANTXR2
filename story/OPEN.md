@@ -69,8 +69,9 @@ accent set (D15). The caption can name tendon and joint as the gap.
   by `fig1_assemble.py`), still carry in-panel titles.
 - **Figure 1 size.** Assembled from 1a + 1b it is 7.2 × 10.3 in: wider
   than Figures 2–3 (7.0 in) and taller than a page.
-- **Palette.** The pastel theme is applied to Figure 3 only. Figures 1–2 are
-  not switched; the 2c heatmap would need a pastel diverging scale.
+- **Old 1c UMAP colours.** `fig1cd_row.py`'s UMAP (old 1c, in no current
+  figure) still uses generic categorical hues (orange enterocytes, blue stem)
+  that clash with D16's meanings. Recolour only if it returns as Extended Data.
 - **Figure 3 significance marks.** "k/n up" per box vs stars: not settled.
 - **Figure 3 size.** 7.0 × 9.0 in, near the page limit.
 - **Figure 3 overlap.** Human dermal fibroblasts (Hagai) appear in both 3d

@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 import fig2b_landscape as F      # house style
-from fig2_fib_scatter import ACCENT, NEUTRAL
+import palette as PAL
 
 warnings.filterwarnings("ignore")
 SRC = Path("/data/antxr2/program_coexpr/output/htec_ifn/coupling_ciliated.csv")
@@ -36,6 +36,8 @@ FIG = Path("/data/antxr2/fig2")
 IFN5 = ["hallmark:INTERFERON_ALPHA_RESPONSE", "hallmark:INTERFERON_GAMMA_RESPONSE", "cytosig:IFN1",
         "cytosig:IFNG", "progeny:JAK-STAT"]
 COND = [("control", "control"), ("alpha", "IFN-α"), ("beta", "IFN-β"), ("gamma", "IFN-γ"), ("lambda", "IFN-λ")]
+# each condition wears its stimulus colour, as in Figure 3d (same HTEC experiment; palette.py)
+COND_COL = {"control": PAL.REF, "alpha": PAL.IFN_I, "beta": PAL.IFN_I, "gamma": PAL.IFN_II, "lambda": PAL.IFN_III}
 SD_MIN = 0.2
 Q = 0.05
 
@@ -63,12 +65,13 @@ def draw_box(ax, c):
     for j, (st, lab) in enumerate(COND):
         d = c[c.stim == st]
         oth, hit = d[~d.unit.isin(IFN5)], d[d.unit.isin(IFN5)]
-        ax.scatter(j + rng.uniform(-0.32, 0.32, len(oth)), oth.pct, s=3, color=NEUTRAL, lw=0, alpha=0.55, zorder=1)
-        F.box(ax, j, hit.pct.values, ACCENT, width=0.42, whis=(0, 100))
+        ax.scatter(j + rng.uniform(-0.32, 0.32, len(oth)), oth.pct, s=3, color=PAL.BACKGROUND, lw=0, zorder=1)
+        col = COND_COL[st]
+        F.box(ax, j, hit.pct.values, col, width=0.42, whis=(0, 100))
         xj = j + np.linspace(-0.17, 0.17, len(hit))
         sig = (hit.excess_q < Q).values
-        ax.scatter(xj[sig], hit.pct[sig], s=13, color=ACCENT, edgecolor=F.SURF, lw=0.5, zorder=4)
-        ax.scatter(xj[~sig], hit.pct[~sig], s=13, facecolor=F.SURF, edgecolor=ACCENT, lw=0.7, zorder=4)
+        ax.scatter(xj[sig], hit.pct[sig], s=13, color=col, edgecolor=F.SURF, lw=0.5, zorder=4)
+        ax.scatter(xj[~sig], hit.pct[~sig], s=13, facecolor=F.SURF, edgecolor=col, lw=0.7, zorder=4)
     ax.axhline(50, color=F.GRID, lw=0.5, zorder=0)
     ax.set_xticks(range(len(COND)))
     ax.set_xticklabels([lab for _, lab in COND], fontsize=6)
@@ -80,9 +83,9 @@ def draw_box(ax, c):
     for s_ in ("top", "right"):
         ax.spines[s_].set_visible(False)
     ax.tick_params(axis="x", length=0)
-    h = [plt.Line2D([], [], marker="o", ls="", ms=4, mfc=ACCENT, mec=F.SURF),
-         plt.Line2D([], [], marker="o", ls="", ms=4, mfc=F.SURF, mec=ACCENT),
-         plt.Line2D([], [], marker="o", ls="", ms=2.5, mfc=NEUTRAL, mec="none")]
+    h = [plt.Line2D([], [], marker="o", ls="", ms=4, mfc=F.INK2, mec=F.SURF),
+         plt.Line2D([], [], marker="o", ls="", ms=4, mfc=F.SURF, mec=F.INK2),
+         plt.Line2D([], [], marker="o", ls="", ms=2.5, mfc=PAL.BACKGROUND, mec="none")]
     ax.legend(h, [f"IFN program, q < {Q:.2f}", "IFN program, n.s.", "other programs"], loc="lower left",
               bbox_to_anchor=(-0.02, 1.02), ncol=2, fontsize=5.4, handletextpad=0.2, columnspacing=0.8,
               borderaxespad=0, frameon=False)

@@ -28,13 +28,13 @@ import numpy as np
 import pandas as pd
 
 import fig2b_landscape as F      # house style
-from fig2_fib_scatter import ACCENT, NEUTRAL
+import palette as PAL
 
 warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
 MEAN = FIG / "tables/2d_mean_by_state.csv"
 FITS = Path("/data/antxr2/program_coexpr/output/ifn_type_split/donors/fits.csv")
-STATE_COL = F.STATE_COL          # healthy / uninflamed / inflamed grey ramp, as in 2e
+STATE_COL = F.STATE_COL          # healthy / uninflamed / inflamed: the paper-wide state ramp (palette.py)
 REG = [("Enterocyte_stem_OLFM4lo_LGR5hi", "stem OLFM4lo LGR5hi"),
        ("Enterocyte_progenitor_precursor_crypt_OLFM4lo", "prog/prec crypt OLFM4lo"),
        ("Enterocyte_top_villus", "top villus"),
@@ -84,7 +84,7 @@ def draw_typeI(axc, fits):
     m = len(rows)
     yc = np.arange(m)[::-1]
     for i, (lab, a, g) in enumerate(rows):
-        for r, col, off in ((a, ACCENT, 0.15), (g, NEUTRAL, -0.15)):
+        for r, col, off in ((a, PAL.IFN_I, 0.15), (g, PAL.IFN_II, -0.15)):   # type I vs IFN-gamma, as in Figure 3
             axc.hlines(yc[i] + off, r.coef - 1.96 * r.se, r.coef + 1.96 * r.se, color=col, lw=1.1, zorder=2)
             filled = r.p < 0.05
             axc.scatter(r.coef, yc[i] + off, s=20, zorder=3, lw=0.8 if not filled else 0.5,
@@ -100,8 +100,8 @@ def draw_typeI(axc, fits):
     axc.set_xlabel("log2 ANTXR2 per SD of gene-set score", fontsize=6.3)
     for s in ("top", "right", "left"):
         axc.spines[s].set_visible(False)
-    h = [plt.Line2D([], [], marker="o", ls="-", lw=1.1, ms=4.2, color=ACCENT),
-         plt.Line2D([], [], marker="o", ls="-", lw=1.1, ms=4.2, color=NEUTRAL)]
+    h = [plt.Line2D([], [], marker="o", ls="-", lw=1.1, ms=4.2, color=PAL.IFN_I),
+         plt.Line2D([], [], marker="o", ls="-", lw=1.1, ms=4.2, color=PAL.IFN_II)]
     axc.legend(h, ["type I-biased", "IFN-γ-biased"], loc="lower left", bbox_to_anchor=(-0.05, 1.02),
                ncol=2, fontsize=5.6, handlelength=1.6, borderaxespad=0.0, columnspacing=1.0)
     return rows

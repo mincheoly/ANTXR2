@@ -134,16 +134,33 @@ the bottom and say what replaced it. Evidence files are in `notes/evidence/`.
     added: ovarian stroma (3 donors), adipose stromal cells (5; Fat is
     already in 1b), keratocytes (3), adventitial cells (lung 3, salivary 2),
     ear stroma (2), and single-donor types.
+- **D16. One palette for all figures, colour by meaning** (user, 2026-12-02:
+  "no strong preference on palette selection as long as the colors are used
+  well to discriminate adjacent data"; replaces Figure 3's own pastel theme
+  of 2026-12-01). Roles are defined once in `scripts/palette.py`, with the
+  validation in its docstring (dataviz skill checks):
+  - ANTXR2 purple, and its ramp for the 1a levels. Type I interferon and the
+    interferon response (ISG score, IFN programs) coral, and its ramp for the
+    2a score strip. IFN-γ blue, IFN-λ mustard. Disease state a teal ramp.
+    Control and non-highlighted data grey; background point clouds light
+    grey. HFS-involved organs ink (no hue).
+  - What it fixed: Figure 1 used red for HFS and for ANTXR2 level, Figure 2
+    violet for both ANTXR2 and IFN programs, Figure 3 coral for interferon;
+    disease state was grey in 2d and teal in 3b; the old violets collapsed
+    onto the IFN-γ blue. Now every pair of role colours clears the
+    normal-vision floor (≥ 15) and the colour-blind target (≥ 8), except
+    coral vs control grey (7.4, legal because labelled) and teal vs grey
+    under colour-blindness (never in one panel; states read by lightness).
+  - 2e takes the stimulus colours of 3d (same HTEC experiment). The 2c
+    correlation scale (blue ↔ red) is a separate, diverging job. Box fills
+    keep the pastel tint (alpha 0.32) everywhere.
 - **Figure conventions** (user):
   - No titles or subtitles inside panels; titles and method notes live in
     `story/fig*_captions.md` (2026-11-23).
   - Figures run global → specific: broadest view first, then zoom
     (2026-11-24).
   - SVG is the master, PNG the preview.
-  - Figure 3 uses a pastel palette, colour by meaning, defined once in
-    `scripts/fig2b_landscape.py` (P_*) and checked with
-    `scripts/validate_palette.py` (2026-12-01: "let's try a pastel theme
-    overall"; Figures 1–2 not yet switched, OPEN.md).
+  - Colours follow D16.
   - In Figure 3 the MX1 comparison is caption only (2026-12-01: that immune
     cells respond to interferon is obvious).
 

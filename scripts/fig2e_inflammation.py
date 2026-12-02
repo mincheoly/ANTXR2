@@ -33,7 +33,7 @@ from scipy.stats import wilcoxon
 
 import fig2_state_changes as S
 import fig2b_landscape as F      # house style
-from fig2_fib_scatter import ACCENT
+from fig2_fib_scatter import IFN_COL
 
 warnings.filterwarnings("ignore")
 FIG = Path("/data/antxr2/fig2")
@@ -69,11 +69,11 @@ def draw_change(ax, a):
                 continue
             r = d.loc[u]
             yy = y0[i] + offs[k]
-            ax.hlines(yy, r.rho_d_IH - 1.96 * r.se_IH, r.rho_d_IH + 1.96 * r.se_IH, color=ACCENT, lw=0.7, alpha=0.6,
+            ax.hlines(yy, r.rho_d_IH - 1.96 * r.se_IH, r.rho_d_IH + 1.96 * r.se_IH, color=IFN_COL, lw=0.7, alpha=0.6,
                       zorder=2)
             filled = r.q_IH < Q
-            ax.scatter(r.rho_d_IH, yy, s=13, zorder=3, facecolor=ACCENT if filled else F.SURF,
-                       edgecolor=F.SURF if filled else ACCENT, lw=0.4 if filled else 0.7)
+            ax.scatter(r.rho_d_IH, yy, s=13, zorder=3, facecolor=IFN_COL if filled else F.SURF,
+                       edgecolor=F.SURF if filled else IFN_COL, lw=0.4 if filled else 0.7)
         if i < n - 1:
             ax.axhline(y0[i] - 0.5, color=F.GRID, lw=0.5, zorder=0)
     ax.axvline(0, color=F.INK2, lw=0.6, zorder=1)
@@ -87,8 +87,8 @@ def draw_change(ax, a):
     ax.set_xlabel("change in ρ with IFN programs,\nCD inflamed − healthy", fontsize=6.3)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
-    h = [plt.Line2D([], [], marker="o", ls="", ms=4, mfc=ACCENT, mec=ACCENT),
-         plt.Line2D([], [], marker="o", ls="", ms=4, mfc=F.SURF, mec=ACCENT)]
+    h = [plt.Line2D([], [], marker="o", ls="", ms=4, mfc=IFN_COL, mec=IFN_COL),
+         plt.Line2D([], [], marker="o", ls="", ms=4, mfc=F.SURF, mec=IFN_COL)]
     ax.legend(h, [f"q < {Q:.2f}", f"q ≥ {Q:.2f}"], loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=2,
               fontsize=5.6, handletextpad=0.3, borderaxespad=0.0, columnspacing=1.0,
               title="5 interferon programs per population", title_fontsize=5.6)
@@ -102,7 +102,7 @@ def draw_pairs(axp, p):
     for i, (study, site, lab) in enumerate(GROUPS):
         d = p[(p.study == study) & (p.site == site)]
         jy = yg[i] + rng.uniform(-0.12, 0.12, len(d))
-        axp.scatter(d.lfc_isg, jy, s=14, facecolor=F.SURF, edgecolor=ACCENT, lw=0.7, zorder=2)
+        axp.scatter(d.lfc_isg, jy, s=14, facecolor=F.SURF, edgecolor=IFN_COL, lw=0.7, zorder=2)
         axp.scatter(d.lfc_antxr2, jy, s=14, color=F.INK, edgecolor=F.SURF, lw=0.4, zorder=3)
         if i < m - 1:
             axp.axhline(yg[i] - 0.5, color=F.GRID, lw=0.5, zorder=0)
@@ -121,7 +121,7 @@ def draw_pairs(axp, p):
     stat = (f"ANTXR2 up in {(v > 0).sum()} of {len(v)} patients\n"
             f"mean +{v.mean():.2f} log2, Wilcoxon p = {wilcoxon(v).pvalue:.3f}")
     h = [plt.Line2D([], [], marker="o", ls="", ms=4, mfc=F.INK, mec=F.INK),
-         plt.Line2D([], [], marker="o", ls="", ms=4, mfc=F.SURF, mec=ACCENT)]
+         plt.Line2D([], [], marker="o", ls="", ms=4, mfc=F.SURF, mec=IFN_COL)]
     axp.legend(h, ["ANTXR2", "ISG score"], loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=2, fontsize=5.6,
                handletextpad=0.3, borderaxespad=0.0, columnspacing=1.0, title=stat, title_fontsize=5.6)
     return stat

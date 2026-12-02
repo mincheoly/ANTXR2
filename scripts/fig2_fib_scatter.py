@@ -37,14 +37,15 @@ from matplotlib.patches import Rectangle
 from scipy.stats import spearmanr
 
 import fig2_state_changes as S
+import palette as PAL
 import fig2b_landscape as F      # house style (rcParams, INK, SURF, ...)
 
 OUT = Path("/data/antxr2/program_coexpr/output")
 FIG = Path("/data/antxr2/fig2")
 SD_MIN = 0.2
 CUT = 90
-ACCENT = "#6250d6"               # violet: not one of the red / blue coupling arms used in Figure 2
-NEUTRAL = "#a3a29c"
+IFN_COL = PAL.IFN_I              # IFN programs wear the interferon role colour (palette.py)
+NEUTRAL = PAL.BACKGROUND         # the other programs: context behind the data
 IFN8 = ["hallmark:INTERFERON_ALPHA_RESPONSE", "hallmark:INTERFERON_GAMMA_RESPONSE", "cytosig:IFN1",
         "cytosig:IFNG", "progeny:JAK-STAT", "collectri:IRF1", "collectri:IRF2", "collectri:STAT1"]
 PAIRS = [("landscape_gca_re_ref", "fibroblast (pooled)", "Gut Cell Atlas fibroblasts (postnatal)"),
@@ -79,16 +80,16 @@ def draw(ax, run, pop, name, x_all, rel_x, keep_tf):
     ifn = d.index.isin(IFN8)
     corner = (d.x >= CUT) & (d.y >= CUT)
     r = spearmanr(d.x, d.y).statistic
-    ax.add_patch(Rectangle((CUT, CUT), 100 - CUT + 2, 100 - CUT + 2, color="#f0efec", lw=0, zorder=0))
-    ax.scatter(d.x[~ifn], d.y[~ifn], s=5 if keep_tf else 9, color=NEUTRAL, alpha=0.55, lw=0, zorder=2,
+    ax.add_patch(Rectangle((CUT, CUT), 100 - CUT + 2, 100 - CUT + 2, color=PAL.SCHEMATIC_FILL, lw=0, zorder=0))
+    ax.scatter(d.x[~ifn], d.y[~ifn], s=5 if keep_tf else 9, color=NEUTRAL, lw=0, zorder=2,
                rasterized=keep_tf)
-    ax.scatter(d.x[ifn], d.y[ifn], s=26, color=ACCENT, edgecolor=F.SURF, lw=0.6, zorder=4)
+    ax.scatter(d.x[ifn], d.y[ifn], s=26, color=IFN_COL, edgecolor=F.SURF, lw=0.6, zorder=4)
     # labels in a column left of the cluster, spread apart, with leader lines
     lab = d.index[ifn | corner]
     ys = F.spread(d.y[lab].values, gap=4.3, lo=3, hi=101)
     XT = 86.5
     for u, yt in zip(lab, ys):
-        ax.plot([XT + 0.6, d.x[u]], [yt, d.y[u]], color=NEUTRAL, lw=0.4, zorder=3)
+        ax.plot([XT + 0.6, d.x[u]], [yt, d.y[u]], color=PAL.REF, lw=0.4, zorder=3)
         ax.text(XT, yt, label(u), fontsize=5.4, ha="right", va="center", zorder=5,
                 color=F.INK if u in IFN8 else F.INK2,
                 bbox=dict(boxstyle="square,pad=0.05", fc=F.SURF, ec="none", alpha=0.85))
@@ -121,7 +122,7 @@ def draw(ax, run, pop, name, x_all, rel_x, keep_tf):
 
 
 def legend(ax):
-    h = [plt.Line2D([], [], marker="o", ls="", ms=5, mfc=ACCENT, mec=F.SURF),
+    h = [plt.Line2D([], [], marker="o", ls="", ms=5, mfc=IFN_COL, mec=F.SURF),
          plt.Line2D([], [], marker="o", ls="", ms=3.5, mfc=NEUTRAL, mec="none")]
     ax.legend(h, ["pre-specified IFN programs", "other programs"], loc="upper left", fontsize=5.8,
               handletextpad=0.3, borderaxespad=0.1)
