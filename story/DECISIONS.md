@@ -161,7 +161,14 @@ the bottom and say what replaced it. Evidence files are in `notes/evidence/`.
   (GAF) targets by interferon type in HTEC ciliated cells and keratinocytes;
   S3b: MX1 and ANTXR2 in the same donors, type I, by cell type (the old 3c
   comparison, widened to every 3d–e cell type). It answers the dose objection
-  to "type I"; the resulting wording is in STORY.md (Figure 3, guardrails).
+  to "type I"; the resulting wording is D18.
+- **D18. "ISGF3 / type I-leaning", not "type I-specific"** (user,
+  2026-12-02: "we can say ISGF3/type I leaning, rather than type I
+  specific"). The qualifier in the claim, the abstract and the guardrails.
+  Basis (S3a): IFN-γ does not raise ANTXR2 even at matching canonical ISG
+  induction (keratinocytes), and IFN-λ, the other ISGF3 interferon, induced
+  its targets more weakly than type I and did not raise ANTXR2 detectably,
+  so type I itself vs a strong ISGF3 response is not separated.
 - **Figure conventions** (user):
   - No titles or subtitles inside panels; titles and method notes live in
     `story/fig*_captions.md` (2026-11-23).

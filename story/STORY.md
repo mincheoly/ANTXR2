@@ -40,7 +40,7 @@ Re-alignment is a method, not a result. Audit:
 > not to collagen but to interferon, consistently across gut datasets. In gut
 > epithelium, ANTXR2 tracks interferon tone and inflammation. Exogenous
 > stimulation is consistent with this co-expression with interferon programs:
-> ANTXR2 is a **weak**, **type I**, **cell-type-dependent**
+> ANTXR2 is a **weak**, **ISGF3 / type I-leaning**, **cell-type-dependent**
 > interferon-stimulated gene, and in fibroblasts the induction is
 > **human-only**. What sets which cells respond is open: a
 > STAT1/STAT2-bound intronic element matches the blood responders but not the
@@ -48,10 +48,11 @@ Re-alignment is a method, not a result. Audit:
 
 The qualifiers are measurements, not hedges, and belong in the abstract.
 "Weak": in the same Shaw experiment that puts ANTXR2 at +1.13 log2, MX1 is at
-+9.89. "Type I": raised by IFN-α and -β, not by IFN-γ, including where IFN-γ
-induced canonical ISGs as strongly as type I did (keratinocytes); IFN-λ
-induced the ISGF3 targets less than type I, so type I itself vs a strong ISGF3
-response is not separated (S3). "Human-only" is measured in fibroblasts and is
++9.89. "ISGF3 / type I-leaning", not "type I-specific" (D18): raised by IFN-α
+and -β; not by IFN-γ, including where IFN-γ induced canonical ISGs as strongly
+as type I did (keratinocytes); IFN-λ, which also signals through ISGF3,
+induced the ISGF3 targets less than type I and did not raise ANTXR2
+detectably, so type I itself vs a strong ISGF3 response is not separated (S3). "Human-only" is measured in fibroblasts and is
 stated for them.
 
 ## The arc
@@ -69,7 +70,7 @@ stated for them.
    appears in epithelium when interferon is present.
 3. **Figure 3: what raises ANTXR2's level, between conditions.** In vivo, the
    level is higher in inflamed gut epithelium, across donors and within the
-   same patient. In vitro, interferon raises it weakly, through type I, in
+   same patient. In vitro, interferon raises it weakly, leaning on ISGF3 / type I, in
    some cell types and not others, and in fibroblasts only in human:
    consistent with the co-expression with interferon programs in Figure 2.
    Physiologic state comes first: it continues 2d, and stimulation first
@@ -206,7 +207,7 @@ patient; colour by meaning, one palette for all figures (D16). Evidence:
   not coupling.
 - **Weak.** Shaw: ANTXR2 +1.13 vs MX1 +9.89 log2; Hagai: +0.53 vs ISGs 5–9.
   MX1 rises +4.3 to +8.9 log2 in the same donors (S3b).
-- **Type I.** α and β raise ANTXR2 in airway ciliated cells; γ and λ do not
+- **ISGF3 / type I-leaning.** α and β raise ANTXR2 in airway ciliated cells; γ and λ do not
   detectably (HTEC). IFN-γ lowers it in keratinocytes, and mouse colon
   organoids show no rise. "γ does not raise it" rests on these 3 systems.
 - **How strong each stimulus was (S3a).** Every arm was active. In HTEC
@@ -218,10 +219,11 @@ patient; colour by meaning, one palette for all figures (D16). Evidence:
   comparison at equal canonical ISG induction is the keratinocytes (MX1 +1.54
   log2 under IFN-α, +1.39 under IFN-γ; ISG15 +1.64 / +1.54): IFN-γ lowers
   ANTXR2 there (0 of 3 up), and the mild IFN-α arm does not raise it
-  detectably. Wording: *raised by type I interferon; not by IFN-γ, even at
-  matching canonical ISG induction; IFN-λ, which signals through the same
-  ISGF3 complex but induced it more weakly here, did not raise it detectably.
-  Whether ANTXR2 needs type I itself or only a strong ISGF3 response is open.*
+  detectably. Wording (D18): *ISGF3 / type I-leaning: raised by type I
+  interferon; not by IFN-γ, even at matching canonical ISG induction; IFN-λ,
+  which signals through the same ISGF3 complex but induced it more weakly
+  here, did not raise it detectably. Whether ANTXR2 needs type I itself or
+  only a strong ISGF3 response is open.*
 - **Cell-type-dependent.** Type I IFN raises ANTXR2 in fibroblasts, ciliated
   airway cells (two experiments), classical monocytes and dendritic cells, but
   not in T or B cells, non-classical monocytes or airway secretory cells (NK
@@ -264,8 +266,8 @@ General:
 - **Name the register.** Raw ρ ("does ANTXR2 move with the program") vs
   matched-gene excess / percentile ("more than a typical gene of its
   length"). A negative excess with a positive ρ is not negative coupling.
-- **Say the qualifiers.** Weak, type I, cell-type-dependent; human-only in
-  fibroblasts.
+- **Say the qualifiers.** Weak, ISGF3 / type I-leaning, cell-type-dependent;
+  human-only in fibroblasts.
 - **Not stromal-specific.** Fibroblasts are studied because of the collagen
   biology, not because ANTXR2 is stroma-specific: it isn't, and compartment
   rankings flip with counting mode.
@@ -304,9 +306,9 @@ Figure 3:
 - "Human-only" is stated for fibroblasts.
 - "Weak" is stated for mature mRNA (exon counts) against MX1 measured the same
   way.
-- **"Type I" carries its dose caveat** (S3a): not γ, even at matching
-  canonical ISG induction; λ not tested at matching strength. Don't write
-  "type I-specific" without it.
+- **"ISGF3 / type I-leaning", never "type I-specific"** (D18; S3a): not γ,
+  even at matching canonical ISG induction; λ not tested at matching
+  strength.
 - Blood: "not in T or B cells", not "not in lymphocytes" (NK cells are too
   sparse to call).
 - **Mechanism:** r9 explains the blood pattern only. Don't call it the
@@ -379,8 +381,9 @@ Figure 3:
 5. Stimulation shows type I IFN raises ANTXR2 modestly (~1.5–2× vs MX1
    ~950×) and cell-type-dependently: in fibroblasts, ciliated airway cells,
    classical monocytes and dendritic cells, not in T or B cells, non-classical
-   monocytes or airway secretory cells, and not by IFN-γ even at matching
-   canonical ISG induction. In fibroblasts the induction is
+   monocytes or airway secretory cells. The induction is ISGF3 / type
+   I-leaning: not by IFN-γ even at matching canonical ISG induction. In
+   fibroblasts the induction is
    human-only among 10 species, despite a conserved protein.
 6. What sets which cells respond is open: no regulatory element or non-STAT
    interferon factor in public data fits responders across blood and airway.

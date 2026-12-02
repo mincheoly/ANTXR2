@@ -8,6 +8,9 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-02
 
+- Qualifier "type I" → "ISGF3 / type I-leaning", never "type I-specific"
+  (D18; user). Claim, arc, Figure 3 bullets, guardrails, abstract, Extended
+  Data caption updated.
 - Outside review read against the data (user: "some of these ideas are worth
   incorporating"). Taken: screen → hit → independent test as the written
   order, with the screen's yield stated (STORY, arc); robustness checks are

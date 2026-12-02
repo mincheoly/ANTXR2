@@ -168,7 +168,7 @@ Across samples (donor × state), log2
 ANTXR2 regressed on a type I-biased and an IFN-γ-biased gene-set score together,
 state as covariate, donor-clustered SE; coefficient per SD of score, 95% CI. The
 two scores correlate 0.6–0.9 across samples: a type I-leaning association, not a
-separation. Type I specificity is shown by stimulation (Figure 3).
+separation. The ISGF3 / type I lean is shown by stimulation (Figure 3, S3).
 
 ## Extended Data: number of matched genes — `scripts/anchor_sensitivity.py` -> `panels/figED_anchor_sensitivity.{svg,png}`
 
