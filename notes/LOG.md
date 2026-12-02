@@ -8,6 +8,26 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-02
 
+- Outside review read against the data (user: "some of these ideas are worth
+  incorporating"). Taken: screen → hit → independent test as the written
+  order, with the screen's yield stated (STORY, arc); robustness checks are
+  methods, not caveats; "type I" gets its dose check (S3a: IFN-γ active but
+  ISGF3 targets 1.5× vs 9–11× in airway; equal MX1 in keratinocytes, IFN-γ
+  still lowers ANTXR2; λ not separated from strength); mechanism stated as
+  the limitation (accessibility, not occupancy; Leviyang 2021, Platanitis
+  2019); Discussion points on earlier inflammation findings, AS (miR-124 in
+  T cells vs the myeloid-only rise), IFN-λ, and the experiments not done.
+  Adapted: the suggested "ANTXR2 among canonical ISGs" panel does not fit
+  (the screen is over programs for one gene, and ANTXR2's ρ with the IFN
+  score is 0.2–0.33, far below ISGs'); proposed instead a positive-control
+  screen (A13). Softened: "every published ANTXR2 comparison is partly IFN
+  tone" (our own in vivo rise is not shown to be IFN-driven). Not re-opened:
+  Interferome (D9); a PubMed check is owed for the novelty sentence.
+- Figure S3 (D17; user: MX1 removed too early, belongs in S3): canonical ISGs
+  by interferon type (HTEC ciliated, keratinocytes) and MX1 vs ANTXR2 in the
+  same donors by cell type. `figS3_isg.py`; HTEC gene table from the h5ad.
+- Wording fix: blood "not in lymphocytes" → "not in T or B cells"; NK cells
+  are too sparse to call (3 ANTXR2 UMIs in 897 control cells).
 - One palette for all figures (D16; user: no strong preference, as long as
   colours discriminate adjacent data). New `scripts/palette.py` holds the
   roles; every main and Extended Data panel script reads them. ANTXR2 purple

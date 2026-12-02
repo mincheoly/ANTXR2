@@ -73,8 +73,21 @@ the strongest ISG response (MX1 +5.7 / +6.5) and ciliated cells the weakest
 experiments (HTEC basal and club 12–49 UMIs per control; Bejjani 16–78 per
 cell type × donor), which may explain the basal disagreement.
 
+**How strong each stimulus was** (S3, `figS3_isg.py`, 2026-12-02). HTEC
+ciliated cells, median over 2 donors × 5 times: MX1 10.8× (α), 9.3× (β), 1.5×
+(γ), 3.7× (λ); IFIT1 15.1 / 12.0 / 1.4 / 3.9×; IRF1 3.1 / 2.4 / 5.8 / 1.2×,
+GBP1 4.4 / 3.4 / 4.8 / 1.5×, CIITA 3.3 / 2.2 / 6.4 / 1.5×; ANTXR2 1.5 / 1.4 /
+1.0 / 1.0×. ANTXR2 vs MX1 log2 fold change across the α, β and λ points:
+Spearman 0.55 (p = 0.002, 30 points); α and β only 0.23 (p = 0.34); all four
+0.62. Keratinocytes (means of 3 donors): MX1 +1.54 / +1.39, ISG15 +1.64 /
++1.54, IFIT1 +1.87 / +0.34 log2 under IFN-α / IFN-γ; ANTXR2 +0.14 / −0.50.
+Reading: the γ comparison in airway is at unequal ISGF3 strength; in
+keratinocytes it is at equal canonical ISG induction, and IFN-γ still does not
+raise ANTXR2. λ vs type I is not separated from strength. Kang NK cells: 3 → 15
+ANTXR2 UMIs over 897 → 1024 cells pooled, 1 donor evaluable; not called.
+
 Wording: *type I IFN raises ANTXR2 in a cell-type-dependent way: in
 fibroblasts, ciliated airway cells (two experiments), classical monocytes and
-dendritic cells, but not in lymphocytes, non-classical monocytes or airway
+dendritic cells, but not in T or B cells, non-classical monocytes or airway
 secretory cells.* Do not cite airway basal cells either way. The human-only
 result (Shaw, Hagai) is from fibroblasts and is stated for that cell type.

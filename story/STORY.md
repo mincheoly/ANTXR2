@@ -48,7 +48,11 @@ Re-alignment is a method, not a result. Audit:
 
 The qualifiers are measurements, not hedges, and belong in the abstract.
 "Weak": in the same Shaw experiment that puts ANTXR2 at +1.13 log2, MX1 is at
-+9.89. "Human-only" is measured in fibroblasts and is stated for them.
++9.89. "Type I": raised by IFN-α and -β, not by IFN-γ, including where IFN-γ
+induced canonical ISGs as strongly as type I did (keratinocytes); IFN-λ
+induced the ISGF3 targets less than type I, so type I itself vs a strong ISGF3
+response is not separated (S3). "Human-only" is measured in fibroblasts and is
+stated for them.
 
 ## The arc
 
@@ -79,6 +83,19 @@ observational screen nominated interferon, which licensed the stimulation
 data.** IFN was a screening result, not a prior hypothesis, so the screen gets
 no planned-contrast exemption: its IFN claims need selection-aware evidence
 (rank among all programs, consistency across datasets).
+
+Write it in that order: screen → hit → independent test. Co-expression is the
+funnel, not the claim; the claims about level rest on the stimulation data.
+- **The screen is over programs, not genes.** ANTXR2 was fixed in advance (the
+  HFS gene), so "why ANTXR2" needs no answer. Its yield does, stated plainly:
+  of 113 non-TF programs, 6 reach the 90th matched-gene percentile in both gut
+  datasets, 3 of them interferon programs (the other 3 IL-27, IL-10,
+  complement); the IFN set ranks 1, 2, 4, 7 and 9 by the lower of the two.
+- **Methods, not caveats.** The matched-gene design, the contamination checks,
+  the anchor-number sensitivity and the reliability estimates are methods
+  (Extended Data). The main text states each result in its register and does
+  not hedge it. The selection-aware bar that skin did not meet is a result, and
+  stays in the text.
 
 ---
 
@@ -183,15 +200,29 @@ patient; colour by meaning, one palette for all figures (D16). Evidence:
   not shown to be interferon-driven. The same-patient claim is about level,
   not coupling.
 - **Weak.** Shaw: ANTXR2 +1.13 vs MX1 +9.89 log2; Hagai: +0.53 vs ISGs 5–9.
-  MX1 rises +4.3 to +8.9 log2 in the responding donors of 3d (caption only).
-- **Type I.** α and β raise ANTXR2 in airway ciliated cells; γ does not
-  (HTEC). IFN-γ lowers it in keratinocytes, and mouse colon organoids show no
-  rise. "γ does not raise it" rests on these 3 systems.
+  MX1 rises +4.3 to +8.9 log2 in the same donors (S3b).
+- **Type I.** α and β raise ANTXR2 in airway ciliated cells; γ and λ do not
+  detectably (HTEC). IFN-γ lowers it in keratinocytes, and mouse colon
+  organoids show no rise. "γ does not raise it" rests on these 3 systems.
+- **How strong each stimulus was (S3a).** Every arm was active. In HTEC
+  ciliated cells IFN-γ induced its own targets (IRF1 5.8×, GBP1 4.8×, CIITA
+  6.4×) but the ISGF3 targets only 1.5× (MX1; type I 9–11×); IFN-λ induced
+  them 3.7×. So in the airway, interferon type and ISGF3 strength go together:
+  over the α, β and λ samples ANTXR2's rise follows MX1's (Spearman 0.55, 30
+  donor × time points), though not within α and β alone (0.23). The one
+  comparison at equal canonical ISG induction is the keratinocytes (MX1 +1.54
+  log2 under IFN-α, +1.39 under IFN-γ; ISG15 +1.64 / +1.54): IFN-γ lowers
+  ANTXR2 there (0 of 3 up), and the mild IFN-α arm does not raise it
+  detectably. Wording: *raised by type I interferon; not by IFN-γ, even at
+  matching canonical ISG induction; IFN-λ, which signals through the same
+  ISGF3 complex but induced it more weakly here, did not raise it detectably.
+  Whether ANTXR2 needs type I itself or only a strong ISGF3 response is open.*
 - **Cell-type-dependent.** Type I IFN raises ANTXR2 in fibroblasts, ciliated
   airway cells (two experiments), classical monocytes and dendritic cells, but
-  not in lymphocytes, non-classical monocytes or airway secretory cells. Every
-  blood cell type mounts a similar ISG response (MX1 +4.9 to +5.9 log2), so
-  the split is not stimulus strength.
+  not in T or B cells, non-classical monocytes or airway secretory cells (NK
+  cells too sparse to call: 3 ANTXR2 UMIs in 897 control cells). Every blood
+  cell type mounts a similar ISG response (MX1 +4.9 to +5.9 log2; S3b), so the
+  split is not stimulus strength.
 - **Human-only, in fibroblasts.** The protein is conserved (dN/dS 0.18–0.26,
   86–91% identity): conserved sequence, unconserved regulation.
 
@@ -207,6 +238,7 @@ patient; colour by meaning, one palette for all figures (D16). Evidence:
 | Number of matched genes: 200 vs 1000 (D13) | `anchor_sensitivity.py` -> `figED_anchor_sensitivity` | drawn |
 | Type I vs IFN-γ association across gut samples | `fig2d_epi_mean.py` -> `figED_typeI` | drawn |
 | Counting-mode calibration (S1) | `fig1_s1_calibration.py` | drawn |
+| How strong each stimulus was (S3): canonical ISGs by interferon type (HTEC ciliated cells, keratinocytes); MX1 vs ANTXR2 in the same donors, by cell type (D17) | `figS3_isg.py` -> `figS3_isg` | drawn |
 | The 118-program landscape and its goblet / myeloid supplement | `fig2b_landscape.py`; caption draft in `notes/history/fig2_caption_drafts.md` | drawn (old style) |
 | Contamination controls; ECM-role control genes; per-dataset reliability | `notes/evidence/fibroblasts.md` | numbers |
 | Growth axis: ANTXR2 along the crypt-to-surface axis in ileum and rectum (`fig1cd_row.py`, right half of `fig1cd`) and the matched-gene ladder; crypt growth tilt, GCA TA replication, independence from IFN; the Bracq tests as a negative result (D2) | `notes/evidence/growth_axis_bracq.md` | crypt-to-surface boxes drawn (old style); rest numbers |
@@ -267,9 +299,59 @@ Figure 3:
 - "Human-only" is stated for fibroblasts.
 - "Weak" is stated for mature mRNA (exon counts) against MX1 measured the same
   way.
+- **"Type I" carries its dose caveat** (S3a): not γ, even at matching
+  canonical ISG induction; λ not tested at matching strength. Don't write
+  "type I-specific" without it.
+- Blood: "not in T or B cells", not "not in lymphocytes" (NK cells are too
+  sparse to call).
 - **Mechanism:** r9 explains the blood pattern only. Don't call it the
   mechanism of cell-type dependence. The main text says the basis of
   cell-type dependence is open and points to Extended Data.
+- **The limitation is the claim.** State r9 as a correlation between
+  accessibility and response in blood, and say plainly that no corresponding
+  element was found for the airway responders. Don't present it as an
+  explanation that fails in airway, and don't say no element exists: ATAC
+  measures accessibility, not occupancy. Distal ISRE binding is largely
+  cell-type-specific and predicted by baseline chromatin (Leviyang 2021), and
+  in mouse macrophages ISGs can be driven through STAT2–IRF9 at sites already
+  open (Platanitis 2019), so an inducible gene need not gain a peak. The scan
+  covered chr4:79.85–80.20 Mb; the airway ATAC is deep enough at r9 (102 M
+  in-peak counts in ciliated cells), so r9's closure there is measured, not
+  missed.
+
+---
+
+## Discussion points
+
+- **Earlier ANTXR2 findings in inflammation.** Where interferon is high,
+  ANTXR2 differences may partly reflect interferon tone, but only in cell
+  types that respond (fibroblasts, ciliated cells, classical monocytes,
+  dendritic cells). In T- and B-cell-rich samples an interferon effect would
+  not show. A possibility to name, not a reinterpretation: our own in vivo
+  rise is not shown to be interferon-driven (Spearman 0.17).
+- **Ankylosing spondylitis (AS).** ANTXR2 is a reported AS risk locus (not
+  genome-wide significant in every study). One study
+  reports lower ANTXR2 and higher miR-124 in AS peripheral blood, with
+  miR-124 suppressing ANTXR2 in Jurkat T cells (Mod Rheumatol 2015). A subset
+  of AS patients carries a raised type I IFN signature that predicts poor TNF
+  inhibitor response (Nat Commun 2025). An ISG would be expected to rise with
+  IFN tone, but in blood type I IFN raises ANTXR2 only in classical monocytes
+  and dendritic cells, not in the T and B cells that dominate PBMC. So the two
+  reports need not conflict, and the testable question is ANTXR2 in CD14+
+  monocytes of IFN-high vs IFN-low AS patients. Both AS papers were checked at
+  abstract level only; read them in full before citing.
+- **IFN-λ.** Type III receptors are restricted to barrier epithelia, so a
+  weaker ISGF3 response to IFN-λ than to type I in airway cells (S3a) is
+  expected, not anomalous.
+- **Experiments the data cannot replace, named.** JAK-inhibitor dependence
+  and IFNAR blockade at baseline (does tonic interferon set ANTXR2's level and
+  the fibroblast coupling?); type I and IFN-λ at matched ISGF3 strength; plus
+  the mechanism tests in OPEN.md (STAT1/2 CUT&RUN, r9 CRISPRi, great-ape
+  cells).
+- **Novelty.** No report of ANTXR2 / CMG2 as interferon-inducible was found
+  (one web search, 2026-12-02; the Interferome lookup was dropped, D9).
+  Check PubMed before writing "first". ANTXR2 is in Shaw 2017's
+  cross-species data, which we reanalyse.
 
 ---
 
@@ -291,8 +373,9 @@ Figure 3:
    shows the same coupling under type I IFN in vitro.
 5. Stimulation shows type I IFN raises ANTXR2 modestly (~1.5–2× vs MX1
    ~950×) and cell-type-dependently: in fibroblasts, ciliated airway cells,
-   classical monocytes and dendritic cells, not in lymphocytes, non-classical
-   monocytes or airway secretory cells. In fibroblasts the induction is
+   classical monocytes and dendritic cells, not in T or B cells, non-classical
+   monocytes or airway secretory cells, and not by IFN-γ even at matching
+   canonical ISG induction. In fibroblasts the induction is
    human-only among 10 species, despite a conserved protein.
 6. What sets which cells respond is open: no regulatory element or non-STAT
    interferon factor in public data fits responders across blood and airway.

@@ -154,6 +154,14 @@ the bottom and say what replaced it. Evidence files are in `notes/evidence/`.
   - 2e takes the stimulus colours of 3d (same HTEC experiment). The 2c
     correlation scale (blue ↔ red) is a separate, diverging job. Box fills
     keep the pastel tint (alpha 0.32) everywhere.
+- **D17. Figure S3: the ISG yardstick, in Extended Data** (user, 2026-12-02:
+  "I have prematurely removed the MX1 figures - I still don't think they
+  belong in main figure, but I think should be in Figure S3 (canonical ISG
+  expression across type 1, 2, 3 IFN)"). S3a: canonical ISGF3 and IFN-γ
+  (GAF) targets by interferon type in HTEC ciliated cells and keratinocytes;
+  S3b: MX1 and ANTXR2 in the same donors, type I, by cell type (the old 3c
+  comparison, widened to every 3d–e cell type). It answers the dose objection
+  to "type I"; the resulting wording is in STORY.md (Figure 3, guardrails).
 - **Figure conventions** (user):
   - No titles or subtitles inside panels; titles and method notes live in
     `story/fig*_captions.md` (2026-11-23).

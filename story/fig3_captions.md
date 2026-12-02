@@ -84,14 +84,14 @@ IRF1 +4.1, GBP1 +3.4, CXCL10 +4.0 log2). Airway epithelium, Bejjani 2026, IFN-β
 1 nM 6 h, 4 donors, same cultures: ciliated 0.093 → 0.177 (4 of 4), secretory
 0.065 → 0.063 (2 of 4). Skin keratinocytes (Swindell 2012, GSE36287, RMA log2,
 probe 225524_at, 3 donors): IFN-α 2 of 3 up (mild arm, MX1 ×2.9), IFN-γ 0 of 3.
-For scale (not drawn): MX1 rises +4.3 to +8.9 log2 in the responding donors. Not
-drawn: mouse colon organoids + IFN-γ and ileal organoids + astrovirus (mostly
+For scale: MX1 in the same donors, and canonical ISGs under each interferon
+type, are in S3. Not drawn: mouse colon organoids + IFN-γ and ileal organoids + astrovirus (mostly
 type III); neither raised ANTXR2. Human fibroblasts reappear in 3f.
 
 ### e — Blood cells of one pool — `panels/fig3_blood.{svg,png}`; values `tables/3d_levels.csv`
 
 **Title (draft).** In the same stimulated pool, ANTXR2 rises in monocytes and
-dendritic cells, not in lymphocytes.
+dendritic cells, not in T or B cells.
 
 **Caption notes.** Same layout and colours as 3d. Blood cells of the same donors,
 same pool and same stimulation (Kang 2018 PBMC, IFN-β 6 h; donors with ≥ 20
@@ -99,8 +99,9 @@ cells on both sides; pooled CP10k):
 CD14+ monocytes 0.23 → 0.31 (8 of 8), dendritic cells 0.44 → 0.94 (5 of 5),
 FCGR3A+ monocytes 0.15 → 0.14 (5 of 8), B 0.08 → 0.06 (1 of 8), CD4 T 0.38 → 0.24
 (2 of 8), CD8 T 0.18 → 0.17 (2 of 7). Every blood cell type mounts a similar
-interferon response (MX1 +4.9 to +5.9 log2), so the split is not stimulus
-strength (caption only; user 2026-12-01).
+interferon response (MX1 +4.9 to +5.9 log2; drawn in S3b), so the split is not
+stimulus strength. NK cells not shown: 3 ANTXR2 UMIs in 897 control cells, 1
+donor evaluable.
 
 ### f — Human-only in fibroblasts — `panels/fig3_species.{svg,png}`
 
@@ -113,3 +114,32 @@ Right: Shaw 2017, fibroblasts, type I IFN, one value per species (filled = FDR
 < 0.05): human +1.13 (FDR 5e-18), the only species up; cow −0.50 (FDR 0.034);
 others within ±0.33, n.s. ANTXR2 is expressed in all 10. The protein is conserved
 (dN/dS 0.18–0.26, 86–91% identity): conserved sequence, unconserved regulation.
+
+## S3 (Extended Data) — `scripts/figS3_isg.py` -> `panels/figS3_isg.{svg,png}`; values `tables/S3_isg.csv`
+
+**Title (draft).** Every interferon stimulus was active; canonical ISGs rise
+tens- to hundreds-fold where ANTXR2 rises at most 2.4-fold, and equally in
+cell types that do and do not raise ANTXR2.
+
+**Caption notes.** Restored MX1 comparison (user 2026-12-02: "should be in
+Figure S3 (canonical ISG expression across type 1, 2, 3 IFN)"; D17). log2 fold
+change against each donor's control; boxes where n ≥ 4, a median tick
+otherwise.
+(a) Canonical ISGs by interferon type in the two experiments with more than one
+type. Airway ciliated cells (HTEC, GSE274751; 2 donors × 5 time points, 3–48 h;
+UMI-pooled CP10k per donor × stimulus × time): ISGF3 targets MX1 10.8× / 9.3×
+under IFN-α / -β, 1.5× under IFN-γ, 3.7× under IFN-λ (IFIT1 15.1 / 12.0 / 1.4 /
+3.9×); IFN-γ (GAF) targets rise most under IFN-γ (IRF1 5.8×, GBP1 4.8×, CIITA
+6.4×); ANTXR2 1.5 / 1.4 / 1.0 / 1.0×. Skin keratinocytes (Swindell 2012,
+GSE36287, arrays, 3 donors): MX1 and ISG15 rise equally under IFN-α and IFN-γ
+(+1.54 / +1.39 and +1.64 / +1.54 log2, means), GAF targets under IFN-γ only
+(IRF1 +6.1); ANTXR2 (probe 225524_at) +0.14 / −0.50. Colours by stimulus as in
+3d.
+(b) Type I only, MX1 (grey) and ANTXR2 (purple) in the same donors: dermal
+fibroblasts (Hagai 2018 bulk, IFN-β 8 h, 6 pairs) MX1 +8.9 vs ANTXR2 +0.53;
+blood (Kang 2018, IFN-β 6 h; donors with ≥ 20 cells and ANTXR2 detected on both
+sides; one DC and one CD8 T donor lack MX1 in control and are dropped from MX1)
+MX1 +4.4 to +5.8 in every cell type, ANTXR2 +0.71 (CD14+ monocytes), +1.26
+(DC), +0.04 (FCGR3A+ monocytes), −0.37 (B), −0.43 (CD4 T), −0.12 (CD8 T);
+airway (Bejjani 2026, IFN-β 6 h, 4 donors) ciliated MX1 +4.3 vs ANTXR2 +1.10,
+secretory +5.9 vs +0.01 (medians). Exon counts throughout, as in Figure 3.

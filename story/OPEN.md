@@ -10,6 +10,7 @@ dated line in `notes/LOG.md`. Closed analyses (A1–A11) are indexed in
 | # | Analysis | Unlocks | Status |
 |---|---|---|---|
 | A12 | Re-alignment beyond GCA small intestine (public reads, exon-only in use): other GCA organs for 1b / D4 (~121 libraries, ~5 TB raw, ~6–8 days on the same queue); dermal atlas (21 studies, mixed chemistries incl. MARS-seq and Seq-Well; several TB plus per-chemistry setup) | 1b, D4, 2b skin (Extended Data) | Owed; user decision before any download (D6). Parikh 2019 and HTEC are exon-only by decision, not owed |
+| A13 | Positive-control screen (proposed 2026-12-02, from an outside review: a screen is believed when it recovers known biology). Run the 2a test unchanged on genes whose program is known: an ISG left out of the IFN scores it is tested against (e.g. MX1, IFIT3), a TGF-β / ECM target (e.g. COL1A1, SERPINE1), a JAK-STAT3 target (SOCS3), IBDverse fibroblasts. Expect each gene's own program at the top. Compute only, existing data | Screen credibility (2a, Extended Data) | Proposed; needs the user's go-ahead |
 | — | *Optional:* Tabula Sapiens fibroblasts, pooled across tissues, as a third fibroblast dataset (intron-inclusive, like IBDverse). Check the cell count first | 2b | To do |
 
 ### Contracture tissues in 1b: tendon, joint, muscle (checked 2026-12-02)
@@ -83,9 +84,23 @@ accent set (D15). The caption can name tendon and joint as the gap.
   2e; `fig2d_epi_mean.py` writes `figED_typeI`; `fig2c_fib_ifn.py` writes an
   Extended Data panel). Rename, or leave as is.
 
+## Wording
+
+- **Novelty sentence.** No report of ANTXR2 / CMG2 as interferon-inducible was
+  found in one web search (2026-12-02). The Interferome lookup stays dropped
+  (D9); a PubMed search is owed before any "first" wording.
+- **AS paragraph (Discussion).** The two AS papers (Mod Rheumatol 2015,
+  miR-124 / ANTXR2; Nat Commun 2025, IFN signature and TNF inhibitor
+  response) were checked at abstract level only.
+- **Public JAK-inhibitor data.** A reanalysis (e.g. IBD biopsies before and
+  after tofacitinib or upadacitinib) could test interferon dependence in vivo;
+  not searched yet, and any download needs a go-ahead (D6).
+
 ## Future work (Discussion; not for submission, D9)
 
-Human vs mouse (and macaque) fibroblasts ± IFN-β; r9 CRISPRi; STAT1/2
+JAK-inhibitor dependence and IFNAR blockade at baseline (does tonic interferon
+set ANTXR2's level and the fibroblast coupling?); type I and IFN-λ at matched
+ISGF3 strength (S3a); human vs mouse (and macaque) fibroblasts ± IFN-β; r9 CRISPRi; STAT1/2
 CUT&RUN in CD14+ vs FCGR3A+ monocytes and fibroblasts ± IFN-β; a great-ape
 fibroblast or monocyte IFN stimulation; a functional readout (collagen VI
 uptake ± IFN-β). The paper's claims must stand on the public data alone, so
