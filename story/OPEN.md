@@ -12,6 +12,31 @@ dated line in `notes/LOG.md`. Closed analyses (A1–A11) are indexed in
 | A12 | Re-alignment beyond GCA small intestine (public reads, exon-only in use): other GCA organs for 1b / D4 (~121 libraries, ~5 TB raw, ~6–8 days on the same queue); dermal atlas (21 studies, mixed chemistries incl. MARS-seq and Seq-Well; several TB plus per-chemistry setup) | 1b, D4, 2b skin (Extended Data) | Owed; user decision before any download (D6). Parikh 2019 and HTEC are exon-only by decision, not owed |
 | — | *Optional:* Tabula Sapiens fibroblasts, pooled across tissues, as a third fibroblast dataset (intron-inclusive, like IBDverse). Check the cell count first | 2b | To do |
 
+### Tendon / joint in 1b (contractures; checked 2026-12-02)
+
+1b has no tendon or joint, the tissues behind contractures. The earlier
+single-nucleus tendon atlases (Achilles, quadriceps) were excluded as
+unplaceable (nucleus vs cell skew 2.2–15.7×; `notes/history/HFS_ATLAS_NOTES.md`).
+Whole-cell candidates:
+- **Kendal et al. 2020** (Sci Rep 10:13939; 8 healthy, 11 diseased tendons):
+  not usable as is. No data statement or deposit found (GEO, ArrayExpress);
+  Cell Ranger 2.1, so exon-only; 6,433 ex vivo cells over 19 tendons, fewer
+  from the healthy ones, which come from three sites. Needs the authors.
+- **E-MTAB-14339**, healthy synovium, 3 donors (44 M, 65 F, 53 M): whole
+  cells, 10x 3′ v3.1, Cell Ranger 7.2 (introns counted, the 1b scale, no
+  conversion). Count matrices public, ~60 MB; reads in ENA. Meets 1b's
+  2-donor minimum; needs our own fibroblast call. Caveat: HFS joint disease
+  is periarticular, not synovial; joint is not in 1b's a priori HFS set.
+- **E-MTAB-15133**, enthesis (tendon 5 mm above bone), same group and
+  chemistry, Cell Ranger 7.2; only 1 healthy donor (71 M, autopsy), below
+  1b's minimum. Matrix ~210 MB.
+- Not suitable: GSE317327 (fetal, single-nucleus), GSE150482 (cultured
+  tendon progenitors), GSE213803 (multiome nuclei, tendinopathy),
+  E-MTAB-11937 (bulk).
+
+Decision owed: add synovium (and the single enthesis donor?) to 1b, or state
+the gap in the caption. Download needs a go-ahead (D6).
+
 ## Figures
 
 - **Figure 1, leftover titles.** 1a's body-wide label placement, and

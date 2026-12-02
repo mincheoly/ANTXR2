@@ -8,6 +8,12 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-02
 
+- Tendon in 1b (user: contractures are among the most common features):
+  tendon was in the HFS atlas arm as two single-nucleus atlases and excluded
+  as unplaceable; the 2026-11-22 rebuild dropped it silently. Due diligence
+  on whole-cell data: Kendal 2020 has no public deposit and is exon-only;
+  healthy synovium (E-MTAB-14339, 3 donors) and enthesis (E-MTAB-15133, 1
+  healthy donor) are intron-counted whole-cell sets. Options in OPEN.md.
 - Figure 1 is 1a–b (user: "for Figure 1c-d I believe that was folded into
   other figures"; checked): the IBDverse UMAP is step 1 of 2a, the ileal
   crypt-to-surface level is 3b (same populations and donor values, by state),
