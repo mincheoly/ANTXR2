@@ -12,9 +12,9 @@ dated line in `notes/LOG.md`. Closed analyses (A1–A11) are indexed in
 | A12 | Re-alignment beyond GCA small intestine (public reads, exon-only in use): other GCA organs for 1b / D4 (~121 libraries, ~5 TB raw, ~6–8 days on the same queue); dermal atlas (21 studies, mixed chemistries incl. MARS-seq and Seq-Well; several TB plus per-chemistry setup) | 1b, D4, 2b skin (Extended Data) | Owed; user decision before any download (D6). Parikh 2019 and HTEC are exon-only by decision, not owed |
 | — | *Optional:* Tabula Sapiens fibroblasts, pooled across tissues, as a third fibroblast dataset (intron-inclusive, like IBDverse). Check the cell count first | 2b | To do |
 
-### Tendon / joint in 1b (contractures; checked 2026-12-02)
+### Contracture tissues in 1b: tendon, joint, muscle (checked 2026-12-02)
 
-1b has no tendon or joint, the tissues behind contractures. The earlier
+1b has no tendon, joint or skeletal muscle, the tissues behind contractures. The earlier
 single-nucleus tendon atlases (Achilles, quadriceps) were excluded as
 unplaceable (nucleus vs cell skew 2.2–15.7×; `notes/history/HFS_ATLAS_NOTES.md`).
 Whole-cell candidates:
@@ -34,8 +34,38 @@ Whole-cell candidates:
   tendon progenitors), GSE213803 (multiome nuclei, tendinopathy),
   E-MTAB-11937 (bulk).
 
-Decision owed: add synovium (and the single enthesis donor?) to 1b, or state
-the gap in the caption. Download needs a go-ahead (D6).
+
+Skeletal muscle (interstitial fibroblasts are the main source of collagen VI in
+muscle, Zou 2008; COL6 myopathies present with contractures):
+- **Tabula Sapiens, on disk.** TS labels muscle fibroblasts (FAPs) "mesenchymal
+  stem cell", so 1b's `contains("fibroblast")` filter drops them. By markers
+  they are fibroblasts (PDGFRA in 92% of cells, DCN 100%). 5 donors, 22,058
+  cells (abdominal wall, pelvic diaphragm), 10x 3′ v3, intron-inclusive. On
+  the 1b scale (computed, not drawn): COL6/ANTXR2 18.5 (95% 14.4–23.7), 8th of
+  20 organs, 1.12× the median, beside the gut; ANTXR2 1.88 CP10k, 3rd of 20.
+  TS "tendon cell" in the same samples: 4 donors on 10x, 20–109 cells each,
+  per-donor ratio 8.6–140; too few and too noisy to place.
+- **Kedlian et al. 2024** (Nat Aging; CELLxGENE "Human skeletal muscle ageing
+  atlas"): intercostal muscle, "Fibroblasts and Schwann cells", whole cells,
+  12 donors, 20,611 cells, 10x 3′ v2/v3, h5ad 0.2 GB. Best external
+  replication; counting mode not yet checked.
+- **De Micheli et al. 2020** (GSE143704): 10 donors (43–81 y), a different
+  muscle each, 10x 3′ v2, Cell Ranger 3 (exon-only); annotated matrix 40 MB.
+  Reads public (~130 GB), so under D6 an exon-only use owes re-alignment.
+- **Stewart et al. 2026** (GSE309114; Am J Physiol Cell Physiol 331:C13):
+  gracilis from 3 children with cerebral-palsy contracture and 3 typically
+  developing, whole cells, Cell Ranger 6.0.1 (exon-only by default); filtered
+  h5 ~30 MB in total; reads in dbGaP (controlled), so exon-only is allowed.
+  The only contracture single-cell set found; reports an expanded profibrotic
+  FAP population. 3 vs 3, so descriptive at most.
+- Not suitable: GSE130646 (one person), GSE200487 (one patient per
+  condition), GSE310921 (spatial).
+
+Decision owed: which contracture tissues go into 1b. Muscle from Tabula
+Sapiens needs no download (fix the filter, rebuild 1b). Synovium, the single
+enthesis donor, Kedlian and the CP set each need a go-ahead (D6). Any added
+tissue stays outside the a priori HFS accent set. Alternative: state the
+gap in the caption.
 
 ## Figures
 

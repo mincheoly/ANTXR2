@@ -8,6 +8,12 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-02
 
+- Skeletal muscle for 1b (user: muscle interstitial fibroblasts contribute
+  to contractures). Tabula Sapiens muscle FAPs (5 donors, labelled
+  "mesenchymal stem cell", so 1b's filter drops them) would sit 8th of 20 on
+  COL6/ANTXR2 (1.12× the median), 3rd on ANTXR2; not drawn. External sets:
+  Kedlian 2024 (12 donors, 0.2 GB), De Micheli 2020 (10 donors, exon-only,
+  reads public), Stewart 2026 (CP contracture 3 vs 3 children). OPEN.md.
 - Tendon in 1b (user: contractures are among the most common features):
   tendon was in the HFS atlas arm as two single-nucleus atlases and excluded
   as unplaceable; the 2026-11-22 rebuild dropped it silently. Due diligence
