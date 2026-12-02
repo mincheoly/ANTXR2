@@ -2,7 +2,7 @@
 fibroblast - enterocyte) in ANTXR2 x gene-program association, with one fixed
 weight vector per program shared by both populations.
 
-Estimator (archive/docs/planning_summaries/program_coexpression.md, "Estimator"): memento's
+Estimator (notes/history/planning_summaries/program_coexpression.md, "Estimator"): memento's
 hypergeometric model corrects only the diagonal of the covariance, so for a
 fixed weight vector a on the X/sf scale and a target gene g outside the program,
 within one group

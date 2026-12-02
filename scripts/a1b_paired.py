@@ -24,7 +24,7 @@ log2(inflamed / uninflamed) per patient; Wilcoxon signed-rank (exact) per
 population, per study and over all patients. Populations: epithelial
 level_3_annot and level_2 Fibroblast (scope: epithelium and fibroblasts).
 
-Per patient (the STORY numbers): epithelium only, mean log2 ratio over the
+Per patient (the numbers in Figure 3c): epithelium only, mean log2 ratio over the
 patient's populations; Wilcoxon over patients, ileum / colon / all; Spearman of
 the ANTXR2 vs ISG change across patient x population.
 
@@ -135,7 +135,7 @@ def tests(w):
 def main():
     m = martin_realigned()
     # intron-inclusive only: the cached table also holds an exon-only re-count ("realigned_exon"),
-    # which is re-alignment validation (story/realign_results.md), not an A1b result
+    # which is re-alignment validation (notes/evidence/realign_results.md), not an A1b result
     d = pd.concat([released(), m[m.source == "realigned"]], ignore_index=True)
     w = per_donor(d)
     w.to_csv(OUT / "paired_donors.csv", index=False)

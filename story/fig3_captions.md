@@ -29,8 +29,7 @@ control vs interferon (bolt: IFN-α or -β, type I; IFN-γ, type II; IFN-λ, typ
 III). Each lane ends in the panels that show its data (b, c; d–f); the
 read-out in every panel is ANTXR2 per donor and cell type (cells pooled),
 condition vs reference (healthy, the uninflamed biopsy, or the control dish).
-Marks are schematic, not data. (A shared read-out sketch on the right was
-dropped, user 2026-12-01.)
+Marks are schematic, not data.
 
 ## In vivo opening — `scripts/fig3_means.py`
 

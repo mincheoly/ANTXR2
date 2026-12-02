@@ -1,7 +1,7 @@
 """Supplementary Figure S1: counting-mode calibration.
 
 Rebuilt 2026-11-29 on the full re-alignment (103 libraries with factors;
-story/realign_results.md), replacing the 3-library version.
+notes/evidence/realign_results.md), replacing the 3-library version.
 a  Same reads, two counting modes: per-gene shift in library share when
    intronic reads are counted, against genomic span (fibroblasts, median over
    the 55 3' v2 libraries; genes measured in >= 10).

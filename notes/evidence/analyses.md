@@ -1,0 +1,21 @@
+# Analyses A1–A12: index
+
+The numbered analyses cited across the story, scripts and notes, with their
+outcome and where the detail lives. Open ones are tracked in `story/OPEN.md`.
+Panel letters in "Unlocks" are those of the time (before D12).
+
+| # | Analysis | Unlocked | Outcome | Detail |
+|---|---|---|---|---|
+| A1 | IFN-specific state change in gut epithelium (peer-relative) + mean test by state | 2d, 2e (now 2d, 3b) | Done | `epithelium.md` |
+| A1b | Paired uninflamed → inflamed within patient (GCA Martin, Kong, Parikh) | the "flare" sentence (now 3c) | Done for the mean; coupling not feasible | `epithelium.md` |
+| A2 | Fibroblast cross-dataset scatter, module test, reliability | 2b | Done; the module bar is not met | `fibroblasts.md` |
+| A3 | Other organs' epithelium | 2f (now 2e) | Done with HTEC + keratinocytes | `epithelium.md` |
+| A4 | +72 ISRE across species | 3e (now 3f) | Done: primate-wide, dropped | `mechanism.md` |
+| A5 | Gut type I bridge (Triana 2021 ileal organoids + astrovirus) | links Figure 2's gut to Figure 3 | Done: no bulk rise; response mostly type III | `stimulation.md` |
+| A6 | Interferome lookup for ANTXR2 | corroboration of 3c/3e | Dropped (user, 2026-11-29): site unreachable on two tries; not needed | — |
+| A7 | Second human type I vs γ stimulation | 3c (now 3d) | Done: keratinocytes | `epithelium.md` |
+| A8 | IFN vs growth axis | separates the IFN rise from the growth axis | Done: independent | `epithelium.md`, `growth_axis_bracq.md` |
+| A9 | Bracq-specific tests (one-sample, matched-gene, within-donor, robustness, fetal) | panel 2g | Done: no specific link; 2g dropped | `growth_axis_bracq.md` |
+| A10 | Second airway IFN-β experiment (Bejjani 2026): means by cell type, r9 accessibility | 3a, 3d, mechanism (now 3d) | Done | `stimulation.md`, `mechanism.md` |
+| A11 | Mechanism, last try: locus-wide element scan; non-STAT interferon factors | mechanism (Extended Data) | Done: both negative; search closed (D10) | `mechanism.md` |
+| A12 | Re-alignment beyond GCA small intestine | 1b, D4, 2b | Owed; user decision first | `story/OPEN.md`, `counting_mode_audit.md` |

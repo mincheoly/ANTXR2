@@ -1,0 +1,138 @@
+# Decisions in force
+
+The story's standing decisions, with dates and reasons. Add new decisions here
+with the next number. When a decision is replaced, move it to "Superseded" at
+the bottom and say what replaced it. Evidence files are in `notes/evidence/`.
+
+## Analysis
+
+- **D1. Tests for state contrasts** (2026-11-28).
+  - Any contrast that involves healthy tissue (healthy / uninflamed /
+    inflamed trend; healthy vs inflamed) bootstraps donors.
+  - Uninflamed vs inflamed is a within-donor comparison (cells resampled
+    within donor), which needs paired biopsies.
+  - Consequences: the healthy → inflamed IFN rise holds in three epithelial
+    populations (`epithelium.md`); IBDverse ileum has no paired donors, so its
+    uninflamed vs inflamed tests leave the main line; the paired test moves to
+    GCA (A1b, Figure 3c).
+- **D2. Growth axis** (2026-11-28; tested 2026-11-29): kept in view for its
+  bearing on Bracq's stem-cell theory. Tested (A8, A9): a real, replicated
+  property of crypt ANTXR2, independent of IFN, not a bridge to Bracq. Panel
+  2g dropped from the main figure; Extended Data at most
+  (`growth_axis_bracq.md`).
+- **D3. TF regulons** (2026-11-28): both scatter versions drawn. Non-TF in the
+  main figure, TF version in Extended Data.
+- **D4. Figure 1 → 2 hinge** (2026-11-28): intended. Checked: the gut's
+  middling COL6/ANTXR2 holds within single datasets.
+  - Gut Cell Atlas: gingiva 2.6× the median organ (1 of 6); large intestine
+    1.00× (3 of 6); small intestine 1.00× (4 of 6); salivary gland last
+    (0.67×). Same scale as 1b: small intestine and one gingiva donor from
+    re-aligned reads, the rest converted (`fig1b_collagen.py --within` ->
+    `fig1/tables/1b_within_atlas.csv`; 2026-11-29 audit, replacing an
+    all-released version that put small intestine last at 0.91×).
+  - Tabula Sapiens: skin 2.5×; small intestine 0.94× (11 of 17); large
+    intestine 0.58× (last of 17).
+  - Wording caveat: the ratio's link to HFS rests on two tissues (skin,
+    gingiva). The hinge is motivation for looking at programs, not evidence;
+    word it as an observation.
+- **D5. Resampling for one-sample tests** (2026-11-29): donor bootstrap
+  governs, because the claim is about people; cells within donor strata are
+  reported as supporting. In the A9 tests both gave the same conclusions.
+- **D6. Data rule: intron-inclusive counts wherever they exist** (user,
+  2026-11-29). Re-aligning is a method, not a result. Every analysis uses
+  intron-inclusive counts where they exist (IBDverse, Tabula Sapiens,
+  re-aligned GCA). Exon-only counts are allowed where no raw reads are public,
+  with a data-source note; where reads are public but not yet re-aligned, the
+  use is owed (A12), unless marked as an exception. Validation of the
+  re-alignment lives in `notes/evidence/realign_results.md`, not in the story.
+  - What was re-aligned: only GCA small intestine, 122 libraries from 7
+    studies, plus one gingiva library (GSM5005046) re-aligned before the queue
+    as a test, which replaces its released counts in 1b. Full table, and the
+    in-scope cells left out: `notes/evidence/counting_mode_audit.md`.
+  - Exceptions, exon-only by decision (user, 2026-11-29: "I wouldn't chase
+    this"): the Figure 3 stimulation ratios (reasons in
+    `notes/evidence/stimulation.md`); Parikh 2019 in 3c (a within-patient
+    ratio, so the counting factor cancels; re-counting adds reads but not
+    patients); HTEC coupling in 2e (every claim is within HTEC against
+    length-matched genes, and ANTXR2 is well detected in ciliated cells).
+  - No new download or alignment starts without the user's go-ahead, given
+    with a size and time estimate.
+- **D7. Figure 3 is means only** (user, 2026-11-29); within-cell coupling
+  stays in Figure 2.
+- **D8. Great-ape r9 site** (user, 2026-11-29): included only if great-ape
+  data exist and support it. None found, so it is out.
+- **D9. Public data only for submission** (user, 2026-11-29). No wet-lab
+  experiments; the Interferome lookup is dropped. Mechanism stays a candidate
+  in the text. Wet-lab follow-ups are future work for the Discussion (OPEN.md).
+- **D10. Mechanism goes to Extended Data, and the search is closed** (user,
+  2026-11-29). r9 fails in ciliated cells, the locus scan finds no shared
+  element, and no non-STAT interferon factor fits both lineages. A
+  cell-type-specific chromatin explanation is possible but too generic to be
+  a finding. Extended Data: r9 in blood scATAC and in airway, the locus scan,
+  the factor test and the accessibility-trend check (+14.6 kb fits airway
+  only). Main text: one Discussion sentence.
+- **D13. 200 matched genes** (2026-11-29; user: "200 genes might not be
+  enough"; decision: keep 200). With 1000 or all length-matched genes the
+  percentiles agree and fibroblast IFN holds or rises, but the expression match
+  is lost and most programs drift upward, so 200 is the conservative set.
+  Significance never rested on the count (`fibroblasts.md`; Extended Data).
+- **D14. Figure 2d test** (user, 2026-11-30: "why not just do grouped test 0,
+  1, 2"): one trend test per population across healthy → uninflamed →
+  inflamed (scores 0, 1, 2; precision-weighted slope), on the plotted
+  quantity, BH over the 5 populations. Inflamed vs healthy (D1) goes in the
+  caption. Caveat for the text: the score treats uninflamed CD mucosa as
+  halfway, and IBDverse uninflamed and inflamed are different patients.
+
+## Figures
+
+- **D12. Three main figures** (user, 2026-11-30; replaces D11). The
+  four-figure trial's epithelium figure was weak: it mixed level and
+  coupling, and the level rise is not shown to be interferon-driven. Split by
+  readout, which is the D7 rule (coupling in Figure 2, means in the
+  stimulation figure):
+  - Figure 2, what ANTXR2 co-varies with (7.0 × 8.1 in): 2a screen diagram,
+    2b IBDverse × GCA scatter, 2c gene-gene heatmap (10 IFN-α / 7 collagen /
+    10 coagulation genes; b and c swapped, user 2026-11-30: global before
+    specific), 2d gut epithelial IFN coupling per donor by state, 2e airway
+    HTEC coupling by stimulus. Message: interferon coupling is present in
+    fibroblasts in every state and appears in epithelium when interferon is
+    present.
+  - Figure 3, what raises ANTXR2's level (means; 7.0 × 9.05 in): 3a
+    study-design illustration (disease state in vivo, interferon added in
+    vitro; lanes end in their panels; user 2026-12-01), 3b per donor by state,
+    3c same patient (in vivo); 3d cultured cells by cell type then interferon,
+    levels per donor; 3e blood cells of one pool (Kang, six cell types,
+    control vs IFN-β levels); 3f human-only (Hagai per donor; Shaw per
+    species). Order: physiologic state before exogenous interferon
+    (observation, then the test of sufficiency; continuous with 2d;
+    stimulation first would invite reading the in vivo rise as
+    interferon-driven, which the data do not show).
+  - Extended Data: type I vs IFN-γ association (`figED_typeI`), fibroblast
+    IFN in every state (`fig2c_fib_ifn`), skin scatter, matched-gene count.
+  - Every panel that shows a change is box + strip, one point per donor or
+    patient (user 2026-11-30; dataviz skill; state ramp validated as an
+    ordinal palette).
+- **Figure conventions** (user):
+  - No titles or subtitles inside panels; titles and method notes live in
+    `story/fig*_captions.md` (2026-11-23).
+  - Figures run global → specific: broadest view first, then zoom
+    (2026-11-24).
+  - SVG is the master, PNG the preview.
+  - Figure 3 uses a pastel palette, colour by meaning, defined once in
+    `scripts/fig2b_landscape.py` (P_*) and checked with
+    `scripts/validate_palette.py` (2026-12-01: "let's try a pastel theme
+    overall"; Figures 1–2 not yet switched, OPEN.md).
+  - In Figure 3 the MX1 comparison is caption only (2026-12-01: that immune
+    cells respond to interferon is obvious).
+
+## Superseded
+
+- **D11. Four figures, on trial** (user, 2026-11-29: "try the 4 Figure idea
+  for now"; replaced by D12 on 2026-11-30). Figure 2 = fibroblasts (2a
+  screen + UMAP; 2b gene-gene heatmap, illustrative: ANTXR2's row above 10
+  IFN-α response, 7 collagen and 10 coagulation genes; 2c IBDverse × GCA
+  scatter. User 2026-11-30: the state panel adds nothing beyond the scatter
+  and goes to Extended Data with the skin scatter); Figure 3 = gut and airway
+  epithelium (level with inflammation, interferon coupling and the type I
+  association, airway HTEC); Figure 4 = stimulation. Panel scripts kept their
+  `fig2*` names; `scripts/fig_assemble.py` stacks each figure.

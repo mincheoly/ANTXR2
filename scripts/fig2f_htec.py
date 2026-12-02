@@ -1,6 +1,6 @@
 """Figure 2e (was 2f / 3e): airway epithelium in vitro. In HTEC ciliated cells, ANTXR2's
 coupling to interferon programs rises to the top of the cell's programs under
-type I (and lambda) IFN, not under IFN-gamma (story 3.3).
+type I (and lambda) IFN, not under IFN-gamma (notes/evidence/epithelium.md, other organs).
 
 GSE274751 (2 donors), ciliated cells, one strip per condition (control,
 IFN-alpha, -beta, -gamma, -lambda; time points pooled within donor strata).

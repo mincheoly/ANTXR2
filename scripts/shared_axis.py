@@ -1,4 +1,5 @@
-"""Does the shared composition axis drive the IFN results? (STORY.md "Still owed" 2)
+"""Does the shared composition axis drive the IFN results? (results in
+notes/evidence/fibroblasts.md and epithelium.md)
 
 Random genes correlate positively with random positively weighted programs
 (bracq_tests.py null): cells differ in the share of reads from long genes vs

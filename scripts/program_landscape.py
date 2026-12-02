@@ -1,5 +1,5 @@
 """ANTXR2 co-expression landscape over IBDverse ileum populations x states
-(archive/docs/planning_summaries/program_coexpression.md, "Landscape design").
+(notes/history/planning_summaries/program_coexpression.md, "Landscape design").
 
 The matrix: one cell per population x state (program_config.LANDSCAPE_POPS
 + pooled fibroblasts; LANDSCAPE_STATES). In every filled cell, ANTXR2's

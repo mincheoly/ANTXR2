@@ -8,8 +8,12 @@ Classes: **a** compliant · **b** re-aligned reads exist but released counts wer
 used (rerun) · **c** raw reads public, not yet re-aligned (new alignment) · **d**
 no public reads (exon-only allowed). **a\*** exon-only accepted by decision
 (within-experiment or within-patient ratio, or within-dataset comparisons
-against length-matched genes; reasons in STORY.md data rule and §4; exceptions
-approved by the user 2026-11-29).
+against length-matched genes; reasons in `story/DECISIONS.md` D6 and
+`stimulation.md`; exceptions approved by the user 2026-11-29).
+
+Section numbers and panel letters below are those of the story on 2026-11-29: §3.1 is now
+`fibroblasts.md`, §3.2-3.3 `epithelium.md`, §3.4 `growth_axis_bracq.md`, §4
+`stimulation.md` and `mechanism.md`; old 2f (HTEC coupling) is now 2e.
 
 ## 1. What was re-aligned
 

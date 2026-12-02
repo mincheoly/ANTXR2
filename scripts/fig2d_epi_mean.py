@@ -2,7 +2,7 @@
 fig3_means.py). Still writes the Extended Data type I vs gamma panel (figED_typeI).
 
 Was Figure 2d: in gut epithelium, ANTXR2's level rises with inflammation and tracks
-type I interferon across samples (story 3.2, first two rows of the table).
+type I interferon across samples (notes/evidence/epithelium.md, first two rows of the table).
 
   left   ANTXR2 mean, CD uninflamed and CD inflamed vs healthy, per ileal
          absorptive-lineage population (crypt -> villus): log2 ratio of donor

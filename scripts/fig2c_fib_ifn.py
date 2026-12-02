@@ -1,5 +1,5 @@
 """Figure 2c: how strongly ANTXR2 couples to interferon in gut fibroblasts, in
-both registers, in every state (story 3.1, "Level in IBDverse fibroblasts").
+both registers, in every state (notes/evidence/fibroblasts.md, "Level in IBDverse fibroblasts").
 
 IBDverse ileum, pooled fibroblasts, healthy / CD uninflamed / CD inflamed
 (landscape_ref/coupling.csv, PC1 scheme). Active non-TF programs only (activity

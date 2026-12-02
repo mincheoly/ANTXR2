@@ -3,7 +3,7 @@
 Asks how ANTXR2 co-varies with predefined transcriptional programs in gut
 fibroblasts vs enterocytes, using ONE fixed weight vector per program shared
 by both cell types. Design decisions are recorded in
-archive/docs/planning_summaries/program_coexpression.md; the constants below implement them
+notes/history/planning_summaries/program_coexpression.md; the constants below implement them
 and are not to be changed without amending that note.
 
 Kept separate from ``config.py`` (the /data/ANTXR2 Phase 1/2 pipeline, which no

@@ -139,8 +139,3 @@ factors predict TS / GCA 3′ v2 fibroblast ratios (ρ 0.64, slope 1.10).
 (d) Correction removes most of the length trend; ANTXR2 keeps a residual of
 +0.7 to +1.8 log2 (3′ v2) that the factors do not explain, so absolute levels
 stay within-class only. 3′ v3 factors rest on 2 libraries (indicative).
-
-## Open
-- 1a body-wide label placement and the old `fig1_panels.py` assembled Figure 1
-  (panels a–e from 2026-11-22) still carry in-panel titles; they predate the
-  redesign and will be replaced as panels are rebuilt.

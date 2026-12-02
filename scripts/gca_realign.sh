@@ -2,7 +2,7 @@
 # Re-align Gut Cell Atlas (Elmentaite 2021, E-MTAB-9543) libraries with STARsolo,
 # counting the same reads exon-only (Gene) and intron-inclusive (GeneFull), to
 # measure the intron-counting inflation per gene x cell type
-# (story/fig1_rebuild.md).
+# (notes/history/fig1_rebuild.md).
 #
 #   gca_realign.sh index                    build the STAR index (once)
 #   gca_realign.sh strand <sample>          2M-read test, Forward vs Reverse

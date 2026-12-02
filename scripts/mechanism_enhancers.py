@@ -1,7 +1,7 @@
 """Where in the ANTXR2 locus could a cell-type-dependent IFN response come from?
 (user 2026-11-29; rank 1 = enhancer search, rank 2 = TF regulons, overlap wanted)
 
-Inputs, written by the steps logged in story/STORY.md §4 "Mechanism":
+Inputs, written by the steps logged in notes/evidence/mechanism.md:
   chipatlas_regions.csv   STAT1 / STAT2 / IRF9 / IRF1 ChIP-Atlas peaks (q < 1e-5)
                           in chr4:79.85-80.20 Mb, merged into regions
   encode_accessibility.csv  ENCODE DNase-seq peak overlap of each region, per

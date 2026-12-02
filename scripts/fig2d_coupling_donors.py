@@ -1,6 +1,6 @@
 """Figure 2d (was 3c): in gut epithelium, ANTXR2's IFN coupling rises with
 inflammation in progenitor, proliferating-stem and villus enterocytes, not in
-LGR5hi stem or OLFM4hi progenitor cells (story 3.2, governing test D1).
+LGR5hi stem or OLFM4hi progenitor cells (notes/evidence/epithelium.md; governing test D1).
 
 Box + strip (user 2026-11-30; dataviz skill): one point per donor, IBDverse ileum,
 healthy / CD uninflamed / CD inflamed (one-hue grey ramp, light -> dark; ordinal

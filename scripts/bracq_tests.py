@@ -1,5 +1,7 @@
 """Bracq / growth-axis tests that the memento adapter cannot run as is
-(story/STORY.md section 3.4, "Test plan for A8 / A9", fixed 2026-11-29).
+(test plan for A8 / A9, fixed 2026-11-29 before any test was run:
+`git show acc0062:story/STORY.md`, "Test plan for A8 / A9"; results in
+notes/evidence/growth_axis_bracq.md).
 Tests 1-3 use program_landscape_ref_memento.py (estimate, compare); test 4
 reads the existing three-state runs. This script covers:
 

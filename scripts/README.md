@@ -25,10 +25,10 @@ Interpreters: the Figure 1 rebuild and the re-alignment use
 | `fig1_s1_calibration.py` | S1: counting-mode calibration |
 | `fig1_assemble.py` | stacks panel SVGs into `panels/fig1.{svg,png}` |
 
-Which counts each analysis reads, and what is still exon-only: `story/counting_mode_audit.md`.
+Which counts each analysis reads, and what is still exon-only: `notes/evidence/counting_mode_audit.md`.
 
 Captions and method notes: `story/fig1_captions.md`; build history:
-`story/fig1_rebuild.md`.
+`notes/history/fig1_rebuild.md`.
 
 ## GCA re-alignment: intron-inclusive counts (`/data/antxr2/realign/`)
 
@@ -41,7 +41,7 @@ Figure 1).
 
 ## Program co-expression pipeline (Figure 2 inputs; `/data/antxr2/program_coexpr/`)
 
-How to run it on a new host: `archive/docs/planning_summaries/program_coexpression.md`,
+How to run it on a new host: `notes/history/planning_summaries/program_coexpression.md`,
 section "Running it".
 
 | Script | Role |
@@ -63,8 +63,8 @@ section "Running it".
 
 | Script | Makes |
 |---|---|
-| `fig2b_landscape.py` | 118-program percentile landscape + goblet/myeloid supplement; also holds Figure 2's shared style, population list and colour maps |
-| `fig2b_simple.py` | state-trend panel: programs with a healthy -> uninflamed -> inflamed trend, row-centred ρ, grouped by theme (current draft for 2e) |
+| `fig2b_landscape.py` | 118-program percentile landscape + goblet/myeloid supplement (Extended Data candidates); also holds Figure 2's shared style, population list and colour maps |
+| `fig2b_simple.py` | state-trend panel: programs with a healthy -> uninflamed -> inflamed trend, row-centred ρ, grouped by theme (superseded draft; caption in `notes/history/fig2_caption_drafts.md`) |
 | `fig2b_distinct.py` | the "distinguishing" variant; its `load()` supplies ρ and the trend tests to `fig2b_simple.py` |
 | `fig2_state_changes.py` | uninflamed vs inflamed tests and panel; also `display_name()` and `bh()` |
 | `fig2_anova_summary.py` | power of omnibus / trend / pairwise state tests |
@@ -82,17 +82,17 @@ section "Running it".
 | `fig3_stim.py` | Figure 3d cultured cells (`fig3_byifn`), 3e blood cells (`fig3_blood`), levels per donor (`3d_levels.csv`); 3f human-only (Hagai, Shaw); box + strip -> `fig2/tables/3_stim.csv` |
 | `validate_palette.py` | colour checks for figure palettes (Python port of the dataviz skill's validator: lightness band, chroma, colour-blind separation, contrast; `--ordinal` for ramps) |
 | `fig2d_epi_mean.py`, `fig2e_inflammation.py` | superseded forest-plot drafts; still write `figED_typeI` and `2e_ifn_coupling_IH.csv` |
-| `fig_assemble.py` | stacks panels with letters into `fig2` (and `fig3` when drawn) (SVG master, PNG preview) |
-| `mean_by_state.py` | 2d: ANTXR2 mean by state in IBDverse ileal epithelium, donor-level tests -> `fig2/tables/2d_mean_by_state.csv` |
-| `a1b_paired.py` | A1b: ANTXR2 and ISG mean, inflamed vs neighbouring uninflamed biopsy within patient (GCA Martin re-aligned, Kong, Parikh) -> `/data/antxr2/a1b/` |
+| `fig_assemble.py` | stacks panels with letters into `fig2` and `fig3` (SVG master, PNG preview) |
+| `mean_by_state.py` | 3b: ANTXR2 mean by state in IBDverse ileal epithelium, donor-level tests -> `fig2/tables/2d_mean_by_state.csv` |
+| `a1b_paired.py` | A1b, 3c: ANTXR2 and ISG mean, inflamed vs neighbouring uninflamed biopsy within patient (GCA Martin re-aligned, Kong, Parikh) -> `/data/antxr2/a1b/` |
 
-Captions and method notes: `story/fig2_captions.md`.
+Captions and method notes: `story/fig2_captions.md`, `story/fig3_captions.md`.
 
 ## Bracq / growth-axis tests (`/data/antxr2/bracq/`)
 
 | Script | Makes |
 |---|---|
-| `bracq_tests.py` | tests 5-7 of the STORY.md 3.4 plan (`robust`, `growth`, `fetal_extract`, `fetal`), plus `genes` (every gene vs the Wnt sets) and `null` (random genes x random programs) |
+| `bracq_tests.py` | tests 5-7 of the A8 / A9 plan (`git show acc0062:story/STORY.md`) (`robust`, `growth`, `fetal_extract`, `fetal`), plus `genes` (every gene vs the Wnt sets) and `null` (random genes x random programs) |
 | `bracq_genes_plot.py`, `bracq_null_plot.py` | the two diagnostic figures -> `bracq/panels/` |
 
 Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
@@ -102,13 +102,13 @@ Tests 1-3 use `program_landscape_ref_memento.py estimate / compare`.
 | `program_landscape_differentiation.py` | growth axis, matched-gene ladder (stem vs other populations; within-population maturation quartiles); `ANTXR2_LANDSCAPE=gca_re` for the re-aligned GCA |
 | `program_landscape_cycling.py` | growth axis, cycle / growth quartiles vs matched genes; `--all-pops` with `ANTXR2_LANDSCAPE=gca_re ANTXR2_LANDSCAPE_RUN=ref` gives the GCA TA replication |
 
-## Still-owed checks (2026-11-29)
+## Robustness checks, airway and blood stimulation, mechanism (run 2026-11-29)
 
 | Script | Covers |
 |---|---|
 | `fig2_modules.py` | A2: programs -> modules (score co-movement in IBDverse fibroblasts), pre-specified module bar -> `fig2/tables/2_module*.csv` |
 | `shared_axis.py` | composition-axis stratification (`strat`), peer-relative state change (`peer`, A1), within-cell rank (`rank`) -> `/data/antxr2/shared_axis/` |
-| `htec_epithelium.py` | 3.3: airway epithelium (HTEC) stimulated vs control contrasts and within-condition rank |
+| `htec_epithelium.py` | 2e: airway epithelium (HTEC) stimulated vs control contrasts and within-condition rank |
 | `kang_pbmc_ifnb.py` | Figure 3: PBMC cell types, IFN-beta vs control (Kang 2018, GSE96583), means -> `/data/antxr2/kang/` |
 | `keratinocyte_ifn.py` | A7: keratinocytes IFN-alpha vs IFN-gamma (GSE36287) -> `/data/antxr2/keratinocyte_ifn/` |
 | `triana_organoids.py` | A5: ileal organoids + astrovirus (GSE171620) -> `/data/antxr2/triana/` |

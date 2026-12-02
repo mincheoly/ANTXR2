@@ -3,7 +3,7 @@ fig2d_coupling_donors.py and fig3_means.py). Still writes 2e_ifn_coupling_IH.csv
 
 Was Figure 2e: with inflammation, ANTXR2's interferon coupling rises in progenitor,
 proliferating-stem and villus enterocytes, and its level rises within the same
-patient (story 3.2: governing coupling test, D1; and A1b).
+patient (notes/evidence/epithelium.md: governing coupling test, D1; and A1b).
 
   left   IBDverse ileum, change in ANTXR2's rho with each of the 5 non-TF IFN
          programs, CD inflamed minus healthy (memento, donor bootstrap 2,000 draws,
