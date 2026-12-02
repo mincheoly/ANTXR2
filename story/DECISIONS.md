@@ -107,6 +107,11 @@ the bottom and say what replaced it. Evidence files are in `notes/evidence/`.
     (observation, then the test of sufficiency; continuous with 2d;
     stimulation first would invite reading the in vivo rise as
     interferon-driven, which the data do not show).
+  - Figure 1 is 1a–b. Its old 1c–d were folded in (user 2026-11-23: move
+    1c–d to Figure 2, the matched-gene gradient to Extended Data): the
+    IBDverse UMAP is step 1 of 2a, the ileal crypt-to-surface level is 3b;
+    the rectum sub-panel and the matched-gene ladder are Extended Data
+    (growth axis).
   - Extended Data: type I vs IFN-γ association (`figED_typeI`), fibroblast
     IFN in every state (`fig2c_fib_ifn`), skin scatter, matched-gene count.
   - Every panel that shows a change is box + strip, one point per donor or

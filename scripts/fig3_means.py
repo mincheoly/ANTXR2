@@ -5,7 +5,7 @@ fig2e_inflammation.py), redrawn.
 
   fig3_mean_by_state  one point per donor: ANTXR2 pooled CP10k in the donor's cells
                       of each ileal absorptive-lineage population (>= 20 cells;
-                      fig1cd_row.donor_values, as in Figure 1d), IBDverse healthy /
+                      fig1cd_row.donor_values, the values of the old Figure 1d), IBDverse healthy /
                       CD uninflamed / CD inflamed (pastel one-hue teal ramp, light ->
                       dark; ordinal palette validated). Log2 axis. Printed above each
                       population: inflamed / healthy ratio of donor means, bold when

@@ -8,6 +8,16 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-02
 
+- Figure 1 is 1a–b (user: "for Figure 1c-d I believe that was folded into
+  other figures"; checked): the IBDverse UMAP is step 1 of 2a, the ileal
+  crypt-to-surface level is 3b (same populations and donor values, by state),
+  and the rectum sub-panel with the matched-gene ladder is Extended Data, as
+  decided on 2026-11-23. `fig1_assemble.py` now stacks 1a and 1b only
+  (7.2 × 10.3 in); the 1c–d captions moved to
+  `notes/history/fig1_caption_drafts.md`; S1 is Extended Data.
+- The claim's Figure 3 sentence (user): "Exogenous stimulation shows why"
+  became "Exogenous stimulation is consistent with this co-expression with
+  interferon programs"; the arc's Figure 3 item says the same.
 - Repository reorganized so the current state is in one place
   (user: "STORY.md should only be the most up to date story, everything else
   should go elsewhere"):

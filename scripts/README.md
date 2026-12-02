@@ -21,9 +21,9 @@ Interpreters: the Figure 1 rebuild and the re-alignment use
 | `fig1_panels.py` | shared style, `save()` (SVG + PNG), panel letters. Its own `main()` is the superseded a–e layout |
 | `fig1a_dots.py` | 1a: body pictogram + tissue × cell-group dot plot |
 | `fig1b_collagen.py` | 1b: fibroblast ANTXR2 and COL6/ANTXR2 by organ; `--within` gives the D4 within-atlas ranks (`tables/1b_within_atlas.csv`) |
-| `fig1cd_row.py` | IBDverse UMAP + crypt-to-surface boxes (story: 2a and the mean-by-state readout) |
+| `fig1cd_row.py` | the old 1c–d row (IBDverse UMAP + crypt-to-surface boxes), now not in Figure 1; its `donor_values()` feeds 3b, the rectum boxes are an Extended Data candidate |
 | `fig1_s1_calibration.py` | S1: counting-mode calibration |
-| `fig1_assemble.py` | stacks panel SVGs into `panels/fig1.{svg,png}` |
+| `fig1_assemble.py` | stacks panel SVGs into `panels/fig1.{svg,png}` (rows 1a, 1b; `FIG1_ROWS` to change) |
 
 Which counts each analysis reads, and what is still exon-only: `notes/evidence/counting_mode_audit.md`.
 

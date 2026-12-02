@@ -39,9 +39,10 @@ Re-alignment is a method, not a result. Audit:
 > pathology was attributed to, the programs ANTXR2 co-varies with point
 > not to collagen but to interferon, consistently across gut datasets. In gut
 > epithelium, ANTXR2 tracks interferon tone and inflammation. Exogenous
-> stimulation shows why: ANTXR2 is a **weak**, **type I**,
-> **cell-type-dependent** interferon-stimulated gene, and in fibroblasts the
-> induction is **human-only**. What sets which cells respond is open: a
+> stimulation is consistent with this co-expression with interferon programs:
+> ANTXR2 is a **weak**, **type I**, **cell-type-dependent**
+> interferon-stimulated gene, and in fibroblasts the induction is
+> **human-only**. What sets which cells respond is open: a
 > STAT1/STAT2-bound intronic element matches the blood responders but not the
 > airway ones, and no non-STAT interferon factor fits both (Extended Data).
 
@@ -65,7 +66,8 @@ The qualifiers are measurements, not hedges, and belong in the abstract.
 3. **Figure 3: what raises ANTXR2's level, between conditions.** In vivo, the
    level is higher in inflamed gut epithelium, across donors and within the
    same patient. In vitro, interferon raises it weakly, through type I, in
-   some cell types and not others, and in fibroblasts only in human.
+   some cell types and not others, and in fibroblasts only in human:
+   consistent with the co-expression with interferon programs in Figure 2.
    Physiologic state comes first: it continues 2d, and stimulation first
    would invite reading the in vivo rise as interferon-driven, which the data
    do not show.
@@ -83,14 +85,16 @@ no planned-contrast exemption: its IFN claims need selection-aware evidence
 ## Figure 1: expression is broad; fibroblasts, because of collagen
 
 Scripts `scripts/fig1_*.py`; panels `/data/antxr2/fig1/panels/`; assembled by
-`fig1_assemble.py` (rows 1a, 1b, 1c–d); captions `story/fig1_captions.md`.
+`fig1_assemble.py` (rows 1a, 1b); captions `story/fig1_captions.md`. The gut
+dataset and the crypt-to-surface level are shown where they are used: the
+IBDverse UMAP is step 1 of 2a, and ANTXR2 by ileal absorptive population is
+3b (healthy alongside CD uninflamed and inflamed).
 
 | Panel | Shows | Status |
 |---|---|---|
 | 1a | Body pictogram + Tabula Sapiens tissue × cell-group dot plot (28 tissues × 6 groups, 10x 3′ v3, donor-equal weight). ANTXR2 in every tissue and group; within-group range 5–12× (stromal, endothelial, myeloid, lymphoid), 14× neural, 125× epithelial. Detected in 140 of 153 TS cell types. | [have] |
 | 1b | Fibroblast ANTXR2 and COL6/ANTXR2 by organ (19 organs, intron-inclusive scale). | [have] |
-| 1c–d | IBDverse UMAP (the gut dataset), and ANTXR2 by crypt-to-surface population in healthy ileum and colon. Drawn and assembled; whether Figure 1 keeps them is open (OPEN.md). | [have]; placement open |
-| S1 | Counting-mode calibration: intron counting inflates long genes, by cell type. | [have] |
+| S1 | Counting-mode calibration: intron counting inflates long genes, by cell type (Extended Data). | [have] |
 
 **The Figure 1 → 2 hinge (1b).** On COL6/ANTXR2, gingiva is 3.7× the median
 organ (60) and skin 2.4× (39), ranks 1 and 2 of 19. The two HFS-involved
@@ -202,7 +206,7 @@ patient; pastel palette, colour by meaning. Evidence:
 | Counting-mode calibration (S1) | `fig1_s1_calibration.py` | drawn |
 | The 118-program landscape and its goblet / myeloid supplement | `fig2b_landscape.py`; caption draft in `notes/history/fig2_caption_drafts.md` | drawn (old style) |
 | Contamination controls; ECM-role control genes; per-dataset reliability | `notes/evidence/fibroblasts.md` | numbers |
-| Growth axis: crypt growth tilt, GCA TA replication, independence from IFN; the Bracq tests as a negative result (D2) | `notes/evidence/growth_axis_bracq.md` | numbers |
+| Growth axis: ANTXR2 along the crypt-to-surface axis in ileum and rectum (`fig1cd_row.py`, right half of `fig1cd`) and the matched-gene ladder; crypt growth tilt, GCA TA replication, independence from IFN; the Bracq tests as a negative result (D2) | `notes/evidence/growth_axis_bracq.md` | crypt-to-surface boxes drawn (old style); rest numbers |
 | Mechanism, negative: r9 in blood and airway single-cell ATAC, the locus-wide scan, the non-STAT factor test, +14.6 kb fits airway only (D10) | `notes/evidence/mechanism.md` | numbers |
 
 Not yet assembled (OPEN.md).

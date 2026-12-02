@@ -14,13 +14,11 @@ dated line in `notes/LOG.md`. Closed analyses (A1–A11) are indexed in
 
 ## Figures
 
-- **Figure 1, panels c–d.** The IBDverse UMAP and the crypt-to-surface level
-  boxes (`fig1cd`) are drawn and in the assembled Figure 1, but the
-  three-figure plan does not place them: the UMAP also appears inside 2a, and
-  1d is the healthy-state level that 3b builds on. Keep, move or drop.
 - **Figure 1, leftover titles.** 1a's body-wide label placement, and
   `fig1_panels.py`'s own `main()` (the a–e layout of 2026-11-22, superseded
   by `fig1_assemble.py`), still carry in-panel titles.
+- **Figure 1 size.** Assembled from 1a + 1b it is 7.2 × 10.3 in: wider
+  than Figures 2–3 (7.0 in) and taller than a page.
 - **Palette.** The pastel theme is applied to Figure 3 only. Figures 1–2 are
   not switched; the 2c heatmap would need a pastel diverging scale.
 - **Figure 3 significance marks.** "k/n up" per box vs stars: not settled.
@@ -33,14 +31,6 @@ dated line in `notes/LOG.md`. Closed analyses (A1–A11) are indexed in
 - **Script names.** Panel scripts keep older letters (`fig2f_htec.py` writes
   2e; `fig2d_epi_mean.py` writes `figED_typeI`; `fig2c_fib_ifn.py` writes an
   Extended Data panel). Rename, or leave as is.
-
-## Wording
-
-- **The claim's "Exogenous stimulation shows why".** Figure 3 states that the
-  in vivo rise is not shown to be interferon-driven (the ANTXR2 rise does not
-  track the ISG rise; no type I stimulation of human gut epithelium). The
-  claim's "shows why" may read stronger than that. Align it, for example to
-  "shows that interferon can raise it".
 
 ## Future work (Discussion; not for submission, D9)
 

@@ -1,8 +1,9 @@
 """Stack the Figure 1 panels into one figure (user 2026-11-23).
 
 Rows, top to bottom: 1a (body + Tabula Sapiens dot plot), 1b (fibroblast
-collagen / ANTXR2 by organ), 1c+1d (IBDverse UMAP; ANTXR2 along the
-crypt-to-surface axis in both intestines).
+collagen / ANTXR2 by organ). The old 1c-d row (`fig1cd`) was folded into
+other figures (UMAP -> 2a, ileal crypt-to-surface level -> 3b); add it back
+with FIG1_ROWS=fig1a_dots,fig1b_collagen,fig1cd.
 
 The master is SVG: each panel's SVG is nested inside one outer <svg> at a y
 offset, with its ids prefixed so clip paths from different panels cannot
@@ -17,7 +18,7 @@ from PIL import Image
 
 import os
 PAN = Path(os.environ.get("FIG1_PANELS", "/data/antxr2/fig1/panels"))
-ROWS = os.environ.get("FIG1_ROWS", "fig1a_dots,fig1b_collagen,fig1cd").split(",")
+ROWS = os.environ.get("FIG1_ROWS", "fig1a_dots,fig1b_collagen").split(",")
 OUT = PAN / os.environ.get("FIG1_OUT", "fig1")
 SURF = (252, 252, 251)
 

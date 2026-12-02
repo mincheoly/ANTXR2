@@ -40,7 +40,7 @@ villus enterocytes.
 
 **Caption notes.** IBDverse ileum, one point per donor (≥ 20 cells): ANTXR2
 pooled CP10k over the donor's cells in each absorptive-lineage population
-(as in Figure 1d), healthy / CD uninflamed / CD inflamed; box + strip, log2
+(`fig1cd_row.donor_values`), healthy / CD uninflamed / CD inflamed; box + strip, log2
 axis. Printed: inflamed / healthy ratio of donor means, bold when q < 0.05
 (donor bootstrap 10,000 draws, BH over 7 populations; `mean_by_state.py`):
 LGR5hi 1.0×, stem MKI67 1.2×, prog MKI67 1.2×, prog crypt OLFM4hi 1.0×,

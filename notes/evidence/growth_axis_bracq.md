@@ -11,7 +11,8 @@ end. It is lowest in the most proliferative populations and co-varies
 populations, whether or not the cells are dividing. One gradient, seen in
 three readouts:
 
-1. **Mean level** (Fig 1d boxes, `scripts/fig1cd_row.py`; healthy ileum,
+1. **Mean level** (boxes of the old Fig 1d, now 3b and Extended Data;
+   `scripts/fig1cd_row.py`; healthy ileum,
    donor-median CP10k):
 
    | stem LGR5hi | stem MKI67 | prog OLFM4int MKI67 | prog crypt OLFM4hi | prog/prec OLFM4hi | prog/prec OLFM4lo | top villus |
