@@ -20,7 +20,9 @@ Panel letters in an entry are those of its date.
   Adapted: the suggested "ANTXR2 among canonical ISGs" panel does not fit
   (the screen is over programs for one gene, and ANTXR2's ρ with the IFN
   score is 0.2–0.33, far below ISGs'); proposed instead a positive-control
-  screen (A13). Softened: "every published ANTXR2 comparison is partly IFN
+  screen (A13), then closed it unrun (user: the controls already shown
+  suffice, chiefly 2c, where the canonical ISGs correlate with each other).
+  Softened: "every published ANTXR2 comparison is partly IFN
   tone" (our own in vivo rise is not shown to be IFN-driven). Not re-opened:
   Interferome (D9); a PubMed check is owed for the novelty sentence.
 - Figure S3 (D17; user: MX1 removed too early, belongs in S3): canonical ISGs

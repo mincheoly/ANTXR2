@@ -1,4 +1,4 @@
-# Analyses A1–A12: index
+# Analyses A1–A13: index
 
 The numbered analyses cited across the story, scripts and notes, with their
 outcome and where the detail lives. Open ones are tracked in `story/OPEN.md`.
@@ -19,3 +19,4 @@ Panel letters in "Unlocks" are those of the time (before D12).
 | A10 | Second airway IFN-β experiment (Bejjani 2026): means by cell type, r9 accessibility | 3a, 3d, mechanism (now 3d) | Done | `stimulation.md`, `mechanism.md` |
 | A11 | Mechanism, last try: locus-wide element scan; non-STAT interferon factors | mechanism (Extended Data) | Done: both negative; search closed (D10) | `mechanism.md` |
 | A12 | Re-alignment beyond GCA small intestine | 1b, D4, 2b | Owed; user decision first | `story/OPEN.md`, `counting_mode_audit.md` |
+| A13 | Positive-control screen: the 2a test on genes whose program is known | screen credibility | Closed, not run (user, 2026-12-02: "we basically provide so many controls, mainly the heatmap where the canonical ISGs obviously correlate with each other"); 2c carries the known-biology check | `story/STORY.md` (arc) |

@@ -91,6 +91,11 @@ funnel, not the claim; the claims about level rest on the stimulation data.
   of 113 non-TF programs, 6 reach the 90th matched-gene percentile in both gut
   datasets, 3 of them interferon programs (the other 3 IL-27, IL-10,
   complement); the IFN set ranks 1, 2, 4, 7 and 9 by the lower of the two.
+- **Known biology recovered: 2c.** The canonical ISGs correlate with each
+  other (within-block median +0.32), as do the collagens (+0.36) and the
+  coagulation genes (+0.28); ANTXR2's row joins the ISG and coagulation
+  blocks, not the collagens. That is the screen's positive control; no
+  separate positive-control screen is run (A13 closed).
 - **Methods, not caveats.** The matched-gene design, the contamination checks,
   the anchor-number sensitivity and the reliability estimates are methods
   (Extended Data). The main text states each result in its register and does
