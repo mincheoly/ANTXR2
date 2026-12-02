@@ -8,6 +8,15 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-02
 
+- Skeletal muscle added to 1b, not highlighted (D15; user: "be honest and
+  include it in 1b"). `fig1_tables.fib_rows` now keeps Tabula Sapiens muscle
+  "mesenchymal stem cell" (the muscle's fibroblasts); 1b has 20 organs. Muscle
+  is rank 8 on COL6/ANTXR2 (1.12×), 3rd on ANTXR2. Knock-on numbers: median
+  organ 16.3 → 16.4; small intestine rank 11 (0.99×), large intestine 13
+  (0.97×); D4 Tabula Sapiens skin 2.4×, small intestine 0.93× (12 of 18),
+  large intestine 0.57× (last of 18). Caption fix: skin's ANTXR2 rank in
+  Tabula Sapiens read 15/17 but was 14/17; it is 15/18 now. All other organ
+  rows unchanged (diffed). Figure 1 reassembled.
 - Skeletal muscle for 1b (user: muscle interstitial fibroblasts contribute
   to contractures). Tabula Sapiens muscle FAPs (5 donors, labelled
   "mesenchymal stem cell", so 1b's filter drops them) would sit 8th of 20 on

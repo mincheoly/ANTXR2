@@ -35,7 +35,7 @@ consistent with HFS skin and gum pathology.
 - One slot per organ = mean over datasets of donor-equal dataset means
   (geometric for the ratio); 95% CI from resampling donors within each dataset
   (2,000 draws); capped bars. Fold labels on COL6/ANTXR2 = organ / median organ
-  (median organ 16.3; no median line is drawn).
+  (median organ 16.4; no median line is drawn).
 - COL6/ANTXR2 = (COL6A1+COL6A2+COL6A3) / ANTXR2, per-donor pooled UMI ratio.
 - All values on the intron-inclusive scale. GCA small-intestine fibroblasts
   (5 of 7 donors) and one gingiva donor (GSM5005046, 1 of 24) use their own
@@ -46,12 +46,18 @@ consistent with HFS skin and gum pathology.
   libraries; ANTXR2 +0.61 / +0.73 / +0.26 log2 for 3′ v2 / 3′ v3 / 5′, from
   46 / 3 / 15 libraries; COL6A1–3 −0.04 to −0.50) and shown as hollow source
   dots (an organ's dot is hollow when most of its donors are converted).
-- Fold labels: gingiva 3.7×, skin 2.4× the median organ (median 16.3).
+- Fold labels: gingiva 3.7×, skin 2.4× the median organ (median 16.4).
 - Red = HFS involvement fixed a priori (skin, gingiva / oral mucosa, small and
   large intestine). The ratio tracks the skin and gum involvement, not the
   intestinal one; intestines stay red on purpose (honest reading).
+- Skeletal muscle = Tabula Sapiens muscle "mesenchymal stem cell": the
+  muscle's interstitial fibroblasts (fibro-adipogenic progenitors; PDGFRA in
+  92% of cells, DCN in 100%), abdominal wall and pelvic diaphragm, 5 donors.
+  Tabula Sapiens names no muscle population "fibroblast". Not highlighted:
+  contractures are a core HFS feature, but which fibroblasts cause them is
+  not known (D15).
 - The panel claims consistency with known HFS biology only, not collagen biology
-  (user). ANTXR2 alone ranks the HFS tissues low (skin 15/17 in Tabula Sapiens,
+  (user). ANTXR2 alone ranks the HFS tissues low (skin 15/18 in Tabula Sapiens,
   gingiva 6/6 in GCA); COL6/ANTXR2 ranks both first within each atlas.
 
 ## S1 (Extended Data) — `scripts/fig1_s1_calibration.py` -> `panels/figS1_calibration.{svg,png}`

@@ -30,8 +30,8 @@ the bottom and say what replaced it. Evidence files are in `notes/evidence/`.
     re-aligned reads, the rest converted (`fig1b_collagen.py --within` ->
     `fig1/tables/1b_within_atlas.csv`; 2026-11-29 audit, replacing an
     all-released version that put small intestine last at 0.91×).
-  - Tabula Sapiens: skin 2.5×; small intestine 0.94× (11 of 17); large
-    intestine 0.58× (last of 17).
+  - Tabula Sapiens: skin 2.4×; small intestine 0.93× (12 of 18); large
+    intestine 0.57× (last of 18). With skeletal muscle (D15), 5th of 18, 1.16×.
   - Wording caveat: the ratio's link to HFS rests on two tissues (skin,
     gingiva). The hinge is motivation for looking at programs, not evidence;
     word it as an observation.
@@ -117,6 +117,23 @@ the bottom and say what replaced it. Evidence files are in `notes/evidence/`.
   - Every panel that shows a change is box + strip, one point per donor or
     patient (user 2026-11-30; dataviz skill; state ramp validated as an
     ordinal palette).
+- **D15. Skeletal muscle in 1b, not highlighted** (user, 2026-12-02: "be
+  honest and include it in 1b"; not highlighted, user and Claude agree).
+  - Why include: contractures are among the most common HFS features, and
+    muscle interstitial fibroblasts are the main source of collagen VI in
+    muscle (Zou 2008). Tabula Sapiens labels them "mesenchymal stem cell",
+    so the "fibroblast" label filter had left muscle out. Its placement
+    (rank 8 of 20, 1.12× the median) neither helps nor hurts the hinge.
+  - Why not highlighted: the accent marks HFS involvement fixed a priori
+    (skin, gingiva, intestine, the defining lesion sites). Which cells
+    drive HFS contractures (periarticular tissue, capsule, skin, muscle) is
+    not established, and post-mortem hyaline deposits are reported in many
+    tissues, so a deposits criterion would light up much of the panel.
+  - Scope of the label fix: muscle only. Other Tabula Sapiens stromal types
+    that are fibroblast-like by markers but have their own identity are not
+    added: ovarian stroma (3 donors), adipose stromal cells (5; Fat is
+    already in 1b), keratocytes (3), adventitial cells (lung 3, salivary 2),
+    ear stroma (2), and single-donor types.
 - **Figure conventions** (user):
   - No titles or subtitles inside panels; titles and method notes live in
     `story/fig*_captions.md` (2026-11-23).

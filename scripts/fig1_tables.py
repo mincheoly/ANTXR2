@@ -123,8 +123,18 @@ def fig1a(u):
 
 
 def fib_rows(u):
-    """Fibroblast populations by tissue, tagged with comparability class."""
-    ts = u[(u.atlas == "tabula_sapiens") & (u.assay == "10x 3' v3") & u.cell_type.str.contains("fibroblast")
+    """Fibroblast populations by tissue, tagged with comparability class.
+
+    Tabula Sapiens: cell types labelled "...fibroblast...", plus skeletal-muscle
+    "mesenchymal stem cell" (user 2026-12-02, D15). These are the muscle's
+    fibroblasts (fibro-adipogenic progenitors; PDGFRA in 92% of cells, DCN 100%);
+    TS has no muscle cell type with "fibroblast" in its name, so without them
+    muscle is absent. Other stromal types that are fibroblast-like by markers
+    but carry their own identity (ovarian stroma, keratocytes, adventitial cells,
+    adipose stromal cells) are not added."""
+    fib_label = u.cell_type.str.contains("fibroblast")
+    muscle_fap = (u.x1 == "Muscle") & (u.cell_type == "mesenchymal stem cell")
+    ts = u[(u.atlas == "tabula_sapiens") & (u.assay == "10x 3' v3") & (fib_label | muscle_fap)
            & (u.x0 == "Stromal")].assign(group=lambda d: d.x1.str.replace("_", " ").str.capitalize(), cls="intron")
     gca = u[(u.atlas == "gca_healthy") & u.x1.isin(ADULT) & (u.x3 == "Fibroblast")] \
         .assign(group=lambda d: d.tissue.str.replace("_", " ").str.capitalize(), cls="exon")

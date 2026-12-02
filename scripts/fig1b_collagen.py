@@ -3,7 +3,7 @@ per organ. The panel's claim is only that the atlas data are consistent with kno
 HFS biology (user: "not arguing for collagen biology"); no other collagen is shown.
 
 Organs on the x axis, sorted by COL6/ANTXR2. Rows: ANTXR2 CP10k (receptor alone
-does not single out HFS tissues: skin ranks 15/17 in Tabula Sapiens, gingiva 6/6
+does not single out HFS tissues: skin ranks 15/18 in Tabula Sapiens, gingiva 6/6
 in GCA); COL6A1+A2+A3 / ANTXR2 (both HFS tissues on top). Ratio = per-donor pooled
 UMI ratio. Each organ pools its datasets:
 value = mean of the dataset means (geometric for the ratio), so a dataset with
@@ -46,7 +46,7 @@ ROWS = [("antxr2", False, "ANTXR2, CP10k"), ("ratio", True, "COL6 / ANTXR2")]
 ATLAS = {"tabula_sapiens": "Tabula Sapiens", "ibdverse": "IBDverse", "gca_healthy": "Gut Cell Atlas",
          "skin_fibroblast": "Dermal atlas"}
 ORGAN = {"IBDverse ileum": "Small intestine", "IBDverse rectum": "Large intestine", "Skin (dermal atlas)": "Skin",
-         "Oral mucosa": "Gingiva / oral"}
+         "Oral mucosa": "Gingiva / oral", "Muscle": "Skeletal muscle"}
 SOURCES = ["tabula_sapiens", "ibdverse", "gca_healthy", "skin_fibroblast"]
 HFS = {"Skin", "Gingiva / oral", "Small intestine", "Large intestine"}
 MIN_DONORS = 2

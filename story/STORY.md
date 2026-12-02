@@ -93,13 +93,16 @@ IBDverse UMAP is step 1 of 2a, and ANTXR2 by ileal absorptive population is
 | Panel | Shows | Status |
 |---|---|---|
 | 1a | Body pictogram + Tabula Sapiens tissue × cell-group dot plot (28 tissues × 6 groups, 10x 3′ v3, donor-equal weight). ANTXR2 in every tissue and group; within-group range 5–12× (stromal, endothelial, myeloid, lymphoid), 14× neural, 125× epithelial. Detected in 140 of 153 TS cell types. | [have] |
-| 1b | Fibroblast ANTXR2 and COL6/ANTXR2 by organ (19 organs, intron-inclusive scale). | [have] |
+| 1b | Fibroblast ANTXR2 and COL6/ANTXR2 by organ (20 organs, intron-inclusive scale; skeletal muscle not highlighted, D15). | [have] |
 | S1 | Counting-mode calibration: intron counting inflates long genes, by cell type (Extended Data). | [have] |
 
 **The Figure 1 → 2 hinge (1b).** On COL6/ANTXR2, gingiva is 3.7× the median
-organ (60) and skin 2.4× (39), ranks 1 and 2 of 19. The two HFS-involved
-intestinal sites sit at the median: small intestine 16.3 (rank 10, 1.00×),
-large intestine 16.0 (rank 12, 0.98×). That is the precise sense in which gut
+organ (60) and skin 2.4× (39), ranks 1 and 2 of 20. The two HFS-involved
+intestinal sites sit at the median: small intestine 16.3 (rank 11, 0.99×),
+large intestine 16.0 (rank 13, 0.97×). Skeletal muscle, the one contracture
+tissue with comparable fibroblast data, sits with them (18.5, rank 8, 1.12×);
+it is shown but not highlighted, because the cells behind HFS contractures
+are not known (D15). That is the precise sense in which gut
 is "unrevealing": the ratio that fits skin and gingiva says nothing about the
 gut, so we asked what else ANTXR2 co-varies with there. It holds within single
 datasets too (D4).

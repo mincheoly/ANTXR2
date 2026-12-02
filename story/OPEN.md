@@ -37,13 +37,9 @@ Whole-cell candidates:
 
 Skeletal muscle (interstitial fibroblasts are the main source of collagen VI in
 muscle, Zou 2008; COL6 myopathies present with contractures):
-- **Tabula Sapiens, on disk.** TS labels muscle fibroblasts (FAPs) "mesenchymal
-  stem cell", so 1b's `contains("fibroblast")` filter drops them. By markers
-  they are fibroblasts (PDGFRA in 92% of cells, DCN 100%). 5 donors, 22,058
-  cells (abdominal wall, pelvic diaphragm), 10x 3′ v3, intron-inclusive. On
-  the 1b scale (computed, not drawn): COL6/ANTXR2 18.5 (95% 14.4–23.7), 8th of
-  20 organs, 1.12× the median, beside the gut; ANTXR2 1.88 CP10k, 3rd of 20.
-  TS "tendon cell" in the same samples: 4 donors on 10x, 20–109 cells each,
+- **Tabula Sapiens: in 1b since 2026-12-02 (D15).** 5 donors, rank 8 of 20
+  on COL6/ANTXR2 (1.12× the median), 3rd on ANTXR2; not highlighted. TS
+  "tendon cell" in the same samples: 4 donors on 10x, 20–109 cells each,
   per-donor ratio 8.6–140; too few and too noisy to place.
 - **Kedlian et al. 2024** (Nat Aging; CELLxGENE "Human skeletal muscle ageing
   atlas"): intercostal muscle, "Fibroblasts and Schwann cells", whole cells,
@@ -61,11 +57,10 @@ muscle, Zou 2008; COL6 myopathies present with contractures):
 - Not suitable: GSE130646 (one person), GSE200487 (one patient per
   condition), GSE310921 (spatial).
 
-Decision owed: which contracture tissues go into 1b. Muscle from Tabula
-Sapiens needs no download (fix the filter, rebuild 1b). Synovium, the single
-enthesis donor, Kedlian and the CP set each need a go-ahead (D6). Any added
-tissue stays outside the a priori HFS accent set. Alternative: state the
-gap in the caption.
+Decision owed: whether to add more contracture tissue to 1b beyond Tabula
+Sapiens muscle. Synovium, the single enthesis donor, Kedlian and the CP set
+each need a go-ahead (D6). Any added tissue stays outside the a priori HFS
+accent set (D15). The caption can name tendon and joint as the gap.
 
 ## Figures
 
