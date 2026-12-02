@@ -97,7 +97,7 @@ the bottom and say what replaced it. Evidence files are in `notes/evidence/`.
     HTEC coupling by stimulus. Message: interferon coupling is present in
     fibroblasts in every state and appears in epithelium when interferon is
     present.
-  - Figure 3, what raises ANTXR2's level (means; 7.0 × 9.05 in): 3a
+  - Figure 3, what raises ANTXR2's level (means; 7.0 × 9.0 in): 3a
     study-design illustration (disease state in vivo, interferon added in
     vitro; lanes end in their panels; user 2026-12-01), 3b per donor by state,
     3c same patient (in vivo); 3d cultured cells by cell type then interferon,

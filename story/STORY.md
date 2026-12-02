@@ -156,7 +156,7 @@ Evidence: `notes/evidence/fibroblasts.md`, `notes/evidence/epithelium.md`.
 
 ## Figure 3: what raises ANTXR2's level
 
-7.0 × 9.05 in; `scripts/fig_assemble.py fig3`; captions
+7.0 × 9.0 in; `scripts/fig_assemble.py fig3`; captions
 `story/fig3_captions.md`. Means only (D7). Box + strip, one point per donor or
 patient; pastel palette, colour by meaning. Evidence:
 `notes/evidence/epithelium.md` (b–c), `notes/evidence/stimulation.md` (d–f).

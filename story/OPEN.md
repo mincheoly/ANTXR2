@@ -22,7 +22,7 @@ dated line in `notes/LOG.md`. Closed analyses (A1–A11) are indexed in
 - **Palette.** The pastel theme is applied to Figure 3 only. Figures 1–2 are
   not switched; the 2c heatmap would need a pastel diverging scale.
 - **Figure 3 significance marks.** "k/n up" per box vs stars: not settled.
-- **Figure 3 size.** 7.0 × 9.05 in, near the page limit.
+- **Figure 3 size.** 7.0 × 9.0 in, near the page limit.
 - **Figure 3 overlap.** Human dermal fibroblasts (Hagai) appear in both 3d
   and 3f.
 - **HTEC in 3d.** The 5 time points × 2 donors are not independent

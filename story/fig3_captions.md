@@ -4,7 +4,7 @@ Panel titles live here, not in the panels. Figure 3 is means only: what raises
 ANTXR2's level. Pastel palette (user 2026-12-01; `fig2b_landscape.py` P_*, checked
 with `scripts/validate_palette.py`): states teal (light → dark), control grey,
 type I interferon and the ISG score coral, IFN-γ blue, IFN-λ mustard, ANTXR2 and
-human violet. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 9.05 in): a study-design
+human violet. Layout (`scripts/fig_assemble.py fig3`, 7.0 × 9.0 in): a study-design
 illustration; b level by state | c same patient (in vivo); d cultured cells, by
 cell type then interferon; e blood cells of one pool | f human-only
 (`scripts/fig3_stim.py`; every plotted value in
