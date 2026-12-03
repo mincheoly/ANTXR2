@@ -81,6 +81,7 @@ section "Running it".
 | `fig3_means.py` | Figure 3b-c, in vivo: ANTXR2 per donor by state; same-patient inflamed vs uninflamed (box + strip) |
 | `figS3_isg.py` | Figure S3 (Extended Data, D17): canonical ISGs by interferon type (HTEC ciliated cells, keratinocytes) and MX1 vs ANTXR2 in the same donors by cell type; `table` builds the HTEC gene table from the h5ad |
 | `cytosig_ifn.py` | A14, reviewer response (not a figure): ANTXR2 in the CytoSig bulk compendium (per-profile log2FC, unit = study × cell condition × interferon class); tables to `/data/antxr2/cytosig/out/`, note `notes/evidence/cytosig_bulk.md`; run with `python -I` |
+| `mechanism_gas_isre.py` | A15: GAF (GAS) vs ISGF3 (ISRE) elements in the locus from the ChIP-Atlas, ENCODE and scATAC tables already in `/data/antxr2/mechanism/`, with the GSE43036 macrophage treatments; motif classes per element; -> `mechanism/gas_isre.csv` |
 | `fig3_stim.py` | Figure 3d cultured cells (`fig3_byifn`), 3e blood cells (`fig3_blood`), levels per donor (`3d_levels.csv`); 3f human-only (Hagai, Shaw); box + strip -> `fig2/tables/3_stim.csv` |
 | `palette.py` | the paper's colours by role (D16): ANTXR2, interferon types, disease state, control, background, HFS; sequential ramps; validation notes in the docstring. Panel scripts import roles, never hex |
 | `validate_palette.py` | colour checks for figure palettes (Python port of the dataviz skill's validator: lightness band, chroma, colour-blind separation, contrast; `--ordinal` for ramps) |

@@ -2,7 +2,7 @@
 
 What is still owed or undecided, as of 2026-12-02. Remove an item when it is
 settled: put the outcome in `story/STORY.md` or `story/DECISIONS.md`, and a
-dated line in `notes/LOG.md`. Closed analyses (A1–A14) are indexed in
+dated line in `notes/LOG.md`. Closed analyses (A1–A15) are indexed in
 `notes/evidence/analyses.md`.
 
 ## Analyses

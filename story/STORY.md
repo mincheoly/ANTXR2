@@ -322,6 +322,10 @@ Figure 3:
   lines; ANTXR2 ranks in the top ~9% of genes (MX1 5th). Also there: IFN-γ
   raises it in macrophages, and TNF raises it in fibroblasts (6 of 7, 1.6×),
   so don't call the in vivo rise interferon-driven.
+  Binding to go with the macrophage IFN-γ rise (A15): in primary human
+  macrophages IFN-γ-activated STAT1 binds the ANTXR2 promoter and a
+  myeloid-open upstream GAS element (−69 kb; GSE43036); it explains nothing
+  in epithelium (`mechanism.md`).
 - Blood: "not in T or B cells", not "not in lymphocytes" (NK cells are too
   sparse to call).
 - **Mechanism:** r9 explains the blood pattern only. Don't call it the

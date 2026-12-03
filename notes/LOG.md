@@ -8,6 +8,11 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-03
 
+- A15, last mechanism check (user): GAF vs ISGF3 elements. In GSE43036 human
+  macrophages IFN-γ-activated STAT1 binds the ANTXR2 promoter and r26 (−69 kb,
+  GAS motifs, myeloid-open), matching A14's macrophage IFN-γ rise; r9 is not
+  STAT1-bound there. Pre-set GAS-route criterion: no passer (r26 open in
+  airway epithelium). Kept in reserve with A14; mechanism wording unchanged.
 - A14 done (user go-ahead): CytoSig per-profile matrix downloaded (280 MB,
   `/data/antxr2/cytosig/`) and read for ANTXR2 (`scripts/cytosig_ifn.py`,
   `notes/evidence/cytosig_bulk.md`). Type I: fibroblasts up in 11 of 12

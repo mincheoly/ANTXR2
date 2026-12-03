@@ -128,3 +128,81 @@ cell-type dependence is open, and the paper says so. The tests that would settle
 CD14+ vs FCGR3A+ monocytes and fibroblasts ± IFN-β; CRISPRi of r9; a great-ape
 fibroblast or monocyte IFN stimulation) are future work for the Discussion,
 not planned for submission (user, 2026-11-29).
+
+## GAF (GAS) vs ISGF3 (ISRE) elements: a last quick check (2026-12-03)
+
+User, 2026-12-03, after A14: "a last quick check for ISGF3 vs GAS binding site
+in CHIP/ATAC data … it could be cell type specific or not". A14 found that
+IFN-γ raises ANTXR2 in monocytes / macrophages (21 of 31 units) and
+fibroblasts, but not in keratinocytes or airway epithelium.
+`scripts/mechanism_gas_isre.py` -> `mechanism/gas_isre.csv`.
+
+**What was used.** The data already on disk (ChIP-Atlas STAT1 / STAT2 / IRF9 /
+IRF1 peaks, ENCODE DNase, airway snATAC, PBMC scATAC). New: the treatments of
+the GSE43036 human macrophage ChIPs, read from GEO (Qiao et al. 2013; CD14+
+monocytes in M-CSF):
+- STAT1 rep1: A untreated, B IFN-γ 24 h, C LPS 3 h, D IFN-γ then LPS.
+- STAT1 rep2: B and D only.
+- IRF1: B; E = LPS 6 h; F = IFN-γ then LPS.
+
+These had been read as "untreated" because their titles name no treatment.
+
+**Motifs.** Motif classes were scanned ± 200 bp around each element:
+- GAS: JASPAR STAT1, MA0137.4, plus the consensus TTCnnnGAA.
+- ISRE: JASPAR STAT1::STAT2, MA0517.2, plus the core GAAAnnGAAA.
+
+**Criterion** (fixed before tabulating accessibility for the new classes; the
+candidate table's monocyte and keratinocyte columns had been seen on 2026-11-29).
+A GAS-route element must meet all four:
+1. STAT1-bound in both IFN-γ macrophage replicates and not in untreated cells.
+2. A GAS motif.
+3. ENCODE open ≥ 0.5 in CD14+ monocytes and in fibroblasts.
+4. ENCODE open < 0.5 in keratinocytes and bronchial epithelium.
+
+**Results.**
+- **IFN-γ-activated STAT1 binds the locus in primary human macrophages.**
+  - Two elements are bound in both IFN-γ replicates and not in untreated
+    cells:
+    - **r26, −69 kb:** intergenic, 17 kb upstream of ANTXR2's most 5′
+      annotated start and 41 kb from PRDM8. Peak score 0 → 385 / 117.
+    - **r33, −111 kb:** the PRDM8 promoter, so not ANTXR2-specific.
+  - The ANTXR2 promoter (r15) gains STAT1: 119 untreated → 455 / 287.
+  - The +14.4 kb element (r12, which contains the +14.6 kb airway element)
+    and −3.7 kb (r16) are bound in one IFN-γ replicate. Both carry strong
+    IRF1 peaks under IFN-γ (571, 621).
+- **r26 is a mixed element.**
+  - Motifs: GAS (7 JASPAR STAT1 sites, 1 consensus TTCnnnGAA) and two
+    STAT1::STAT2 sites.
+  - It is also STAT2-bound under type I, in Huh-7.5.
+  - Open in CD14+ monocytes (5 of 5) and fibroblasts (4 of 7); closed in
+    keratinocytes (0 of 2).
+  - Myeloid in blood: PBMC scATAC CD14+ 6.5 and FCGR3A+ 5.5 per million vs
+    CD4 T 0.7 and B 1.4; ENCODE lymphocytes 6 of 25.
+  - **But it is open in airway epithelium**: bronchial DNase 2 of 2; snATAC
+    ciliated 1.5, secretory 3.5 per million. **Criterion: no passer.**
+- **r9, the blood ISGF3 candidate, is not STAT1-bound in macrophages** under
+  IFN-γ, LPS or both, though open there (ENCODE 5 of 5).
+  - Its only binding is STAT1 / STAT2 under IFN-α in 2fTGH fibrosarcoma
+    cells.
+  - So r9 behaves as an ISGF3-only element and r26 as a GAF (and ISGF3)
+    element.
+- **Caveats.**
+  - Every type I STAT2 / IRF9 peak at the locus comes from a cell line
+    (Huh-7.5, K-562, 2fTGH, HepG2); no primary cell has a type I ISGF3 ChIP
+    peak here.
+  - Binding is not sufficient: IFN-γ STAT1 also binds r26 in Huh-7.5, while
+    Huh7 shows no ANTXR2 response to IFN-γ in CytoSig (one study, −0.02).
+
+**Reading.**
+- **What it adds.** For the macrophage IFN-γ response (A14, in reserve) there
+  is now a cell-type-matched binding observation: IFN-γ-activated STAT1
+  occupies the ANTXR2 promoter and an upstream, myeloid-open GAS element in
+  primary human macrophages. That supports direct STAT regulation there.
+- **What it does not explain.** The epithelial non-response: r26 is open in
+  airway epithelium, where IFN-γ does not raise ANTXR2. Accessibility again
+  fails to predict response, consistent with "accessibility, not occupancy"
+  (Leviyang 2021).
+- **Element classes.** They differ (r9 ISGF3-only, r26 GAF-capable), but
+  this is post hoc and rests on cell-line ISGF3 data.
+- **Status.** Kept with A14 in reserve. The mechanism statement in the story
+  (D10) is unchanged.
