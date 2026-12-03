@@ -6,6 +6,13 @@ under today's date whenever the story, a figure or a decision changes; keep
 (`git log --format='%h %ad %s' --date=short`) have the per-commit detail.
 Panel letters in an entry are those of its date.
 
+### 2026-12-03
+
+- CytoSig bulk interferon compendium scoped for the reviewer question (user:
+  not for the figures). ANTXR2 is not in CytoSig's released model; the
+  per-profile matrix (280 MB) holds 414 IFN profiles from 183 studies. A14
+  in `story/OPEN.md`; download awaits a go-ahead.
+
 ### 2026-12-02
 
 - Qualifier "type I" → "ISGF3 / type I-leaning", never "type I-specific"

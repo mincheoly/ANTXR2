@@ -10,6 +10,7 @@ dated line in `notes/LOG.md`. Closed analyses (A1–A11) are indexed in
 | # | Analysis | Unlocks | Status |
 |---|---|---|---|
 | A12 | Re-alignment beyond GCA small intestine (public reads, exon-only in use): other GCA organs for 1b / D4 (~121 libraries, ~5 TB raw, ~6–8 days on the same queue); dermal atlas (21 studies, mixed chemistries incl. MARS-seq and Seq-Well; several TB plus per-chemistry setup) | 1b, D4, 2b skin (Extended Data) | Owed; user decision before any download (D6). Parikh 2019 and HTEC are exon-only by decision, not owed |
+| A14 | CytoSig bulk compendium (Jiang 2021 Nat Methods; Mendeley 10.17632/4fyw6y3mg4, v3): ANTXR2 log2FC in every interferon profile, for the reviewer question "is ANTXR2 an ISG in bulk data?". Not for the figures (user, 2026-12-03). 414 IFN profiles from 183 studies (IFN-α 142, -β 99, -γ 154, -λ 19); mostly cell lines, monocytes / macrophages, Huh7; 12 fibroblast and few primary epithelial profiles; ~47 on U133A-family arrays that may lack an ANTXR2 probe. Read per study × cell type × interferon type (time points are not independent), with MX1 / IRF1 for scale and ANTXR2's percentile among all genes per profile. The released model (`signature.centroid`, on disk) omits ANTXR2 | Reviewer response | Owed; matrix `diff.merge.gz` 280 MB, needs a go-ahead (D6) |
 | — | *Optional:* Tabula Sapiens fibroblasts, pooled across tissues, as a third fibroblast dataset (intron-inclusive, like IBDverse). Check the cell count first | 2b | To do |
 
 ### Contracture tissues in 1b: tendon, joint, muscle (checked 2026-12-02)
