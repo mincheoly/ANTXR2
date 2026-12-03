@@ -85,20 +85,6 @@ accent set (D15). The caption can name tendon and joint as the gap.
 
 ## Wording
 
-- **IFN-γ statement vs public bulk data (A14; decision owed).** The story's
-  "not by IFN-γ, even at matching canonical ISG induction" (D18) rests on
-  three epithelial systems. CytoSig agrees for epithelium (keratinocytes 4 of
-  7 units down ≥ 1.2×, primary airway 2 of 2 down) but not for myeloid cells:
-  IFN-γ raises ANTXR2 in monocytes / macrophages (21 of 31 units, median
-  +0.30, not tracking ISGF3 targets) and in 4 of 6 fibroblast units. Options:
-  scope the γ clause to epithelium ("in epithelium, not by IFN-γ") and say
-  IFN-γ raises it in macrophages in public data; or reword the qualifier.
-  Detail: `notes/evidence/cytosig_bulk.md`.
-- **TNF in fibroblasts (A14).** In public fibroblast data TNF raises ANTXR2
-  (6 of 7 studies, median 1.6×) at least as much as type I interferon, three
-  of them without much ISG response; TGF-β1 lowers it (18 of 31 units). A
-  Discussion sentence is owed: interferon is one inducer, not the only one;
-  the inflamed-gut rise (3b, 3c) may have more than one driver.
 - **Novelty sentence.** No report of ANTXR2 / CMG2 as interferon-inducible was
   found in one web search (2026-12-02). The Interferome lookup stays dropped
   (D9); a PubMed search is owed before any "first" wording.

@@ -84,7 +84,8 @@ Spearman 0.55 (p = 0.002, 30 points); α and β only 0.23 (p = 0.34); all four
 Reading: the γ comparison in airway is at unequal ISGF3 strength; in
 keratinocytes it is at equal canonical ISG induction, and IFN-γ still does not
 raise ANTXR2. λ vs type I is not separated from strength. Hence "ISGF3 / type
-I-leaning", not "type I-specific" (D18). Kang NK cells: 3 → 15
+I-leaning", not "type I-specific" (D18), with the γ clause stated for
+epithelium, where every IFN-γ system here is (D19). Kang NK cells: 3 → 15
 ANTXR2 UMIs over 897 → 1024 cells pooled, 1 donor evaluable; not called.
 
 Wording: *type I IFN raises ANTXR2 in a cell-type-dependent way: in

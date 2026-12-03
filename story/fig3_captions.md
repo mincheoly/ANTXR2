@@ -67,7 +67,7 @@ patient × population the size of the ANTXR2 rise does not track the ISG rise
 ### d — Cultured cells, by cell type then interferon — `panels/fig3_byifn.{svg,png}`; values `tables/3d_levels.csv`
 
 **Title (draft).** Type I interferon raises ANTXR2 modestly, in some cell types
-and not others; IFN-γ does not.
+and not others; IFN-γ does not, in the epithelial cells tested.
 
 **Caption notes.** Levels, not fold changes (user 2026-12-01): ANTXR2 per donor
 under control and interferon, each experiment on its own axis in its own unit;

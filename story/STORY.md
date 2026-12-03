@@ -49,8 +49,9 @@ Re-alignment is a method, not a result. Audit:
 The qualifiers are measurements, not hedges, and belong in the abstract.
 "Weak": in the same Shaw experiment that puts ANTXR2 at +1.13 log2, MX1 is at
 +9.89. "ISGF3 / type I-leaning", not "type I-specific" (D18): raised by IFN-α
-and -β; not by IFN-γ, including where IFN-γ induced canonical ISGs as strongly
-as type I did (keratinocytes); IFN-λ, which also signals through ISGF3,
+and -β; in epithelium, not by IFN-γ, including where IFN-γ induced canonical
+ISGs as strongly as type I did (keratinocytes; every IFN-γ system here is
+epithelial, D19); IFN-λ, which also signals through ISGF3,
 induced the ISGF3 targets less than type I and did not raise ANTXR2
 detectably, so type I itself vs a strong ISGF3 response is not separated (S3). "Human-only" is measured in fibroblasts and is
 stated for them.
@@ -209,7 +210,9 @@ patient; colour by meaning, one palette for all figures (D16). Evidence:
   MX1 rises +4.3 to +8.9 log2 in the same donors (S3b).
 - **ISGF3 / type I-leaning.** α and β raise ANTXR2 in airway ciliated cells; γ and λ do not
   detectably (HTEC). IFN-γ lowers it in keratinocytes, and mouse colon
-  organoids show no rise. "γ does not raise it" rests on these 3 systems.
+  organoids show no rise. "γ does not raise it" rests on these 3 systems,
+  all epithelial, so it is stated for epithelium (D19). In public bulk data
+  IFN-γ raises ANTXR2 in macrophages (A14; kept for review, not the text).
 - **How strong each stimulus was (S3a).** Every arm was active. In HTEC
   ciliated cells IFN-γ induced its own targets (IRF1 5.8×, GBP1 4.8×, CIITA
   6.4×) but the ISGF3 targets only 1.5× (MX1; type I 9–11×); IFN-λ induced
@@ -219,8 +222,9 @@ patient; colour by meaning, one palette for all figures (D16). Evidence:
   comparison at equal canonical ISG induction is the keratinocytes (MX1 +1.54
   log2 under IFN-α, +1.39 under IFN-γ; ISG15 +1.64 / +1.54): IFN-γ lowers
   ANTXR2 there (0 of 3 up), and the mild IFN-α arm does not raise it
-  detectably. Wording (D18): *ISGF3 / type I-leaning: raised by type I
-  interferon; not by IFN-γ, even at matching canonical ISG induction; IFN-λ,
+  detectably. Wording (D18, D19): *ISGF3 / type I-leaning: raised by type I
+  interferon; in epithelium, not by IFN-γ, even at matching canonical ISG
+  induction; IFN-λ,
   which signals through the same ISGF3 complex but induced it more weakly
   here, did not raise it detectably. Whether ANTXR2 needs type I itself or
   only a strong ISGF3 response is open.*
@@ -306,9 +310,18 @@ Figure 3:
 - "Human-only" is stated for fibroblasts.
 - "Weak" is stated for mature mRNA (exon counts) against MX1 measured the same
   way.
-- **"ISGF3 / type I-leaning", never "type I-specific"** (D18; S3a): not γ,
-  even at matching canonical ISG induction; λ not tested at matching
-  strength.
+- **"ISGF3 / type I-leaning", never "type I-specific"** (D18; S3a): in
+  epithelium, not γ, even at matching canonical ISG induction; λ not tested
+  at matching strength.
+- **IFN-γ: say "in epithelium"** (D19). Every IFN-γ system here is
+  epithelial; public bulk data show IFN-γ raising ANTXR2 in macrophages.
+- **Reviewer reserve (A14, D19).** Kept out of the text, ready for review
+  (`notes/evidence/cytosig_bulk.md`): in the CytoSig bulk compendium type I
+  raises ANTXR2 in fibroblasts in 11 of 12 independent studies (~1.15×) and
+  in monocytes / macrophages, not in T / B cells, keratinocytes or cell
+  lines; ANTXR2 ranks in the top ~9% of genes (MX1 5th). Also there: IFN-γ
+  raises it in macrophages, and TNF raises it in fibroblasts (6 of 7, 1.6×),
+  so don't call the in vivo rise interferon-driven.
 - Blood: "not in T or B cells", not "not in lymphocytes" (NK cells are too
   sparse to call).
 - **Mechanism:** r9 explains the blood pattern only. Don't call it the
@@ -382,7 +395,8 @@ Figure 3:
    ~950×) and cell-type-dependently: in fibroblasts, ciliated airway cells,
    classical monocytes and dendritic cells, not in T or B cells, non-classical
    monocytes or airway secretory cells. The induction is ISGF3 / type
-   I-leaning: not by IFN-γ even at matching canonical ISG induction. In
+   I-leaning: in epithelium, not by IFN-γ even at matching canonical ISG
+   induction. In
    fibroblasts the induction is
    human-only among 10 species, despite a conserved protein.
 6. What sets which cells respond is open: no regulatory element or non-STAT

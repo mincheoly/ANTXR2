@@ -135,5 +135,5 @@ the cell lines are not.
 - **TNF.** In fibroblasts TNF raises ANTXR2 at least as much as type I
   interferon, partly without an ISG response.
 
-The wording consequences are in `story/OPEN.md` ("Wording"); the story is
-unchanged until decided.
+Decided (D19, 2026-12-03): the story's IFN-γ clause is stated for epithelium;
+this analysis stays out of the text and figures, ready for review.

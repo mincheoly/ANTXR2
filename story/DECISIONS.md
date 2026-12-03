@@ -169,6 +169,15 @@ the bottom and say what replaced it. Evidence files are in `notes/evidence/`.
   induction (keratinocytes), and IFN-λ, the other ISGF3 interferon, induced
   its targets more weakly than type I and did not raise ANTXR2 detectably,
   so type I itself vs a strong ISGF3 response is not separated.
+- **D19. IFN-γ clause stated for epithelium; CytoSig kept in reserve**
+  (user, 2026-12-03: "Keeping claims specific is probably good for this kind
+  of paper that mostly analyzes very broad datasets"; on A14: "not sure if
+  i would include it in the story, or just have in our back pocket").
+  "Not by IFN-γ" becomes "in epithelium, not by IFN-γ": all three IFN-γ
+  systems (HTEC airway, keratinocytes, mouse colon organoids) are
+  epithelial, and public bulk data show IFN-γ raising ANTXR2 in macrophages
+  (21 of 31 units). The CytoSig analysis (A14), its macrophage IFN-γ and
+  fibroblast TNF results stay out of the text and figures, ready for review.
 - **Figure conventions** (user):
   - No titles or subtitles inside panels; titles and method notes live in
     `story/fig*_captions.md` (2026-11-23).

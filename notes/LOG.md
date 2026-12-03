@@ -15,7 +15,10 @@ Panel letters in an entry are those of its date.
   macrophages up, T / B cells, keratinocytes and cell lines flat; ANTXR2 ranks
   in the top ~9% of genes, MX1 5th. IFN-γ lowers ANTXR2 in epithelium but
   raises it in macrophages (21 of 31 units); TNF raises it in fibroblasts
-  (6 of 7). Two wording items added to `story/OPEN.md`; story unchanged.
+  (6 of 7).
+- D19 (user): the IFN-γ clause reads "in epithelium, not by IFN-γ" (claim
+  paragraph, Figure 3 bullet and wording, guardrails, abstract, 3d title);
+  A14 kept in reserve for review, summarised in a STORY guardrail.
 
 ### 2026-12-02
 
