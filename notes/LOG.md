@@ -8,10 +8,14 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-03
 
-- CytoSig bulk interferon compendium scoped for the reviewer question (user:
-  not for the figures). ANTXR2 is not in CytoSig's released model; the
-  per-profile matrix (280 MB) holds 414 IFN profiles from 183 studies. A14
-  in `story/OPEN.md`; download awaits a go-ahead.
+- A14 done (user go-ahead): CytoSig per-profile matrix downloaded (280 MB,
+  `/data/antxr2/cytosig/`) and read for ANTXR2 (`scripts/cytosig_ifn.py`,
+  `notes/evidence/cytosig_bulk.md`). Type I: fibroblasts up in 11 of 12
+  independent studies (~1.15×, tracks ISGF3 strength), monocytes /
+  macrophages up, T / B cells, keratinocytes and cell lines flat; ANTXR2 ranks
+  in the top ~9% of genes, MX1 5th. IFN-γ lowers ANTXR2 in epithelium but
+  raises it in macrophages (21 of 31 units); TNF raises it in fibroblasts
+  (6 of 7). Two wording items added to `story/OPEN.md`; story unchanged.
 
 ### 2026-12-02
 

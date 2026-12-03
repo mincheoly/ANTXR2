@@ -2,7 +2,7 @@
 
 What is still owed or undecided, as of 2026-12-02. Remove an item when it is
 settled: put the outcome in `story/STORY.md` or `story/DECISIONS.md`, and a
-dated line in `notes/LOG.md`. Closed analyses (A1–A11) are indexed in
+dated line in `notes/LOG.md`. Closed analyses (A1–A14) are indexed in
 `notes/evidence/analyses.md`.
 
 ## Analyses
@@ -10,7 +10,6 @@ dated line in `notes/LOG.md`. Closed analyses (A1–A11) are indexed in
 | # | Analysis | Unlocks | Status |
 |---|---|---|---|
 | A12 | Re-alignment beyond GCA small intestine (public reads, exon-only in use): other GCA organs for 1b / D4 (~121 libraries, ~5 TB raw, ~6–8 days on the same queue); dermal atlas (21 studies, mixed chemistries incl. MARS-seq and Seq-Well; several TB plus per-chemistry setup) | 1b, D4, 2b skin (Extended Data) | Owed; user decision before any download (D6). Parikh 2019 and HTEC are exon-only by decision, not owed |
-| A14 | CytoSig bulk compendium (Jiang 2021 Nat Methods; Mendeley 10.17632/4fyw6y3mg4, v3): ANTXR2 log2FC in every interferon profile, for the reviewer question "is ANTXR2 an ISG in bulk data?". Not for the figures (user, 2026-12-03). 414 IFN profiles from 183 studies (IFN-α 142, -β 99, -γ 154, -λ 19); mostly cell lines, monocytes / macrophages, Huh7; 12 fibroblast and few primary epithelial profiles; ~47 on U133A-family arrays that may lack an ANTXR2 probe. Read per study × cell type × interferon type (time points are not independent), with MX1 / IRF1 for scale and ANTXR2's percentile among all genes per profile. The released model (`signature.centroid`, on disk) omits ANTXR2 | Reviewer response | Owed; matrix `diff.merge.gz` 280 MB, needs a go-ahead (D6) |
 | — | *Optional:* Tabula Sapiens fibroblasts, pooled across tissues, as a third fibroblast dataset (intron-inclusive, like IBDverse). Check the cell count first | 2b | To do |
 
 ### Contracture tissues in 1b: tendon, joint, muscle (checked 2026-12-02)
@@ -86,6 +85,20 @@ accent set (D15). The caption can name tendon and joint as the gap.
 
 ## Wording
 
+- **IFN-γ statement vs public bulk data (A14; decision owed).** The story's
+  "not by IFN-γ, even at matching canonical ISG induction" (D18) rests on
+  three epithelial systems. CytoSig agrees for epithelium (keratinocytes 4 of
+  7 units down ≥ 1.2×, primary airway 2 of 2 down) but not for myeloid cells:
+  IFN-γ raises ANTXR2 in monocytes / macrophages (21 of 31 units, median
+  +0.30, not tracking ISGF3 targets) and in 4 of 6 fibroblast units. Options:
+  scope the γ clause to epithelium ("in epithelium, not by IFN-γ") and say
+  IFN-γ raises it in macrophages in public data; or reword the qualifier.
+  Detail: `notes/evidence/cytosig_bulk.md`.
+- **TNF in fibroblasts (A14).** In public fibroblast data TNF raises ANTXR2
+  (6 of 7 studies, median 1.6×) at least as much as type I interferon, three
+  of them without much ISG response; TGF-β1 lowers it (18 of 31 units). A
+  Discussion sentence is owed: interferon is one inducer, not the only one;
+  the inflamed-gut rise (3b, 3c) may have more than one driver.
 - **Novelty sentence.** No report of ANTXR2 / CMG2 as interferon-inducible was
   found in one web search (2026-12-02). The Interferome lookup stays dropped
   (D9); a PubMed search is owed before any "first" wording.
