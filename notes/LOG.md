@@ -8,6 +8,8 @@ Panel letters in an entry are those of its date.
 
 ### 2026-12-03
 
+- A15 one-line summary agreed for a reviewer reply, not the Discussion
+  (user): STORY reserve guardrail and `mechanism.md`.
 - A15, last mechanism check (user): GAF vs ISGF3 elements. In GSE43036 human
   macrophages IFN-γ-activated STAT1 binds the ANTXR2 promoter and r26 (−69 kb,
   GAS motifs, myeloid-open), matching A14's macrophage IFN-γ rise; r9 is not

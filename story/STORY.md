@@ -326,6 +326,13 @@ Figure 3:
   macrophages IFN-γ-activated STAT1 binds the ANTXR2 promoter and a
   myeloid-open upstream GAS element (−69 kb; GSE43036); it explains nothing
   in epithelium (`mechanism.md`).
+  Agreed one-line summary, for a reviewer reply, not the Discussion (user,
+  2026-12-03): *The ANTXR2 locus carries STAT-bound elements of both classes: ISGF3-type
+  sites bound under type I interferon (in cell lines), and GAS-type sites
+  bound by IFN-γ-activated STAT1 in primary human macrophages, where IFN-γ
+  raises ANTXR2. Which cells respond to which interferon differs, and
+  accessibility at these elements does not account for it; whether
+  occupancy differs between responding and non-responding cells is untested.*
 - Blood: "not in T or B cells", not "not in lymphocytes" (NK cells are too
   sparse to call).
 - **Mechanism:** r9 explains the blood pattern only. Don't call it the
