@@ -20,13 +20,14 @@ co-varies with, and its regulation by type I interferon.
   each one to its figure and outputs.
 - `genesets/`: the program library (`programs_long.csv`) and its CytoSig input.
 - Data and figure outputs live in `/data/antxr2/` (`fig1/`, `fig2/`,
-  `program_coexpr/`, `realign/`, `raw/`), not in the repo.
+  `program_coexpr/`, `realign/`, `raw/`, `mechanism/`, `cytosig/`), not in the
+  repo.
 
 ## The record: `notes/`
 
 - `notes/LOG.md`: what changed and when, newest first.
 - `notes/evidence/`: the detail behind the current claims (robustness checks,
-  the counting-mode audit, re-alignment results, the A1–A12 index).
+  the counting-mode audit, re-alignment results, the A1–A15 index).
 - `notes/history/`: superseded plans and caption drafts, the lab notebook, and
   earlier phases. `notes/README.md` lists every file.
 - `archive/`: retired scripts and a notebook. Not maintained.

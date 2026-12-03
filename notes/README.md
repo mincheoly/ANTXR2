@@ -14,12 +14,13 @@ Still valid; `story/STORY.md` summarises each and points here.
 
 | File | Holds |
 |---|---|
-| `analyses.md` | Index of the numbered analyses A1–A12: outcome and where the detail is |
+| `analyses.md` | Index of the numbered analyses A1–A15: outcome and where the detail is |
 | `fibroblasts.md` | Figure 2b–c: cross-dataset IFN hits, the scatter table (with and without TF regulons), selection-aware checks (module test, reliability, within-cell rank, composition axis), number of matched genes |
 | `epithelium.md` | Figure 2d–e and 3b–c: the gut epithelial evidence table, paired biopsies (A1b), what the IFN rise is not (peer-relative, composition, growth), airway HTEC and skin keratinocytes |
 | `growth_axis_bracq.md` | Extended Data: the growth axis in three readouts, Bracq's stem-cell theory and the A9 tests, what each Wnt gene set measures here |
 | `stimulation.md` | Figure 3: why it stays on exon-only counts, the cell-type tally across stimulation datasets |
-| `mechanism.md` | Extended Data: the +72 ISRE, the enhancer search, r9 in blood and airway single-cell ATAC, r9 across species, the locus-wide scan, non-STAT interferon factors |
+| `mechanism.md` | Extended Data: the +72 ISRE, the enhancer search, r9 in blood and airway single-cell ATAC, r9 across species, the locus-wide scan, non-STAT interferon factors, GAF vs ISGF3 elements (A15, reviewer reserve) |
+| `cytosig_bulk.md` | Reviewer reserve (A14, D19): ANTXR2 in the CytoSig bulk cytokine compendium, by interferon type and cell type; other cytokines (TNF, TGF-β1) |
 | `counting_mode_audit.md` | Which analyses use intron-inclusive vs exon-only counts, what was re-aligned, what is owed (A12) |
 | `realign_results.md` | GCA re-alignment: library set, validation, the intron-counting factors, the residual excess |
 
